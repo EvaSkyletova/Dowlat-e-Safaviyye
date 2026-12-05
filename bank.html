@@ -215,7 +215,7 @@
 
         .bank-actions-grid {
             display: grid;
-            grid-template-columns: repeat(6, 1fr); 
+            grid-template-columns: repeat(7, 1fr); 
             gap: 12px;
             margin-bottom: 35px;
         }
@@ -501,9 +501,12 @@
             transform: translateY(-1px);
         }
 
-        @media (max-width: 992px) {
+        @media (max-width: 1100px) {
             .bank-actions-grid {
-                grid-template-columns: repeat(3, 1fr);
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .bank-action-btn.gift-btn {
+                grid-column: 1 / -1;
             }
         }
 
@@ -514,6 +517,12 @@
             }
             .section-title {
                 font-size: 22px;
+            }
+            .bank-actions-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .bank-action-btn.gift-btn {
+                grid-column: 1 / -1;
             }
             .characters-grid, .treasury-grid {
                 grid-template-columns: repeat(2, 1fr);
@@ -528,6 +537,9 @@
         @media (max-width: 650px) {
             .bank-actions-grid {
                 grid-template-columns: repeat(2, 1fr);
+            }
+            .bank-action-btn.gift-btn {
+                grid-column: 1 / -1;
             }
         }
 
@@ -591,6 +603,7 @@
             <a href="podslushka.html" class="bank-action-btn">Подслушка</a>
             <a href="schetchik.html" class="bank-action-btn">Счетчик постов</a>
             <a href="business.html" class="bank-action-btn">Бизнес</a>
+            <a href="gifts.html" class="bank-action-btn gift-btn">Отправить подарки</a>
         </div>
 
         <h2 class="subsection-title">Личные счета</h2>
@@ -741,9 +754,6 @@
                         <td>${fmt(item.totalIncome)}</td>
                         <td>${fmt(item.traty)}</td>
                         <td>${fmt(item.ost)}</td>
-                        <td>${fmt(item.addMoney)}</td>
-                        <td>${fmt(item.addTraty)}</td>
-                        <td>${fmt(item.addOst)}</td>
                     `;
                     tbody.appendChild(tr);
                 });
