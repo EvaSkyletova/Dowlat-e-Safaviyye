@@ -725,9 +725,25 @@
                 font-size: 11px;
             }
         }
+
+        /* ========================================= */
+        /* ХАОТИЧНЫЕ СНЕЖИНКИ (ПАДАЮТ СВЕРХУ ВНИЗ)      */
+        /* ========================================= */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 99; /* поверх фона и контента, но под модалками (z-index 9999) */
+        }
     </style>
 </head>
 <body>
+
+    <!-- ХОЛСТ СНЕЖИНОК -->
+    <canvas id="snow-canvas"></canvas>
 
     <script>
         // Эффект «пуньк» при клике
@@ -977,6 +993,200 @@
         function closeAdminModalBtn() {
             document.getElementById('adminModal').classList.remove('active');
         }
+
+        // =========================================
+        // ХАОТИЧНЫЕ СНЕЖИНКИ (ПАДАЮТ СВЕРХУ ВНИЗ)
+        // =========================================
+        (function() {
+            const canvas = document.getElementById('snow-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            // На мобильных устройствах чуть меньше для гладкого fps
+            const flakeCount = window.innerWidth < 600 ? 42 : 75;
+            const flakes = [];
+
+            // Типы снежинок:
+            // 0 - 6-лучевая кристальная снежинка с засечками
+            // 1 - 6-лучевая звёздчатая снежинка
+            // 2 - 8-лучевая нежная снежинка
+            // 3 - мягкая круглая снежинка-хлопья
+            function createFlake(startRandomY = false) {
+                // Размер снежинки: от 3px до 8.5px (не громоздкие, аккуратные)
+                const size = Math.random() * 5.5 + 3.2;
+                const type = Math.floor(Math.random() * 4);
+
+                // Начальная позиция: сверху (или случайно при первой загрузке)
+                const y = startRandomY ? Math.random() * height : -Math.random() * 30 - 10;
+                const x = Math.random() * width;
+
+                // Падают ВНИЗ: скорость от 0.6 до 1.8 px/кадр
+                const speedY = Math.random() * 1.1 + 0.6;
+                // Легкий дрейф по горизонтали
+                const speedX = (Math.random() - 0.5) * 0.4;
+                const swingSpeed = Math.random() * 0.02 + 0.01;
+                const swingRange = Math.random() * 1.4 + 0.5;
+
+                // Медленное вращение самой формы снежинки
+                const rotation = Math.random() * Math.PI * 2;
+                const rotSpeed = (Math.random() - 0.5) * 0.035;
+
+                const baseOpacity = Math.random() * 0.45 + 0.45;
+
+                // Хаотичная судьба снежинки:
+                // ~40% растворяются примерно на середине экрана (0.35 - 0.65 от высоты)
+                // остальные долетают до самого низа (высота экрана + 15px)
+                const dieAtY = Math.random() < 0.40 
+                    ? height * (Math.random() * 0.28 + 0.38)
+                    : height + 20;
+
+                return {
+                    x, y, size, type,
+                    speedY, speedX,
+                    angle: Math.random() * Math.PI * 2,
+                    swingSpeed, swingRange,
+                    rotation, rotSpeed,
+                    baseOpacity, opacity: 0,
+                    dieAtY,
+                    fadeZone: Math.random() * 50 + 60
+                };
+            }
+
+            for (let i = 0; i < flakeCount; i++) {
+                flakes.push(createFlake(true));
+            }
+
+            // Функция отрисовки резной формы снежинки
+            function drawSnowflakeShape(ctx, f) {
+                const r = f.size;
+                ctx.save();
+                ctx.translate(f.x, f.y);
+                ctx.rotate(f.rotation);
+
+                ctx.strokeStyle = `rgba(248, 244, 235, ${f.opacity})`;
+                ctx.fillStyle = `rgba(248, 244, 235, ${f.opacity})`;
+                ctx.lineWidth = Math.max(1, r * 0.16);
+                ctx.lineCap = 'round';
+                ctx.shadowColor = `rgba(251, 232, 166, ${f.opacity * 0.7})`;
+                ctx.shadowBlur = 3;
+
+                if (f.type === 0) {
+                    // Классическая 6-лучевая резная снежинка с лучиками-веточками
+                    const rays = 6;
+                    for (let j = 0; j < rays; j++) {
+                        ctx.beginPath();
+                        ctx.moveTo(0, 0);
+                        ctx.lineTo(0, -r);
+                        ctx.stroke();
+
+                        // Боковые лучики
+                        const branchY = -r * 0.55;
+                        const branchLen = r * 0.35;
+                        ctx.beginPath();
+                        ctx.moveTo(0, branchY);
+                        ctx.lineTo(-branchLen, branchY - branchLen * 0.5);
+                        ctx.moveTo(0, branchY);
+                        ctx.lineTo(branchLen, branchY - branchLen * 0.5);
+                        ctx.stroke();
+
+                        ctx.rotate((Math.PI * 2) / rays);
+                    }
+                    // Центр снежинки
+                    ctx.beginPath();
+                    ctx.arc(0, 0, r * 0.18, 0, Math.PI * 2);
+                    ctx.fill();
+
+                } else if (f.type === 1) {
+                    // 6-лучевая звёздная снежинка
+                    const rays = 6;
+                    for (let j = 0; j < rays; j++) {
+                        ctx.beginPath();
+                        ctx.moveTo(0, 0);
+                        ctx.lineTo(0, -r);
+                        ctx.stroke();
+
+                        const tipY = -r * 0.75;
+                        const tipLen = r * 0.25;
+                        ctx.beginPath();
+                        ctx.moveTo(0, tipY);
+                        ctx.lineTo(-tipLen, tipY - tipLen * 0.6);
+                        ctx.moveTo(0, tipY);
+                        ctx.lineTo(tipLen, tipY - tipLen * 0.6);
+                        ctx.stroke();
+
+                        ctx.rotate((Math.PI * 2) / rays);
+                    }
+
+                } else if (f.type === 2) {
+                    // Изящная 8-лучевая снежинка (крест + диагонали покороче)
+                    const rays = 8;
+                    for (let j = 0; j < rays; j++) {
+                        const len = (j % 2 === 0) ? r : r * 0.62;
+                        ctx.beginPath();
+                        ctx.moveTo(0, 0);
+                        ctx.lineTo(0, -len);
+                        ctx.stroke();
+                        ctx.rotate((Math.PI * 2) / rays);
+                    }
+                    ctx.beginPath();
+                    ctx.arc(0, 0, r * 0.16, 0, Math.PI * 2);
+                    ctx.fill();
+
+                } else {
+                    // Нежная круглая снежинка-хлопья с пушистым мягким свечением
+                    ctx.beginPath();
+                    ctx.arc(0, 0, r * 0.45, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                ctx.restore();
+            }
+
+            function animateSnow() {
+                ctx.clearRect(0, 0, width, height);
+
+                for (let i = 0; i < flakes.length; i++) {
+                    const f = flakes[i];
+
+                    // Движение ВНИЗ
+                    f.y += f.speedY;
+                    f.angle += f.swingSpeed;
+                    f.x += Math.sin(f.angle) * f.swingRange + f.speedX;
+                    f.rotation += f.rotSpeed;
+
+                    // Плавное появление сверху
+                    const fadeIn = Math.min(1, (f.y + 20) / 45);
+
+                    // Плавное растворение (если снежинка долетает до своей точки dieAtY)
+                    let fadeOut = 1;
+                    if (f.y > f.dieAtY - f.fadeZone) {
+                        fadeOut = Math.max(0, (f.dieAtY - f.y) / f.fadeZone);
+                    }
+
+                    f.opacity = f.baseOpacity * fadeIn * fadeOut;
+
+                    // Если долетела до своей границы или полностью растворилась
+                    if (f.y >= f.dieAtY || f.opacity <= 0.01 || f.x < -20 || f.x > width + 20) {
+                        flakes[i] = createFlake(false);
+                        continue;
+                    }
+
+                    drawSnowflakeShape(ctx, f);
+                }
+
+                requestAnimationFrame(animateSnow);
+            }
+
+            requestAnimationFrame(animateSnow);
+        })();
     </script>
 
 </body>
