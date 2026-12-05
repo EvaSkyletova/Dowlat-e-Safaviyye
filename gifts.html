@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<!-- Иконка вкладки -->
+<link rel="icon" type="image/png" href="leo.png">
+
+<title>Дары и Сокровища Державы</title>
+
+<style>
+  /* ========================================= */
+  /* ПОДКЛЮЧЕНИЕ ШРИФТА YIPES                  */
+  /* ========================================= */
+  @font-face {
+    font-family: 'Yipes';
+    src: url('yipes-regular.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  :root {
+    --gold-dark: #8c6a08;
+    --gold: #d4af37;
+    --gold-light: #fbe8a6;
+    --gold-soft: #c5a059;
+    --text: #f0ebd8;
+    --muted: #a69e88;
+    --line: rgba(212, 175, 55, 0.3);
+    --line-strong: rgba(212, 175, 55, 0.65);
+    --bg: #161618;
+    --panel: rgba(22, 22, 25, 0.96);
+    --panel-soft: rgba(26, 26, 30, 0.92);
+    --panel-dark: rgba(14, 14, 16, 0.95);
+    --success: #88cb8b;
+    --danger: #d98888;
+  }
+
+  /* Золотая стрелочка для всего сайта */
+  body, *, a, button, input, select, textarea, option, optgroup, .combo-menu, .combo-option {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2l18 10-8 3-4 7z' fill='%23d4af37' stroke='%238c6a08' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E"), auto !important;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-style: normal !important;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    background: var(--bg) !important;
+    color: var(--text);
+    background-image: 
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.1) 0%, transparent 55%),
+        radial-gradient(circle at 15% 40%, rgba(212, 175, 55, 0.04) 0%, transparent 45%),
+        radial-gradient(circle at 85% 70%, rgba(212, 175, 55, 0.04) 0%, transparent 45%),
+        linear-gradient(to bottom, #161618, #0d0d0f);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  /* Эффект «пуньк» (эхо) при клике */
+  .click-echo {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--gold-light);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      animation: echoPulse 0.55s cubic-bezier(0, 0.2, 0.8, 1) forwards;
+      z-index: 999999;
+  }
+
+  @keyframes echoPulse {
+      0% { width: 12px; height: 12px; opacity: 1; box-shadow: 0 0 12px var(--gold); }
+      100% { width: 80px; height: 80px; opacity: 0; box-shadow: 0 0 30px rgba(212, 175, 55, 0); }
+  }
+
+  /* Фирменный золотой скроллбар */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold-dark) transparent;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+  /* ЕДИНАЯ ШАПКА САЙТА */
+  .site-header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 20px;
+      border-bottom: 2px solid var(--line);
+      background: rgba(18, 18, 20, 0.96);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.7);
+  }
+
+  .site-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+  }
+
+  .nav-logo {
+      height: 50px;
+      width: auto;
+      margin-right: 15px;
+      transition: transform 0.3s ease;
+  }
+  .nav-logo:hover { transform: scale(1.1); }
+
+  .site-nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      padding: 4px 0;
+      position: relative;
+      font-weight: 500;
+  }
+
+  .site-nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 1px;
+      bottom: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--gold);
+      transition: width 0.3s ease;
+  }
+
+  .site-nav a:hover::after, .site-nav a.active::after { width: 100%; }
+  .site-nav a:hover, .site-nav a.active {
+      color: var(--gold-light);
+      text-shadow: 0 0 10px rgba(251, 232, 166, 0.4);
+  }
+
+  /* ОБЕРТКА СТРАНИЦЫ */
+  .page-wrapper {
+    width: 100%;
+    max-width: 1250px;
+    margin: 30px auto 60px;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+
+  .top-action-bar {
+    margin-bottom: 20px;
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    background: var(--panel-dark);
+    color: var(--gold-light);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  }
+
+  .back-btn:hover {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.12);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    color: #fff;
+    transform: translateX(-3px);
+  }
+
+  /* ТОЧНО ТАКАЯ ЖЕ РАМКА КАК В ФОРМЕ РЕПУТАЦИИ */
+  .form-card {
+    width: 100%;
+    background: linear-gradient(145deg, rgba(22, 22, 25, 0.95), rgba(14, 14, 16, 0.98));
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    border-radius: 12px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), inset 0 0 25px rgba(212, 175, 55, 0.05);
+    padding: 40px 50px;
+    position: relative;
+    box-sizing: border-box;
+  }
+
+  .form-card::before,
+  .form-card::after {
+    content: '✦';
+    position: absolute;
+    color: var(--gold);
+    font-size: 12px;
+  }
+  .form-card::before { top: 10px; left: 14px; }
+  .form-card::after { top: 10px; right: 14px; }
+
+  .form-header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 20px;
+  }
+
+  .form-title {
+    margin: 0 0 8px;
+    color: var(--gold-light);
+    font-size: 26px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: normal;
+    font-family: 'Yipes', Georgia, serif !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+  }
+
+  .form-subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    font-style: italic;
+  }
+
+  .section-box {
+    background: var(--panel-soft);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  }
+
+  .section-label {
+    display: block;
+    color: var(--gold-light);
+    font-size: 14.5px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .section-hint {
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .input-text {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--panel-dark);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+  }
+
+  .input-text:focus {
+    border-color: var(--gold-light);
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+  }
+
+  /* ТЕКСТОВЫЕ ЧИПСЫ БЕЗ КАРТИНОК */
+  .tag-select-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    background: var(--panel-dark);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 8px 12px;
+    min-height: 52px;
+    transition: 0.3s;
+    position: relative;
+  }
+
+  .tag-select-container:focus-within {
+    border-color: var(--gold-light);
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+  }
+
+  .text-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(212, 175, 55, 0.15);
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: bold;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    animation: chipPop 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  }
+
+  @keyframes chipPop {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .chip-remove {
+    cursor: pointer;
+    color: #ff9c9c;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.2s;
+  }
+  .chip-remove:hover { color: #fff; }
+
+  .chip-input {
+    flex: 1;
+    min-width: 170px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #fff;
+    font-size: 14px;
+    padding: 4px 6px;
+  }
+  .chip-input::placeholder { color: var(--muted); font-style: italic; }
+
+  /* ВЫПАДАЮЩИЙ СПИСОК БЕЗ АВАТАРОК */
+  .combo-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    max-height: 260px;
+    overflow-y: auto;
+    background: #121215;
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.95);
+    z-index: 999;
+    display: none;
+  }
+
+  .combo-menu.open { display: block; }
+
+  .combo-group-title {
+    padding: 8px 14px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--gold-light);
+    background: rgba(212, 175, 55, 0.12);
+    border-bottom: 1px solid var(--line);
+    font-weight: bold;
+    position: sticky;
+    top: 0;
+  }
+
+  .combo-option {
+    padding: 9px 14px;
+    font-size: 13.5px;
+    color: var(--text);
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.15s;
+  }
+
+  .combo-option:hover {
+    background: rgba(212, 175, 55, 0.2);
+    color: #fff;
+  }
+
+  .combo-option-price {
+    color: var(--gold-light);
+    font-size: 12px;
+    white-space: nowrap;
+    font-weight: bold;
+  }
+
+  .combo-empty {
+    padding: 12px 14px;
+    font-size: 12.5px;
+    color: var(--muted);
+    text-align: center;
+    font-style: italic;
+  }
+
+  /* СТРОКИ С ДАРАМИ (ВКЛЮЧАЯ КОЛИЧЕСТВО) */
+  .action-rows-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .action-row {
+    display: grid;
+    grid-template-columns: 2fr 75px 1fr 1fr 80px;
+    gap: 8px;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.25);
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(212, 175, 55, 0.15);
+  }
+
+  .row-actions {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .dup-row-btn {
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--gold-light);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 4px;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+  }
+  .dup-row-btn:hover { background: var(--gold); color: #121008; }
+
+  .remove-row-btn {
+    background: rgba(217, 136, 136, 0.15);
+    color: #ff9c9c;
+    border: 1px solid rgba(217, 136, 136, 0.4);
+    border-radius: 4px;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+  }
+  .remove-row-btn:hover { background: var(--danger); color: #fff; }
+
+  .add-row-btn {
+    background: rgba(212, 175, 55, 0.08);
+    color: var(--gold-light);
+    border: 1px dashed var(--gold);
+    border-radius: 4px;
+    padding: 10px 16px;
+    font-family: inherit;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .add-row-btn:hover { background: rgba(212, 175, 55, 0.2); box-shadow: 0 0 10px rgba(212, 175, 55, 0.3); }
+
+  /* КНОПКА ОТПРАВКИ */
+  .copy-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, #b89947, #d4af37, #b89947);
+    color: #121008;
+    border: none;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    transition: all 0.2s ease;
+    margin-top: 10px;
+  }
+  .copy-btn:hover:not(:disabled) {
+    background: linear-gradient(90deg, #d4af37, #fbe8a6, #d4af37);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+  }
+  .copy-btn:disabled { opacity: 0.55; cursor: wait; }
+
+  .manifest-summary {
+    display: none;
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 4px;
+    border: 1px solid var(--gold);
+    background: rgba(212, 175, 55, 0.12);
+    color: var(--gold-light);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(136, 203, 139, 0.95);
+    color: #121008;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-size: 13.5px;
+    font-weight: bold;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 1000;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+  }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 860px) {
+    .page-wrapper { padding: 0 10px; }
+    .form-card { padding: 25px 16px; }
+    .action-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+    <script>
+        window.addEventListener('click', (e) => {
+            if (e.target.closest('.combo-wrap') || e.target.closest('.tag-select-container')) return;
+            document.querySelectorAll('.combo-menu.open').forEach(m => m.classList.remove('open'));
+
+            const echo = document.createElement('div');
+            echo.className = 'click-echo';
+            echo.style.left = `${e.clientX}px`;
+            echo.style.top = `${e.clientY}px`;
+            document.body.appendChild(echo);
+            setTimeout(() => { echo.remove(); }, 550);
+        });
+    </script>
+
+    <!-- ШАПКА САЙТА -->
+    <header class="site-header">
+        <nav class="site-nav">
+            <img src="logo.png" alt="Логотип" class="nav-logo">
+
+            <a href="index.html">Главная</a>
+            <a href="activity.html">Активность</a>
+            <a href="ankets.html">Анкеты</a>
+            <a href="pravila.html">Правила</a>
+            <a href="bank.html">Банк</a>
+            <a href="reputation.html">Репутация</a>
+            <a href="structure.html">Устройство Персии</a>
+            <a href="army.html">Армия</a>
+            <a href="map.html">Карта</a>
+            <a href="guide.html">Звездный гид</a>
+            <a href="letopis.html">Летопись</a>
+        </nav>
+    </header>
+
+    <!-- ОБЕРТКА СТРАНИЦЫ -->
+    <div class="page-wrapper">
+      
+      <div class="top-action-bar">
+        <a href="ankets.html" class="back-btn">← К списку анкет</a>
+      </div>
+
+      <!-- ФОРМА С РАМКОЙ КАК В РЕПУТАЦИИ -->
+      <div class="form-card">
+        
+        <header class="form-header">
+          <h1 class="form-title">Дары и Сокровища Державы</h1>
+          <p class="form-subtitle">Официальное свидетельство подношений, реликвий и товаров роскоши</p>
+        </header>
+
+        <!-- 1. ПОЛУЧАТЕЛИ (ТЕКСТОВЫЕ ЧИПСЫ БЕЗ КАРТИНОК) -->
+        <div class="section-box">
+          <label class="section-label">1. Кому преподносятся дары (Получатели):</label>
+          <span class="section-hint">можно выбрать сразу нескольких персонажей (чистый текст без аватарок)</span>
+
+          <div class="tag-select-container" id="receiverTagContainer" onclick="focusTagInput('receiverInput')">
+            <input type="text" id="receiverInput" class="chip-input" placeholder="Начните вводить или выберите персонажа..." autocomplete="off">
+            <div class="combo-menu" id="receiverMenu"></div>
+          </div>
+        </div>
+
+        <!-- 2. ДАРИТЕЛИ (ТЕКСТОВЫЕ ЧИПСЫ БЕЗ КАРТИНОК) -->
+        <div class="section-box">
+          <label class="section-label">2. От чьего имени преподнесено (Дарители):</label>
+          <span class="section-hint">можно указать одного или группу дарителей</span>
+
+          <div class="tag-select-container" id="giverTagContainer" onclick="focusTagInput('giverInput')">
+            <input type="text" id="giverInput" class="chip-input" placeholder="Начните вводить или выберите дарителя..." autocomplete="off">
+            <div class="combo-menu" id="giverMenu"></div>
+          </div>
+        </div>
+
+        <!-- 3. ОПИСЬ ЦЕННОСТЕЙ (СТРОГО ИЗ 5 КАТЕГОРИЙ + КОЛИЧЕСТВО) -->
+        <div class="section-box">
+          <label class="section-label">3. Опись преподносимых ценностей:</label>
+          <span class="section-hint">товары строго из 5 категорий: «Культура быта», «Сокровища из останов», «Товары для детей и младенцев», «Эксклюзивные наборы», «Дом Турекской гнедой»</span>
+
+          <div class="action-rows-container" id="treasureRowsContainer">
+            <!-- Динамические строки сокровищ генерируются скриптом -->
+          </div>
+
+          <button type="button" class="add-row-btn" onclick="addTreasureRow()">+ Преподнести ещё один дар</button>
+        </div>
+
+        <!-- КНОПКА ОТПРАВКИ -->
+        <button class="copy-btn" id="submitBtn" onclick="submitRoyalGifts()">Скрепить печатью и внести в сокровищницу</button>
+
+        <div class="manifest-summary" id="manifestSummary"></div>
+
+      </div>
+    </div>
+
+    <div class="toast" id="toast">Дары благополучно запечатаны и отправлены в сокровищницу!</div>
+
+<script>
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw1XRoA9bE8w8RBi9thUmm1JOZ3PQbpNhlKFJNtnjohcjqhwLGNl8KE9m-tyNlaDZBs/exec";
+
+  // Полный список имен персонажей для поиска по анкетам (без аватарок)
+  const CHARACTERS_LIST = [
+    "Нариман", "Сефи", "Эльдениз", "Солейман Амин", "Саид Джаханфар", "Хамза Шахмир", "Рамазан", "Тахмасп", "Царсе", "Рухангиз", "Зулейка аль-Саламат", "Хайзуран", "Танзиля", "Хафсанур", "Нурхаят", "Хюр-ан-Ниса", "Кетеван", "Султанум", "Алия", "Амаль", "Хаснахан", "Шади", "Марджана", "Рахиль",
+    "Бахадур", "Савалан", "Фахаад", "Теймур-Амин", "Альтан", "Малахат", "Майсарат", "Мехруниса", "Инджи",
+    "Аббас", "Алекбер", "Орхан", "Мохаммед", "Амрулла", "Сафие", "Салтанат", "Аяна", "Фарангис", "Рукие", "Мави-Лале",
+    "Дашдемир", "Джаваншир", "Джахангир", "Джандемир", "Умай", "Сениепервер", "Карахан", "Ханин",
+    "Рузи", "Сейфулла", "Фарид", "Мейлишах", "Гохар", "Инайат", "Товусур",
+    "Хусейн", "Арслан", "Исмаил", "Алаэддин", "Ибрагим", "Рустем", "Камиль", "Симин", "Нур-Джахан", "Джухейна", "Томирис", "Бадрия", "Селин",
+    "Боран", "Халид", "Фатих", "Макпал", "Джессамин", "Мехвеш", "Бахарназ", "Гаресах",
+    "Саади", "Мансур", "Бахтияр", "Алан", "Сайе", "Джавидан", "Асиль-Муна", "Белгюзар", "Эфсун",
+    "Джафар", "Алиаскар", "Шахрияр", "Сайна", "Мах-и-Мелек", "Адила", "Махзарин", "Фереште",
+    "Туре", "Усман-ад-Дин", "Башар Аран", "Джахан Зейнеп", "Бутадже", "Элахех Хити", "Ибрисам", "Ситаре", "Арья Боранай", "Мадиян",
+    "Нушине"
+  ];
+
+  // СТРОГО 5 КАТЕГОРИЙ ИЗ MARKET.HTML (С ПАРСИНГА ВСЕХ ДОСТУПНЫХ ТОВАРОВ)
+  const PRIZE_GROUPS = [{"group": "Родовая казна: культура быта", "items": [{"title": "Глиняная посуда (миска, кружка, кувшин)", "tier": "I уровень", "price": 200}, {"title": "Фонарик масляный (глиняный, без декора)", "tier": "I уровень", "price": 150}, {"title": "Одеяло шерстяное грубое", "tier": "I уровень", "price": 400}, {"title": "Ткань простая (на повседневное платье/кафтан)", "tier": "I уровень", "price": 350}, {"title": "Набор для уборки (метла, тряпка, таз)", "tier": "I уровень", "price": 300}, {"title": "Заплечный мешок с личными вещами", "tier": "I уровень", "price": 250}, {"title": "Котёл медный подержанный", "tier": "I уровень", "price": 600}, {"title": "Клетка деревянная с певчей птицей", "tier": "I уровень", "price": 700}, {"title": "Подушка соломенная", "tier": "I уровень", "price": 200}, {"title": "Плетёная корзина для продуктов", "tier": "I уровень", "price": 150}, {"title": "Пояс тканый", "tier": "I уровень", "price": 100}, {"title": "Кулон деревянный с простым резным узором", "tier": "I уровень", "price": 250}, {"title": "Старая кукла из ткани", "tier": "I уровень", "price": 200}, {"title": "Песчаные часы простые", "tier": "I уровень", "price": 400}, {"title": "Фляга кожаная", "tier": "I уровень", "price": 300}, {"title": "Простая скамья или табуретка", "tier": "I уровень", "price": 500}, {"title": "Набор швейных принадлежностей", "tier": "I уровень", "price": 350}, {"title": "Фрукты сушёные (инжир, финики, яблоки)", "tier": "I уровень", "price": 250}, {"title": "Глиняная ваза с узором «волна»", "tier": "I уровень", "price": 600}, {"title": "Тряпичный коврик «пороговый»", "tier": "I уровень", "price": 500}, {"title": "Набор подушек из конопляной ткани (2 шт.)", "tier": "I уровень", "price": 700}, {"title": "Занавес из грубого хлопка", "tier": "I уровень", "price": 900}, {"title": "Рубаха хлопковая прямая", "tier": "I уровень, мужская одежда", "price": 600}, {"title": "Пояс из грубой шерсти", "tier": "I уровень, мужская одежда", "price": 200}, {"title": "Штаны из грубого полотна", "tier": "I уровень, мужская одежда", "price": 400}, {"title": "Жилет без застёжек из сукна", "tier": "I уровень, мужская одежда", "price": 800}, {"title": "Кепка из фетра круглая", "tier": "I уровень, мужская одежда", "price": 300}, {"title": "Хлопковая рубаха до колен", "tier": "I уровень, женская одежда", "price": 500}, {"title": "Шаровары широкие из некрашеной ткани", "tier": "I уровень, женская одежда", "price": 400}, {"title": "Пояс тканый из грубой нити", "tier": "I уровень, женская одежда", "price": 300}, {"title": "Платок на голову (обычный)", "tier": "I уровень, женская одежда", "price": 300}, {"title": "Нагрудный передник", "tier": "I уровень, женская одежда", "price": 200}, {"title": "Браслет из меди «Лепестки надежды»", "tier": "I уровень, ювелирные украшения", "price": 500}, {"title": "Кольцо из латуни с цветным стеклом", "tier": "I уровень, ювелирные украшения", "price": 600}, {"title": "Булавка для платка в форме звезды", "tier": "I уровень, ювелирные украшения", "price": 400}, {"title": "Кольцо «Пыль пустыни» (матовая бронза, вставка - необработанный агат)", "tier": "I уровень, ювелирные украшения", "price": 800}, {"title": "Браслет с бусинами из обсидиана", "tier": "I уровень, ювелирные украшения", "price": 950}, {"title": "Серьги «Слёзы травницы» (мелкие зелёные камешки в латуни, напоминают зёрна укропа)", "tier": "I уровень, ювелирные украшения", "price": 1000}, {"title": "Ткани качественные (пошив нарядов, жилета)", "tier": "II уровень", "price": 2000}, {"title": "Зеркало в медной оправе с узорами", "tier": "II уровень", "price": 1200}, {"title": "Шкатулка для благовоний, резная", "tier": "II уровень", "price": 1000}, {"title": "Флакон духов (на основе розовой воды и масел)", "tier": "II уровень", "price": 1200}, {"title": "Поднос с набором из посуды (медь, чеканка, 2 чаши и кувшин)", "tier": "II уровень", "price": 1800}, {"title": "Коврик с орнаментом (простая роспись, шерсть)", "tier": "II уровень", "price": 1500}, {"title": "Завеса/полог декоративный (украшение комнаты или ложа)", "tier": "II уровень", "price": 2000}, {"title": "Клетка с декоративной птичкой", "tier": "II уровень", "price": 1400}, {"title": "Фонарик настенный (медь, цветное стекло)", "tier": "II уровень", "price": 1200}, {"title": "Книга с миниатюрами (басни, легенды)", "tier": "II уровень", "price": 1000}, {"title": "Письменный набор (чернильница, калам, резец)", "tier": "II уровень", "price": 1300}, {"title": "Небольшой ларец резной (для хранения писем, тканей, благовоний)", "tier": "II уровень", "price": 1500}, {"title": "Фруктовая ваза (дерево, лак, с крышкой)", "tier": "II уровень", "price": 800}, {"title": "Мягкая подушка с тиснением и кистями (обожжённая глазурь, красно-синий орнамент)", "tier": "II уровень", "price": 1000}, {"title": "Керамическая ваза с росписью «гранаты»", "tier": "II уровень", "price": 1200}, {"title": "Ковёр из шерсти «сад у входа» (простой геометрический узор)", "tier": "II уровень", "price": 1800}, {"title": "Гобелен «Кипарис и звезда» (на льняной основе, с символическим узором)", "tier": "II уровень", "price": 2000}, {"title": "Подушки с тиснением (3 шт.) (в чехлах из плотного хлопка)", "tier": "II уровень", "price": 1300}, {"title": "Занавеси «Полуденная тень» (из хлопка с голубым кантом)", "tier": "II уровень", "price": 1200}, {"title": "Хлопковая рубаха с воротом-стойкой (украшена вышивкой у ворота)", "tier": "II уровень, мужская одежда", "price": 1200}, {"title": "Шаровары с манжетами на щиколотке", "tier": "II уровень, мужская одежда", "price": 1000}, {"title": "Жилет на пуговицах с узорами (с подкладом, из цветного сукна)", "tier": "II уровень, мужская одежда", "price": 1500}, {"title": "Пояс тканый, цветной (с кистями)", "tier": "II уровень, мужская одежда", "price": 800}, {"title": "Шапка с бортиком из овчины (зимняя)", "tier": "II уровень, мужская одежда", "price": 1000}, {"title": "Тунит — длинная рубаха из крашеного хлопка с отделкой у рукавов", "tier": "II уровень, женская одежда", "price": 1200}, {"title": "Шаровары на завязках, с мелким рисунком", "tier": "II уровень, женская одежда", "price": 1000}, {"title": "Жилет из плотной ткани с узорами", "tier": "II уровень, женская одежда", "price": 1500}, {"title": "Пояс с кистями из шерсти и серебряной нитью", "tier": "II уровень, женская одежда", "price": 900}, {"title": "Платок из батиста с тонкой вышивкой (праздничный)", "tier": "II уровень, женская одежда", "price": 800}, {"title": "Серьги из серебра с каплями яшмы", "tier": "II уровень, ювелирные украшения", "price": 1500}, {"title": "Тонкое ожерелье с вставками из бирюзы", "tier": "II уровень, ювелирные украшения", "price": 2000}, {"title": "Ларец «Утро при дворе» (серьги + кольцо)", "tier": "II уровень, ювелирные украшения", "price": 3500}, {"title": "Подвеска «Сердце Лурестана» (небольшой кулон с обсидианом в виде сердца)", "tier": "II уровень, ювелирные украшения", "price": 1800}, {"title": "Гребень с жемчужными каплями (вставляется в косу или хиджаб)", "tier": "II уровень, ювелирные украшения", "price": 2500}, {"title": "Зеркало на подставке (резное дерево, серебряная вставка)", "tier": "III уровень", "price": 2500}, {"title": "Набор благовоний с курильницей (простая резьба, ароматические смеси)", "tier": "III уровень", "price": 2000}, {"title": "Фонарь подвесной с цветным стеклом", "tier": "III уровень", "price": 2000}, {"title": "Небольшой столик низкий (дерево, роспись)", "tier": "III уровень", "price": 2200}, {"title": "Сундук для хранения тканей и украшений (узоры, металлические уголки)", "tier": "III уровень", "price": 2800}, {"title": "Набор для письма в лакированной коробке (каламы, чернила, песок, резец)", "tier": "III уровень", "price": 2500}, {"title": "Подушки декоративные с кистями (3 шт., бархатные, набивные)", "tier": "III уровень", "price": 1800}, {"title": "Завеса декоративная с шёлковой вышивкой", "tier": "III уровень", "price": 2700}, {"title": "Клетка с двумя декоративными птицами", "tier": "III уровень", "price": 2000}, {"title": "Сабля простая с латунным эфесом и кожаными ножнами", "tier": "III уровень", "price": 3500}, {"title": "Кинжал с прямым клинком из хорошей стали, рукоять из тёмного дерева с насечкой", "tier": "III уровень", "price": 2500}, {"title": "Набор для стрельбы из лука: простой лук и колчан с 8 стрелами, обтянутый кожей", "tier": "III уровень", "price": 3000}, {"title": "Кубок из лужёной меди с простой гравировкой по краю", "tier": "III уровень", "price": 1800}, {"title": "Кальян простой: глиняная чаша, медная трубка, кожаный шланг", "tier": "III уровень", "price": 2200}, {"title": "Шахматы резные из простого дерева", "tier": "III уровень", "price": 2500}, {"title": "Коврик для молитв с орнаментом (шерсть, роспись растительными узорами)", "tier": "III уровень", "price": 2300}, {"title": "Чайный сервиз из глины с серебряной каймой (6 чашек и кувшин)", "tier": "III уровень", "price": 3000}, {"title": "Фаянсовая ваза «Виноградная лоза» (в форме капли, расписана вручную)", "tier": "III уровень", "price": 2500}, {"title": "Ковёр «Узор Занджана» (шерстяной, с симметричным центральным медальоном)", "tier": "III уровень", "price": 3200}, {"title": "Гобелен «Олень в лесу» (с зелёно-золотой вышивкой, изображающей охотничью сцену)", "tier": "III уровень", "price": 3800}, {"title": "Подушки с шёлковыми кистями (4 шт.) с элементами шитья", "tier": "III уровень", "price": 2000}, {"title": "Занавеси «Фаррух» из окрашенного льна с каймой цвета шафрана", "tier": "III уровень", "price": 1800}, {"title": "Нарядный веер с росписью", "tier": "III уровень", "price": 1500}, {"title": "Талисман с каллиграфией", "tier": "III уровень", "price": 2000}, {"title": "Ястреб охотничий", "tier": "III уровень", "price": 5000}, {"title": "Дорогие ткани на заказ (1 шт.)", "tier": "III уровень", "price": 4000}, {"title": "Рубаха из тонкого хлопка с вышивкой по вороту и манжетам", "tier": "III уровень, мужская одежда", "price": 1800}, {"title": "Кафтан из плотного сукна с цветной отделкой по краям", "tier": "III уровень, мужская одежда", "price": 2500}, {"title": "Жилет с подкладом из шёлка и металлическими пуговицами", "tier": "III уровень, мужская одежда", "price": 2200}, {"title": "Пояс кожаный с тиснением и серебряной пряжкой", "tier": "III уровень, мужская одежда", "price": 1500}, {"title": "Тюрбан из тонкой шерсти с вышитой каймой", "tier": "III уровень, мужская одежда", "price": 2000}, {"title": "Плащ лёгкий из верблюжьей шерсти с застёжкой на плече", "tier": "III уровень, мужская одежда", "price": 2800}, {"title": "Сапоги кожаные с тиснением, удобные для верховой езды", "tier": "III уровень, мужская одежда", "price": 2500}, {"title": "Накидка для молитвы с вышитыми изречениями", "tier": "III уровень, мужская одежда", "price": 1700}, {"title": "Перчатки кожаные с шерстяной подкладкой", "tier": "III уровень, мужская одежда", "price": 900}, {"title": "Рубаха из тонкого муслина с вышивкой (лёгкая, полупрозрачная)", "tier": "III уровень, женская одежда", "price": 2000}, {"title": "Юбка многоярусная из шёлка или батиста (украшена тесьмой)", "tier": "III уровень, женская одежда", "price": 2200}, {"title": "Накидка на плечи с бахромой и резьбой", "tier": "III уровень, женская одежда", "price": 2800}, {"title": "Женский пояс из парчи с застёжкой из перламутра", "tier": "III уровень, женская одежда", "price": 1800}, {"title": "Платок с шёлковой каймой и металлической нитью", "tier": "III уровень, женская одежда", "price": 1200}, {"title": "Пояс из жёсткой ткани с внутренними вставками из дерева и кожи", "tier": "III уровень, женская одежда", "price": 2000}, {"title": "Поясная нить с нефритовыми подвесками", "tier": "III уровень, женская одежда", "price": 3500}, {"title": "Ожерелье из золота с резными бусинами (крупные бусины ручной резьбы, чередуются с гладкими звеньями)", "tier": "III уровень, ювелирные украшения", "price": 4000}, {"title": "Золотое кольцо с молитвенной гравировкой (по внешней стороне вырезана строка из поэмы, внутри имя владельца)", "tier": "III уровень, ювелирные украшения", "price": 2500}, {"title": "Гребень с золотой инкрустацией и жемчугом (костяная основа, золотые зубья, по спинке мелкие жемчужины)", "tier": "III уровень, ювелирные украшения", "price": 3000}, {"title": "Ожерелье «Песнь шёлка и камня» (лёгкие нити с чередующимися сапфирами и серебряными вставками)", "tier": "III уровень, ювелирные украшения", "price": 5500}, {"title": "Золотая брошь с рубином «Кровь винограда» (изображает гроздь, где ягоды — маленькие рубины)", "tier": "III уровень, ювелирные украшения", "price": 6000}, {"title": "Пояс «Танец жемчуга» (украшен каплями жемчуга и медными подвесками)", "tier": "III уровень, ювелирные украшения", "price": 6800}, {"title": "Жардиньерка с мозаикой и золотым ободом (вазон с декоративными цветами, созданный мастерами Исфахана)", "tier": "IV уровень", "price": 6000}, {"title": "Подвесной фонарь с витражами и позолоченным каркасом", "tier": "IV уровень", "price": 3500}, {"title": "Ложа для отдыха, обитая шёлком и бархатом с ручной вышивкой", "tier": "IV уровень", "price": 7000}, {"title": "Комплект для благовоний: ладанница, щипцы, угли и 3 вида ароматической смолы", "tier": "IV уровень", "price": 4500}, {"title": "Мозаичный фонтан напольный с системой подачи воды, украшенный бирюзой", "tier": "IV уровень", "price": 12000}, {"title": "Лаковый сундук с инкрустацией и росписью для хранения личных писем и украшений", "tier": "IV уровень", "price": 5500}, {"title": "Шкатулка с музыкальным механизмом", "tier": "IV уровень", "price": 6000}, {"title": "Скульптура декоративная из алебастра (персидская поэма, сцена охоты или мифическая птица Симург)", "tier": "IV уровень", "price": 8000}, {"title": "Комплект столовой посуды на 12 персон из фарфора с ручной росписью", "tier": "IV уровень", "price": 10000}, {"title": "Серебряная курильница для волос", "tier": "IV уровень", "price": 3000}, {"title": "Персидское зеркало с мозаичной рамой и гравировкой", "tier": "IV уровень", "price": 4000}, {"title": "Домашняя библиотека в миниатюре: 10 красиво оформленных книг по поэзии, философии, астрономии", "tier": "IV уровень", "price": 6000}, {"title": "Инструмент музыкальный (уд, канун, най, саз), выполненный вручную, украшенный резьбой и инкрустацией", "tier": "IV уровень", "price": 9000}, {"title": "Малый домашний сад в керамических чашах: цитрусы, гранаты, базилик, мята", "tier": "IV уровень", "price": 4500}, {"title": "Персональная служанка с навыками ведения чайных церемоний", "tier": "IV уровень", "price": 6000}, {"title": "Лакированная игровая доска для нард с золотыми вставками", "tier": "IV уровень", "price": 5500}, {"title": "Комплект зеркал «Айнех-кари» (мозаика из зеркальных пластин, отражающих свет как звёзды)", "tier": "IV уровень", "price": 8000}, {"title": "Ваза из бирюзовой керамики с позолотой (в форме лилии, с символами счастья)", "tier": "IV уровень", "price": 4000}, {"title": "Ковёр «Райский сад» (ручная работа, сложные мотивы с павлинами и кипарисами)", "tier": "IV уровень", "price": 7000}, {"title": "Гобелен «Банкет шаха Тахмаспа» (сложный сюжет с позолоченной нитью)", "tier": "IV уровень", "price": 6500}, {"title": "Шёлковые подушки с вышивкой «Персидский лотос» (5 шт.)", "tier": "IV уровень", "price": 3500}, {"title": "Занавеси «Сияние Суз» (шёлк, золотая нить, ручное ткачество)", "tier": "IV уровень", "price": 4000}, {"title": "Роскошные ткани на заказ (1 шт.)", "tier": "IV уровень", "price": 5000}, {"title": "Сабля парадная с чеканным серебряным эфесом и ножнами, украшенными бирюзой", "tier": "IV уровень", "price": 8500}, {"title": "Кинжал с изогнутым клинком из дамасской стали, рукоять из слоновой кости с резным узором", "tier": "IV уровень", "price": 6000}, {"title": "Набор для стрельбы из лука: составной лук с инкрустацией и колчан с 12 стрелами, украшенный тиснёной кожей", "tier": "IV уровень", "price": 7000}, {"title": "Кубок из чеканного серебра с гравировкой", "tier": "IV уровень", "price": 4200}, {"title": "Кальян парадный: резная груша, серебряная трубка, шёлковый шланг", "tier": "IV уровень", "price": 5000}, {"title": "Шахматы резные из самшита и эбенового дерева (доска с инкрустацией перламутром)", "tier": "IV уровень", "price": 6000}, {"title": "Экзотическое животное: львы, слоны, зебры, медведи и т.д", "tier": "IV уровень", "price": 30000}, {"title": "Одеяние на заказ (1 шт.)", "tier": "IV уровень", "price": 9000}, {"title": "Шёлковый кафтан с золотым шитьём по подолу", "tier": "IV уровень, мужская одежда", "price": 7000}, {"title": "Тонкие шерстяные штаны с вышивкой по бокам", "tier": "IV уровень, мужская одежда", "price": 3000}, {"title": "Камзол с жемчужными пуговицами", "tier": "IV уровень, мужская одежда", "price": 4500}, {"title": "Тюрбан с золотым обручем", "tier": "IV уровень, мужская одежда", "price": 5000}, {"title": "Пояс с инкрустацией", "tier": "IV уровень, мужская одежда", "price": 3500}, {"title": "Парадный халат из золототканого шёлка с узорами «Гранат и виноград»", "tier": "IV уровень, женская одежда", "price": 12000}, {"title": "Юбка из тончайшего шёлка с несколькими подъюбниками из тюля", "tier": "IV уровень, женская одежда", "price": 7000}, {"title": "Кафтан с воротом, расшитым жемчугом и бирюзой", "tier": "IV уровень, женская одежда", "price": 10000}, {"title": "Хотоз и вуаль с креплением на золотой шпильке", "tier": "IV уровень, женская одежда", "price": 13000}, {"title": "Пояс с инкрустацией из рубинов и нефрита", "tier": "IV уровень, женская одежда", "price": 10000}, {"title": "Тканевый корсет с золотой вышивкой и гранатовыми подвесками", "tier": "IV уровень, женская одежда", "price": 1700}, {"title": "Комплект «Лунный покой» (камни, золото)", "tier": "IV уровень, ювелирные украшения", "price": 7500}, {"title": "Шпилька из белого золота с миниатюрной эмалью", "tier": "IV уровень, ювелирные украшения", "price": 4800}, {"title": "Набедренное украшение «Зов пустыни»", "tier": "IV уровень, ювелирные украшения", "price": 6500}, {"title": "Колье с россыпью сапфиров «Синее утро» с сапфирами(переход от светлого к тёмному оттенку, как в рассветной дымке)", "tier": "IV уровень, ювелирные украшения", "price": 8500}, {"title": "Подвеска из обсидиана «Тьма и свет» (массивный камень, украшен золотым рисунком солнца на одной стороне и луны на другой)", "tier": "IV уровень, ювелирные украшения", "price": 7800}, {"title": "Диадема с рубинами «Кровь павлина» (центральный камень насыщенно-алый, вокруг мелкие изумруды)", "tier": "IV уровень, ювелирные украшения", "price": 9500}, {"title": "Тиара «Сад из шёлка» (основание из сплетённых нитей золота, на которых закреплены подвески из граната, изображающие цветы)", "tier": "IV уровень, ювелирные украшения", "price": 9500}, {"title": "Серьги «Изумруды Бухары» (пара крупных изумрудных камней в изогнутой оправе)", "tier": "IV уровень, ювелирные украшения", "price": 9000}, {"title": "Ногтевые кольца с обсидианом (набор из 5-ти, надеваются на кончики пальцев)", "tier": "IV уровень, ювелирные украшения", "price": 9800}, {"title": "Диадема «Восточный иней» (мелкий жемчуг и один крупный алмаз в центре)", "tier": "IV уровень, ювелирные украшения", "price": 11500}, {"title": "Украшение на заказ (1 шт., IV уровень)", "tier": "IV уровень, ювелирные украшения", "price": 15000}, {"title": "Трон из слоновой кости, инкрустированный драгоценными камнями", "tier": "V уровень", "price": 50000}, {"title": "Оружие ритуальное (сабля с золотым клинком, украшенная эмалью и рубинами)", "tier": "V уровень", "price": 25000}, {"title": "Гобелен «Происхождение династии»", "tier": "V уровень", "price": 22000}, {"title": "Коллекция из 5 редчайших книг (астрономия, философия, история, медицина, мистика)", "tier": "V уровень", "price": 12000}, {"title": "Астролябия с чеканкой и эмалью (рабочий астрономический инструмент)", "tier": "V уровень", "price": 15000}, {"title": "Фонтан мраморный, трехъярусный, с лазуритовой отделкой", "tier": "V уровень", "price": 35000}, {"title": "Музыкальный ансамбль рабов (5 человек, обученных игре на традиционных инструментах)", "tier": "V уровень", "price": 28000}, {"title": "Арсенал: коллекция оружия древних героев", "tier": "V уровень", "price": 30000}, {"title": "Зал для приёмов (тронное кресло, ковры, светильники, фонтан, мебель, панно)", "tier": "V уровень", "price": 60000}, {"title": "Печать рода (уникальная вещь, позволяющая использовать её в игре для указов)", "tier": "V уровень", "price": 20000}, {"title": "Письменный стол «Рассвет Империи» (лакированный, с секретными ящиками и вставками из бирюзы)", "tier": "V уровень", "price": 14000}, {"title": "Мраморный мавзолей для предков (малый формат, декоративно-символический)", "tier": "V уровень", "price": 35000}, {"title": "Свиток «Шахнаме» ручной работы, длиной в 10 метров, с миниатюрами и позолотой", "tier": "V уровень", "price": 25000}, {"title": "Мраморная ваза с резьбой «Лев и солнце» (предназначена для залов)", "tier": "V уровень", "price": 10000}, {"title": "Ковёр «Павлинье господство» (из кашмирской шерсти с вкраплениями золотой нити)", "tier": "V уровень", "price": 12000}, {"title": "Гобелен «Исмаила» (роскошный, в натуральную величину, сюжетный)", "tier": "V уровень", "price": 15000}, {"title": "Занавеси «Трон шаха Мохаммеда II» (тяжёлый изумрудный бархат, парча, золотые кисти)", "tier": "V уровень", "price": 13000}, {"title": "Парадный кафтан с подкладом из меха каракуля", "tier": "V уровень, мужская одежда", "price": 15000}, {"title": "Шаровары из шёлка с золотой нитью", "tier": "V уровень, мужская одежда", "price": 6000}, {"title": "Плащ-дольман «Пламя власти»", "tier": "V уровень, мужская одежда", "price": 10000}, {"title": "Шапка из чернобурки с золотым навершием", "tier": "V уровень, мужская одежда", "price": 8000}, {"title": "Пояс с эмалью и драгоценными камнями", "tier": "V уровень, мужская одежда", "price": 12000}, {"title": "Сет «Голос звезды»: сапфир, алмаз, жемчуг (комплект: ожерелье, серьги, кольцо. Камни в форме капель, отражают свет при движении)", "tier": "V уровень, ювелирные украшения", "price": 18000}, {"title": "Корона «Небесный трон» (алмазы и сапфиры, резная золотая основа, 9 кристаллов по окружности)", "tier": "V уровень, ювелирные украшения", "price": 25000}, {"title": "Кольцо «Обет рубина» с гравировкой (рубин кроваво-красный, вокруг крошечные алмазы)", "tier": "V уровень, ювелирные украшения", "price": 14000}, {"title": "Комплект «Слезы семи ночей»: алмазы, обсидиан, синий топаз", "tier": "V уровень, ювелирные украшения", "price": 20000}, {"title": "Нефритовый пояс «Бессмертие» (цельная нефритовая вставка в центре, вокруг золотые цепи, гравировка с молитвой)", "tier": "V уровень, ювелирные украшения", "price": 24000}, {"title": "Золотой сет «Шахиня рассвета»: колье, кольцо и серги (рубины, алмазы, жемчуг)", "tier": "V уровень, ювелирные украшения", "price": 32000}, {"title": "Украшение на заказ (1 шт., V уровень)", "tier": "V уровень, ювелирные украшения", "price": 30000}]}, {"group": "Родовая казна: сокровища из останов", "items": [{"title": "Тебризский ковер с цветочным изображением из Азербайджана", "tier": "Азербайджан", "price": 6500}, {"title": "Боевой шлем-кулаххуд из тебризской булатной стали с золотой насечкой и кольчужной бармицей из Азербайджана", "tier": "Азербайджан", "price": 7200}, {"title": "Парадный кафтан-балапуш из золотной парчи на меху горностая из Азербайджана", "tier": "Азербайджан", "price": 8800}, {"title": "Ритуальная суфийская чаша для подаяния (кашкул) из кокосового ореха с тончайшей резьбой из Ардебиля", "tier": "Ардебиль", "price": 4200}, {"title": "Тасбих: суфийские четки из черного агата, изготовленные в мастерской при комплексе Шейха Сефи ад-Дина из Ардебиля", "tier": "Ардебиль", "price": 2200}, {"title": "Бархатный кафтан на меху горной куницы с серебряными застёжками из Ардебиля", "tier": "Ардебиль", "price": 6400}, {"title": "Лахиджанский чай в металлической коробочке из Гиляна", "tier": "Гилян", "price": 1800}, {"title": "Бочонок энзелийской осетровой икры из Гиляна", "tier": "Гилян", "price": 6200}, {"title": "Зимняя шапка из рештского шёлка с широкой опушкой из меха горной рыси из Гиляна", "tier": "Гилян", "price": 7100}, {"title": "Накидка из шкуры горного леопарда из лесов Эльбурса с шёлковым подкладом из Мазендерана", "tier": "Мазендеран", "price": 7600}, {"title": "Засахаренные сарийские апельсины с миндалем в коробочке из Мазендерана", "tier": "Мазендеран", "price": 1700}, {"title": "Бочонок белужьей икры из Мазендерана", "tier": "Мазендеран", "price": 7500}, {"title": "Коробочка с хрустящими трубочками, начиненными орехово-ванильной пастой и пропитанными ванильно-шафрановым медом из Мазендерана", "tier": "Мазендеран", "price": 2500}, {"title": "Мешок отборных зенджанских орехов и вяленой сливы из Зенджана", "tier": "Зенджан", "price": 1500}, {"title": "Сафьяновые перчатки с серебряной вышивкой и опушкой из куницы из Зенджана", "tier": "Зенджан", "price": 4600}, {"title": "Бурдюк с каспийской сушёной белугой и вяленой икрой (ашпал) из Голестана", "tier": "Голестан", "price": 3400}, {"title": "Шёлковый халат с золотым позументом и воротником из каспийской выдры из Голестана", "tier": "Голестан", "price": 7200}, {"title": "Сложносоставной туркменский лук из рога и сухожилий в тиснёном кожаном налучье из Голестана", "tier": "Голестан", "price": 5400}, {"title": "Кафтан-чепкен, подбитый мехом чернобурой лисы с золотым шитьём из Курдистана", "tier": "Курдистан", "price": 5900}, {"title": "Кувшин с курдистанским диким медом из Курдистана", "tier": "Курдистан", "price": 2100}, {"title": "Ларец с редкими сортами курдского листового табака и трубками из вишнёвого дерева из Курдистана", "tier": "Курдистан", "price": 2800}, {"title": "Коробка месопотамских фиников в густом виноградном сиропе из Багдада", "tier": "Багдад", "price": 1700}, {"title": "Роскошная накидка-абайя из тончайшего верблюжьего пуха с широкой каймой из золотой нити из Багдада", "tier": "Багдад", "price": 5800}, {"title": "Астролябия работы багдадских мастеров с арабскими таблицами созвездий из Багдада", "tier": "Багдад", "price": 8500}, {"title": "Коробка отборных керманских фисташек в соляной глазури из Кермана", "tier": "Керман", "price": 1700}, {"title": "Тончайшая шаль из белой козьей шерсти, проходящая сквозь кольцо из Кермана", "tier": "Керман", "price": 7800}, {"title": "Серебряный дорожный компас-кибланама с эмалевым циферблатом из Кермана", "tier": "Керман", "price": 4100}, {"title": "Сапоги из тонкой тиснёной кожи с золочёными шпорами и подкладкой из куницы из Илама", "tier": "Илам", "price": 5200}, {"title": "Горный кизиловый джем в глиняном запечатанном горшочке из Илама", "tier": "Илам", "price": 1500}, {"title": "Церемониальная накидка из тонкой шерсти с воротником из меха серебристой лисы из Лурестана", "tier": "Лурестан", "price": 5400}, {"title": "Парадный боевой клевец-табарзин с гравировкой в древнем стиле лурских литейщиков из Лурестана", "tier": "Лурестан", "price": 4800}, {"title": "Туесок с вяленым козьим мясом в горных пряностях из Лурестана", "tier": "Лурестан", "price": 1900}, {"title": "Туфли из позолоченного сафьяна с инкрустацией перламутром и речным жемчугом из Хузестана", "tier": "Хузестан", "price": 5100}, {"title": "Бочонок карунских речных крабов, томлёных в пряном масле с лаймом и шафраном из Хузестана", "tier": "Хузестан", "price": 2600}, {"title": "Два кожаных тубуса с чистейшим шуштерским сахаром-рафинадом и редкой персидской голубой горной солью из Хузестана", "tier": "Хузестан", "price": 3800}, {"title": "Парадные высокие сапоги из алого хамаданского сафьяна с золотым тиснением и серебряными накладками из Хамадана", "tier": "Хамадан", "price": 6900}, {"title": "Бочонок выдержанных овечьих сыров с горным шафраном и пряными травами из Хамадана", "tier": "Хамадан", "price": 2400}, {"title": "Подарочный ларец из тиснёного сафьяна с редкими заморскими благовониями (удом и амброй) с Шёлкового пути из Хамадана", "tier": "Хамадан", "price": 8000}, {"title": "Складные шахматы (шатрандж) из корневого капа туйсерканского грецкого ореха с костяными фигурами из Туйсеркана", "tier": "Туйсеркан", "price": 5400}, {"title": "Мешочек тонкоскорлупых туйсерканских грецких орехов в пряном горном меду из Туйсеркана", "tier": "Туйсеркан", "price": 1900}, {"title": "Зимний кафтан из тонкого казвинского сукна, подбитый мехом лесной куницы с жемчужными пуговицами из Казвина", "tier": "Казвин", "price": 6600}, {"title": "Коробка с миндальным печеньем на розовой воде из Казвина", "tier": "Казвин", "price": 1600}, {"title": "Горшочек с топлёным буйволиным маслом и мёдом из Кума", "tier": "Кум", "price": 1800}, {"title": "Шёлковая накидка-чадра с золотным шитьём из Кума", "tier": "Кум", "price": 6800}, {"title": "Кафтан из тончайшего верблюжьего сукна с отделкой шёлковым шнуром и мехом лисы из Семнана", "tier": "Семнан", "price": 5200}, {"title": "Вяленая пустынная баранина с пряностями в полотняном мешке из Семнана", "tier": "Семнан", "price": 1700}, {"title": "Кафтан из тяжёлой йездской золотой парчи с оторочкой из меха горной куницы из Йезда", "tier": "Йезд", "price": 8400}, {"title": "Медный астрономический глобус небесной сферы работы йездских гравёров из Йезда", "tier": "Йезд", "price": 6400}, {"title": "Коробка традиционных йездских сладостей с фисташками и кардамоном (пашмак) из Йезда", "tier": "Йезд", "price": 1800}, {"title": "Высокие сапоги для верховой езды из тонкой хорасанской кожи с шёлковым шитьём внутри и застёжками снаружи из Северного Хорасана", "tier": "Северный Хорасан", "price": 5100}, {"title": "Коробка вяленой дыни и сушёного нишапурского винограда в сахарной пудре из Северного Хорасана", "tier": "Северный Хорасан", "price": 1600}, {"title": "Настольная латунная лупа в складной оправе для чтения рукописей из Северного Хорасана", "tier": "Северный Хорасан", "price": 3200}, {"title": "Роскошный дублёный полушубок-пустин из тонкой ягнячьей кожи, расшитый золотой нитью и шёлком из Южного Хорасана", "tier": "Южный Хорасан", "price": 5600}, {"title": "Коробка сушёного дикого барбариса и пряных семян зиры из Южного Хорасана", "tier": "Южный Хорасан", "price": 1500}, {"title": "Амфора с выдержанным гератским гранатовым вином из Герата", "tier": "Герат", "price": 3600}, {"title": "Халат из гератского шёлка с ручной вышивкой и подкладкой из куницы из Герата", "tier": "Герат", "price": 7600}, {"title": "Набор охотничьих костяных манков для приманивания птицы и зверя из Герата", "tier": "Герат", "price": 2400}, {"title": "Тяжёлая накидка из меха горного волка с серебряными застёжками из Кандагара", "tier": "Кандагар", "price": 6100}, {"title": "Щит-сипар из толстой кожи индийского носорога с четырьмя золочёными умбонами из Кандагара", "tier": "Кандагар", "price": 6800}, {"title": "Коробка сушёного горного инжира и пряных орехов по-пуштунски из Кандагара", "tier": "Кандагар", "price": 1600}, {"title": "Шапка из тёмного каракуля с серебряным эгретом и вставкой из лазурита из Систана и Белуджистана", "tier": "Систан и Белуджистан", "price": 5700}, {"title": "Вяленая в пчелином воске икра сазана с озера Хамун из Систана и Белуджистана", "tier": "Систан и Белуджистан", "price": 2500}, {"title": "Породистый систанский двугорбый верблюд-бактриан с расшитой попоной и серебряным недоуздком из Систана и Белуджистана", "tier": "Систан и Белуджистан", "price": 8200}, {"title": "Парадная трость из чёрного дерева с резной рукоятью из слоновой кости из Систана и Белуджистана", "tier": "Систан и Белуджистан", "price": 4900}, {"title": "Грамотный африканский невольник (служанка или евнух), владеющий арабским языком и письмом из Систана и Белуджистана", "tier": "Систан и Белуджистан", "price": 9000}, {"title": "Связка редких страусовых перьев из африканских земель из Систана и Белуджистана", "tier": "Систан и Белуджистан", "price": 9600}, {"title": "Коробка традиционных керманшахских рисовых пряников (нан-беренджи) с маком и розовой водой из Керманшаха", "tier": "Керманшах", "price": 1600}, {"title": "Суконный полушубок на подкладке из тёмной горной куницы с золотыми застёжками из Керманшаха", "tier": "Керманшах", "price": 6200}, {"title": "Обученный горный сокол-балобан с кожаным клобучком из Керманшаха", "tier": "Керманшах", "price": 6800}, {"title": "Туфли из позолоченной кожи, расшитые ормузским жемчугом из Хормозгана", "tier": "Хормозган", "price": 6100}, {"title": "Шкатулка из панциря морской черепахи с россыпью необработанного ормузского жемчуга из Хормозгана", "tier": "Хормозган", "price": 8200}, {"title": "Кувшин с пряным рыбным соусом (махияве) и сушёными лаймами с острова Кешм из Хормозгана", "tier": "Хормозган", "price": 1700}, {"title": "Кафтан-каба из шёлковой парчи с золотым цветочным узором из Фарса", "tier": "Фарс", "price": 6900}, {"title": "Корзинка с засахаренными ширазскими розами и сушёным виноградом из Фарса", "tier": "Фарс", "price": 2200}, {"title": "Переносные солнечные часы с компасом в футляре работы ширазских математиков из Фарса", "tier": "Фарс", "price": 7500}, {"title": "Морской кафтан из тонкого заморского сукна с золотыми пуговицами из Бушира", "tier": "Бушир", "price": 5300}, {"title": "Бочонок с маринованными морскими креветками и пряностями с побережья из Бушира", "tier": "Бушир", "price": 2700}, {"title": "Бочонок с мясом персидских лангустов в пряном масле с тамариндом из Бушира", "tier": "Бушир", "price": 3200}, {"title": "Кожаный мешок отборных обжаренных зёрен йеменского кофе мокко из Аравии", "tier": "Аравия", "price": 2600}, {"title": "Кривой аравийский кинжал-джамбия в серебряных ножнах с рукоятью из рога носорога из Аравии", "tier": "Аравия", "price": 6900}, {"title": "Бочонок пряных морских гребешков, устриц и мидий с отмелей Эль-Хасы из Аравии", "tier": "Аравия", "price": 8800}]}, {"group": "Родовая казна: товары для детей и младенцев", "items": [{"title": "Деревянная погремушка (простая резьба, сушёные горошины внутри)", "tier": "I уровень", "price": 150}, {"title": "Тряпичная кукла без лица, оберегающая от дурного глаза", "tier": "I уровень", "price": 200}, {"title": "Свистулька из обожжённой глины в форме птицы", "tier": "I уровень", "price": 250}, {"title": "Шерстяное пеленальное одеяло", "tier": "I уровень", "price": 350}, {"title": "Кафтан для мальчика из хлопка, на завязках", "tier": "I уровень", "price": 450}, {"title": "Халат для девочки из хлопка с тканым поясом", "tier": "I уровень", "price": 500}, {"title": "Нитяной оберег на запястье с деревянной бусиной", "tier": "I уровень", "price": 150}, {"title": "Медная погремушка с бубенцами, защищающими от дурного глаза", "tier": "II уровень", "price": 800}, {"title": "Мяч из мягкой телячьей кожи, набитый конским волосом или шерстью", "tier": "II уровень", "price": 900}, {"title": "Комплект хлопковых распашонок с обережной вышивкой", "tier": "II уровень", "price": 1200}, {"title": "Резная лошадь на колёсах из кедра", "tier": "II уровень", "price": 1500}, {"title": "Кафтан для мальчика из крашеного сукна с тесьмой по вороту", "tier": "II уровень", "price": 1400}, {"title": "Халат для девочки из тонкого хлопка с отделкой у рукавов", "tier": "II уровень", "price": 1500}, {"title": "Серебряный браслет-оберег с бубенцом", "tier": "II уровень", "price": 1200}, {"title": "Серебряный свисток для прорезывания зубов на шёлковом шнурке", "tier": "III уровень", "price": 2500}, {"title": "Набор пелёнок из тонкого исфаханского шёлка, 3 шт.", "tier": "III уровень", "price": 3500}, {"title": "Уменьшенная лютня для обучения музыке", "tier": "III уровень", "price": 4000}, {"title": "Кафтан для мальчика из шёлка с вышивкой по подолу", "tier": "III уровень", "price": 3500}, {"title": "Халат для девочки из батиста с шёлковой каймой и поясом-лентой", "tier": "III уровень", "price": 3800}, {"title": "Серебряная подвеска-тавиз с бирюзовой бусиной и молитвой", "tier": "III уровень", "price": 3000}, {"title": "Золотая погремушка с рубиновыми вставками", "tier": "IV уровень", "price": 7500}, {"title": "Люлька из красного дерева с инкрустацией перламутром", "tier": "IV уровень", "price": 9000}, {"title": "Детский кинжал с затупленным лезвием и серебряной рукоятью", "tier": "IV уровень", "price": 8000}, {"title": "Праздничный кафтан для мальчика из парчи с жемчужными пуговицами", "tier": "IV уровень", "price": 11000}, {"title": "Праздничный халат для девочки из шёлка с речным жемчугом", "tier": "IV уровень", "price": 12000}, {"title": "Золотые серьги с бирюзой или гранатами", "tier": "IV уровень", "price": 9000}, {"title": "Колыбель из слоновой кости, покрытая сусальным золотом и обтянутая изумрудным бархатом", "tier": "V уровень", "price": 15000}, {"title": "Парадный миниатюрный шамшир для наследника, ножны украшены алмазами и сапфирами", "tier": "V уровень", "price": 20000}, {"title": "Именной золотой тавиз с цельным изумрудом и защитной молитвой", "tier": "V уровень", "price": 18000}, {"title": "Церемониальный кафтан для наследника из золототканого шёлка с собольей опушкой", "tier": "V уровень", "price": 20000}, {"title": "Церемониальный халат для юной госпожи из шёлка и парчи с меховой отделкой", "tier": "V уровень", "price": 20000}, {"title": "Именной золотой комплект: ожерелье, браслеты и подвеска-тавиз с драгоценными камнями", "tier": "V уровень", "price": 25000}]}, {"group": "Родовая казна: эксклюзивные наборы", "items": [{"title": "Набор «Скромный очаг» (Глиняная ваза с узором “волна”, тряпичный коврик “пороговый”, простенький гобелен “Листья акации” (льняной, без вышивки), занавеси из грубого хлопка)", "tier": "I уровень", "price": 2700}, {"title": "Набор «Простая красота» (Очищающее средство на основе молока и глины, масляный бальзам из оливок и мятного отвара, расчёска деревянная с грубой резьбой, травяная пудра из розы и лавра, кусочек хозяйственного мыла с пеплом граната)", "tier": "I уровень", "price": 2000}, {"title": "Набор «Скромные роды» (простая хлопковая пелёнка, глиняная чаша для воды, повивальная верёвка, мешочек с сушёными травами (ромашка, календула), мазь на основе топлёного масла и лука, оберег с красной нитью)", "tier": "I уровень", "price": 1200}, {"title": "Набор «Ткань матери» (отвар из дикого тмина и корня алтея, тканевый пояс с пеплом соли, лоскут на постель, глиняный амулет с отметиной руки)", "tier": "I уровень", "price": 500}, {"title": "Набор «Пески окраски» (отвар из коры гранатового дерева, масло чёрного тмина, глиняная миска и деревянная ложка)", "tier": "I уровень", "price": 250}, {"title": "Набор «Гладь пустыни» (паста из пчелиного воска и мирры, масло с алоэ и мёдом, соль из солёных озёр)", "tier": "I уровень", "price": 300}, {"title": "Набор «Лёгкий след» (пудра из молотого риса, сурьма в костяном флаконе, небольшой кусочек губной помады из гранатового сока)", "tier": "I уровень", "price": 500}, {"title": "Набор «Дыхание базара» (флакон с маслом лавра и мирры, небольшой мешочек с засушенной мятой, благовоние из дубового угля с корицей)", "tier": "I уровень", "price": 400}, {"title": "Набор «Зёрна граната» (натуральный пемзовый камень, масло чёрного тмина, простой деревянный маникюрный инструмент)", "tier": "I уровень", "price": 350}, {"title": "Набор «Травы для лёгкости» (травяной сбор «Очистительная трава», массажное масло «Лимон и горький миндаль», соль для ванны «Растопи лишнее»)", "tier": "I уровень", "price": 2300}, {"title": "Набор «Домашний уют» (Росписная керамическая ваза с рубиновыми гранатами, ковёр из шерсти «Сад у входа», гобелен «Кипарис и звезда», подушки с тиснением (набор из 3 шт.), занавеси «Полуденная тень»)", "tier": "II уровень", "price": 7800}, {"title": "Набор «Запах сада» (Масло для лица и шеи (миндальное с лепестками розы), пудра рисовая с лавандой, небольшая коробочка сурьмы для глаз, ароматическая вода на основе базилика, мыло из шалфея и розмарина, расчёска с костяной вставкой и простым орнаментом)", "tier": "II уровень", "price": 3000}, {"title": "Набор «Домашние роды с повитухой» (Ткань для обёртывания новорождённого (из мягкого льна), керамическая чаша для нагревания воды с ручками, травяной отвар для восстановления, масло зверобоя и розы, вышитый мешочек с благословением, повивальная лента с узором «древо жизни»)", "tier": "II уровень", "price": 2800}, {"title": "Набор «Тепло алой луны» (Сбор «Лунный настой», пояс с горчичными зёрнами, амулет с бирюзой и медной нитью, лампада с эфирной мазью)", "tier": "II уровень", "price": 1200}, {"title": "Набор «Оттенок долины» (Отвар шафрана с лепестками роз, масло миндаля с добавлением жасмина, керамическая чашка с резным узором)", "tier": "II уровень", "price": 1000}, {"title": "Набор «Шёлковый покров» (Воск с ароматом розы и сандала, масло из лепестков дамасской розы, пудра из рисовой муки с шалфеем)", "tier": "II уровень", "price": 1200}, {"title": "Набор «Цветы долины» (Минеральная пудра с добавлением лепестков роз, сурьма с шафраном, губная помада из красного шафрана и граната)", "tier": "II уровень", "price": 1200}, {"title": "Набор «Шёпот роз» (Флакон с маслом дамасской розы и жасмина, благовония с лепестками гвоздики и сандала, парфюмерный сосуд с ароматным маслом из лепестков апельсина)", "tier": "II уровень", "price": 1500}, {"title": "Набор «Розовый сад» (Натуральная пемза и мягкая щёточка из конского волоса, масло миндаля с лепестками роз, маникюрный набор из резного дерева с инкрустацией (ножницы, пилочка и пушер))", "tier": "II уровень", "price": 1200}, {"title": "Набор «Утончённая талия» (Уксус гранатовый «Для стройности», обёртывание «Глиняное прикосновение», пояс с травяными подушечками)", "tier": "II уровень", "price": 5700}, {"title": "Набор «Комната благородной дамы» (Фаянсовая ваза «Виноградная лоза», ковёр «Узор Занджана», гобелен «Олень в лесу», подушки с шёлковыми кистями (набор из 4), занавеси «Фаррух» из окрашенного льна)", "tier": "III уровень", "price": 13300}, {"title": "Набор «Утро бегим» (Парфюмированное масло из жасмина и сандала, набор цветных сурьм (чёрная, тёмно-зелёная), пудра с жемчужным порошком, крем на основе козьего молока и мёда, зеркальце в кожаном чехле, шёлковая повязка для волос, пропитанная настоем шафрана)", "tier": "III уровень", "price": 4000}, {"title": "Набор «Секреты бегим» (Сироп «Тело газели», аромасмесь для курильницы «Против излишеств», комплект «Пот в жемчужной бане»)", "tier": "III уровень", "price": 9500}, {"title": "Набор «Почётные роды в доме» (Комплект из 3 полотенец из мягкой хлопчатобумажной ткани, бронзовый таз для воды с цветочным узором, подушка с ароматом лаванды для схваток, эликсир с фиником, шафраном и мёдом, серебряная булавка-оберег «Око дитя», травяной мешочек для послеродовой бани)", "tier": "III уровень", "price": 5000}, {"title": "Набор «Цветение земли» (Настой «Рассвет розы», шерстяной пояс с шёлковой подкладкой, амулет с яшмой и золотой застёжкой, глиняная шкатулка с мазью «Лунная тень»)", "tier": "III уровень", "price": 4500}, {"title": "Набор «Цветок Керманшаха» (Смесь из корня ревеня и шафрана, масло розы с мускусом, расписная чашка из серебра с узорами)", "tier": "III уровень", "price": 3800}, {"title": "Набор «Шёлк Шираза» (Воск с добавлением шафрана и мускуса, гидролат розы и жасмина, обёртывание с мёдом и маслом миндаля)", "tier": "III уровень", "price": 4000}, {"title": "Набор «Жемчужина базара» (Минеральная пудра с перламутровым отблеском, сурьма с мускусом, помада с маслом розы и шафрана)", "tier": "III уровень", "price": 4000}, {"title": "Набор «Сокровища Хамадана» (Флакон с маслом шафрана и мускуса, благовония из амбры и смолы ладана, масло из лепестков лотоса с добавлением ванили)", "tier": "III уровень", "price": 5000}, {"title": "Набор «Лунный свет» (Пемзовый камень с порошком из лепестков жасмина, масло из мускуса и розы, маникюрный набор из серебра с гравировкой)", "tier": "IV уровень", "price": 6500}, {"title": "Набор «Тело газели» (Сироп «Тело газели», ароматическая смесь для курильницы «Против излишеств», комплект «Пот в жемчужной бане»)", "tier": "III уровень", "price": 6500}, {"title": "Набор «Ястребиная охота» (Охотничий ястреб с обучением, кожаные перчатки с вышивкой, лук из орехового дерева с резьбой, набор стрел с металлическими наконечниками (30 штук), медный фляж с узором)", "tier": "III уровень", "price": 12000}, {"title": "Набор «Зеркало предков» (Масло «Горький гранат», расчёска из орехового дерева с тюркским узором, лезвие «Песчаный зуб», бальзам «Соль земли», масло для бороды «След ветра»)", "tier": "III уровень", "price": 2800}, {"title": "Набор «Будуар бегим» (Ваза из бирюзовой керамики с позолотой, ковёр «Райский сад», гобелен «Банкет шаха Тахмаспа», шёлковые подушки с вышивкой «персидский лотос» (набор из 5 шт.), занавеси «Сияние Суз»)", "tier": "IV уровень", "price": 25000}, {"title": "Набор «Сокровище гарема» (Флакон розовой воды в хрустале, духи «Шафран и гранат» в позолоченной ампуле, золотая коробочка с сурьмой, крем для рук и шеи (миндаль + кедровая смола), пудра из жемчужной пыли с мускатом, расчёска из слоновой кости, лак для ногтей (на основе трав), шкатулка с ладанными саше)", "tier": "IV уровень", "price": 8000}, {"title": "Набор «Роды знатной госпожи» (Шёлковое покрывало для роженицы, таз для омовений из чеканной меди с символом «Женская звезда», курильница с благовониями (ладан, мирра, фимиам), успокоительное питьё с миндалём, шафраном и фиником, сандаловое масло для массажа, декоративная подушка в колыбель с молитвой, вышитой золотом, повитуха с гаремным званием и амулетами)", "tier": "IV уровень", "price": 9500}, {"title": "Набор «Кровь земли» (Чай «Голос шафрана», пояс «Тепло матушки», амулет «Око матери», лоскут с серебряной вышивкой, масло «Тихий гранат»)", "tier": "IV уровень", "price": 9000}, {"title": "Набор «Золотой покров империи» (Паста из шафрана, золота в порошке и лепестков жасмина, масло лотоса с редким белым мускусом, золотая кисточка и расписной сосуд из фарфора)", "tier": "IV уровень", "price": 6000}, {"title": "Набор «Нежность царства» (Ритуальный воск с шафраном, белым мускусом и золотом, масло из жасмина, можжевельника и редкого лотоса, ванна с лепестками роз и благовониями)", "tier": "IV уровень", "price": 6000}, {"title": "Набор «Шахский блеск» (Пудра с добавлением золотой пыли и лепестков жасмина, сурьма с белым мускусом и редкими травами, румяна с экстрактом персика и протёртыми лепестками дамасской розы, помада с шафраном, мускусом и розовым маслом)", "tier": "IV уровень", "price": 7000}, {"title": "Набор «Имперский шлейф» (Флакон из золота и дымчатого хрусталя, украшенный эмалью и изумрудами, благовония «Зов Золотой пантеры», масло «Тайна Бахара»)", "tier": "IV уровень", "price": 12000}, {"title": "Набор «Фигура лани» (Вода с розмарином из Лурестана, масло из персидского шафрана, шёлковая щётка с узором «Слёзы кипариса», лунная расписная миска для ритуальных смесей, программа на 10 дней с личным уходом служанки)", "tier": "IV уровень", "price": 12000}, {"title": "Набор «Величие охотника» (Экзотический ястреб с украшенным ошейником, сабля охотничья с золотой гравировкой, лук из редкого дерева с инкрустацией камней, кожаный колчан с драгоценными украшениями (50 стрел), охотничья сабля и кинжал с резной рукоятью, сумка для трофеев из бархата и кожи)", "tier": "IV уровень", "price": 25500}, {"title": "Набор «Обряд стали» (Масло «Цвет шафрана», бритва «Чистота рода», порошок «Белый пепел», гребень «Свет воина», масло «Воля воина»)", "tier": "IV уровень", "price": 6000}, {"title": "Набор «Уголок дымных бесед» (Кальян среднего размера с чеканным корпусом и стеклянной колбой, украшенной узором «Лепестки граната», щипцы для угля из бронзы, смеси табака с ароматом инжира, мяты и розы (в расписных баночках), коврик под кальян с бахромой, подставка для фруктов и орешков)", "tier": "IV уровень", "price": 8000}, {"title": "Набор «Зал торжеств» (Мраморная ваза с резьбой «Лев и солнце», ковёр «Павлинье господство», гобелен «Триумф Исмаила», подушки из парчи с изумрудной вышивкой (набор из 6), занавеси «Трон шаха Мохаммеда II»)", "tier": "V уровень", "price": 45000}, {"title": "Набор «Царь охоты» (Экзотический львиный пёс (боевой охотничий пёс, породистый и тренированный), слоновая сабля с позолотой и инкрустацией драгоценных камней, лук из редчайшего дерева с золотой гравировкой и драгоценной инкрустацией, колчан из кожи экзотических животных с позолоченной фурнитурой (60 стрел из особой стали), парадный охотничий кинжал с рукоятью из слоновой кости, украшенный рубинами и сапфирами, ястреб с серебряным ошейником и кованой клеткой из меди с драгоценными вставками, роскошный бархатный плащ с вышивкой в виде охотничьих сцен, подарочный набор редких охотничьих припасов: ароматы, мази для ухода за оружием и перчатками)", "tier": "V уровень", "price": 60000}, {"title": "Набор «Покой льва» (Масло «Слово огня», ритуальная бритва «Голос предков», шарик «Дыхание гор», гребень «Сердце державы», масло для бороды «Венец степи»)", "tier": "V уровень", "price": 13000}, {"title": "Набор «Обитель дымного величия» (Изысканный кальян из белого агата с инкрустацией из золота и редких драгоценных камней, царская курительная трубка из чёрного дерева с мундштуком из нефрита, нарды из инкрустированного перламутром кедра с тайным отделением, каллиграфическая шкатулка с пятью сортами элитного табака, пепельница из чеканного золота с эмалью, столик с мраморной столешницей на ножках из латуни, коврик из персидского шёлка, пара шёлковых подушек с кистями, ларец с благовониями для курильни)", "tier": "V уровень", "price": 28000}, {"title": "Набор «Священная комната» (Коран с золотым тиснением и резной обложкой, молитвенный коврик с узором «Восход солнца», резная деревянная михрабная ниша, медный светильник с орнаментом, чаша для омовений из серебра с позолотой, курильница с ладаном и миррой, ткань для покрывала с каллиграфией суры из Корана, набор чёток из дерева и янтаря)", "tier": "IV–V уровень", "price": 25000}, {"title": "Набор «Праздник в гареме» (Маленькие подносы с восточными сладостями и фруктами (инжир, финики, гранаты и медовые лепёшки), набор музыкальных инструментов: сандури, тамбурин и свистульки, плюшевые подушки и низкие пуфики с узорами, аромалампы с жасминовым и розовым маслом, веера из павлиньих перьев и тончайшего шёлка, шёлковые платки и лёгкие халаты с вышивкой, медные подсвечники с резьбой и ароматические свечи, кувшин и чаши из цветного стекла, ассорти из свежих фруктов (гранаты, виноград, инжир, сладкие дыни), медовые лепёшки с орехами и розовой водой, финики, фаршированные миндалём, молочный кисель с шафраном и кардамоном, ароматный зелёный чай с лепестками розы и мятой, свежий айран с лёгкой солью и огуречными дольками)", "tier": "III–V уровень", "price": 17500}, {"title": "Набор «Свет завета» (Масло «Дыхание граната», серебряный нож «Зов Исмаила», кафтан «Первый меч», фигурка жеребца из серебра, свиток с гимном «Мухаммад, свет путей»)", "tier": "IV–V уровень", "price": 18000}]}, {"group": "Родовая казна: дом Турекской гнедой", "items": [{"title": "Турекская гнедая (Сефевидская элита)", "tier": "Тёмная, почти чёрная, зеркальная шерсть; самая элитная, выносливая боевая и походная лошадь Сефевидов.", "price": 15000}, {"title": "Турекская Пони (миниатюрная линия)", "tier": "Низкорослая чёрная пони от турекской крови; спокойна, устойчива в дороге и для детей знати.", "price": 12000}, {"title": "Османский Трофейный Конь", "tier": "Привезён с полей боя Багдада; скор и силён, требует опытного всадника.", "price": 10000}, {"title": "Нишапурская Степная", "tier": "Караванная лошадь, выносливая и неприхотливая, годна для длительных переходов.", "price": 5000}, {"title": "Фарская Горная", "tier": "Крепкая и мелкая, прирождённая для каменистых троп и гор.", "price": 5000}, {"title": "Исфаханская Курьерская", "tier": "Лёгкая и быстрая лошадь для гонцов и почтовых связей.", "price": 5000}, {"title": "Тебризская Парадная", "tier": "Породистая и почётная при шахском дворе.", "price": 8000}, {"title": "Керманская Ночная", "tier": "Чёрная, спокойная порода, устойчиво служит в ночных переходах.", "price": 5000}, {"title": "Ширазская Пустынная", "tier": "Сухая, выносливая, приспособлена к длинным марш-броскам по пескам.", "price": 5000}, {"title": "Карабахская Горная", "tier": "Лёгкая и упругая, уверенно держится на склонах.", "price": 5000}, {"title": "Бухарская Тягловая", "tier": "Крупная степная порода для тягловых работ и обозов.", "price": 5000}, {"title": "Самаркандская Гладкошёрстная", "tier": "Изящная парадная лошадь с высоким шагом.", "price": 5000}, {"title": "Смирнская Торговая", "tier": "Спокойная и надёжная для перевозок.", "price": 5000}, {"title": "Киликийская Горная", "tier": "Крепкая для холмов и жаркого климата.", "price": 5000}, {"title": "Румелийская Турнирная", "tier": "Породистая для состязаний и турниров.", "price": 6000}, {"title": "Аравийская Чистокровная", "tier": "Тонкокостная благородная порода.", "price": 8000}, {"title": "Недждийская Пустынная", "tier": "Жилистая, долго идёт без воды.", "price": 5000}, {"title": "Кипрская Легконогая", "tier": "Гибкая и послушная для парадов.", "price": 5000}, {"title": "Сирийская Караванная", "tier": "Умная и спокойная для караванной службы.", "price": 5000}, {"title": "Дамасская Парадная", "tier": "Парадная лошадь, украшенная шёлком.", "price": 7000}, {"title": "Венгерская Турнирная", "tier": "Сильная и выносливая для турниров.", "price": 8000}, {"title": "Польская Ляховка", "tier": "Лёгкая порода для походов.", "price": 8000}, {"title": "Немецкий Ганноверский", "tier": "Крупный универсальный конь для возов и кавалерии.", "price": 8000}, {"title": "Венецианская Лёгкая", "tier": "Изящная для городской езды.", "price": 8000}, {"title": "Флорентийская Парадная", "tier": "Итальянская лошадь для двора и церемоний.", "price": 8000}, {"title": "Ювелирный набор «Парад Востока»", "tier": "Инкрустация жемчугом для уздечки и сбруи.", "price": 10000}, {"title": "Ювелирный набор «Дворянский Восток»", "tier": "Изумруды и эмалевые вставки для парадных обвесов.", "price": 9000}, {"title": "Обвес «Боевой»", "tier": "Нагрудные и щёчные пластины для защиты в битве.", "price": 4000}, {"title": "Набор «Полевой»", "tier": "Практичная фурнитура для походного обмундирования.", "price": 3000}, {"title": "Отливка подков по заказу", "tier": "Индивидуальные подковы с орнаментом и гербом.", "price": 2500}, {"title": "Амулеты и обереги для коня", "tier": "Традиционные защитные предметы против бед и сглаза.", "price": 2000}]}];
+
+  // Массивы выбранных тегов
+  let selectedReceivers = [];
+  let selectedGivers = [];
+
+  function focusTagInput(inputId) {
+    document.getElementById(inputId).focus();
+  }
+
+  // Настройка мультиселекта чипсов БЕЗ АВАТАРОК
+  function setupTagMultiSelect(containerId, inputId, menuId, selectedArray) {
+    const container = document.getElementById(containerId);
+    const input = document.getElementById(inputId);
+    const menu = document.getElementById(menuId);
+
+    function renderChips() {
+      container.querySelectorAll(".text-chip").forEach(c => c.remove());
+
+      selectedArray.forEach((name, index) => {
+        const chip = document.createElement("div");
+        chip.className = "text-chip";
+        chip.innerHTML = `
+          <span>${name}</span>
+          <span class="chip-remove" title="Убрать">✕</span>
+        `;
+        chip.querySelector(".chip-remove").addEventListener("click", (e) => {
+          e.stopPropagation();
+          selectedArray.splice(index, 1);
+          renderChips();
+        });
+        container.insertBefore(chip, input);
+      });
+    }
+
+    function renderMenu(filterText) {
+      const q = (filterText || "").toLowerCase().trim();
+      let html = "";
+      let foundAny = false;
+
+      const matches = CHARACTERS_LIST.filter(name => {
+        const already = selectedArray.includes(name);
+        const matchQuery = !q || name.toLowerCase().includes(q);
+        return !already && matchQuery;
+      });
+
+      if (matches.length > 0) {
+        foundAny = true;
+        html += `<div class="combo-group-title">Персонажи Державы</div>`;
+        matches.forEach(name => {
+          const safeName = name.replace(/"/g, '&quot;');
+          html += `
+            <div class="combo-option" data-name="${safeName}">
+              <span><b>${name}</b></span>
+              <span style="color:var(--gold-soft); font-size:11px;">+ выбрать</span>
+            </div>
+          `;
+        });
+      }
+
+      if (!foundAny) {
+        html = `<div class="combo-empty">Ничего не найдено (нажмите Enter для ввода своего варианта)</div>`;
+      }
+
+      menu.innerHTML = html;
+
+      menu.querySelectorAll(".combo-option").forEach(opt => {
+        opt.addEventListener("mousedown", (e) => {
+          e.preventDefault();
+          const name = opt.getAttribute("data-name");
+          if (!selectedArray.includes(name)) {
+            selectedArray.push(name);
+            renderChips();
+            input.value = "";
+            renderMenu("");
+          }
+        });
+      });
+    }
+
+    input.addEventListener("focus", () => {
+      document.querySelectorAll(".combo-menu.open").forEach(m => {
+        if (m !== menu) m.classList.remove("open");
+      });
+      renderMenu(input.value);
+      menu.classList.add("open");
+    });
+
+    input.addEventListener("input", () => {
+      renderMenu(input.value);
+      menu.classList.add("open");
+    });
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const val = input.value.trim();
+        if (val && !selectedArray.includes(val)) {
+          selectedArray.push(val);
+          renderChips();
+          input.value = "";
+          renderMenu("");
+        }
+      } else if (e.key === "Backspace" && !input.value && selectedArray.length > 0) {
+        selectedArray.pop();
+        renderChips();
+        renderMenu("");
+      }
+    });
+
+    input.addEventListener("blur", () => {
+      setTimeout(() => {
+        menu.classList.remove("open");
+      }, 180);
+    });
+
+    renderChips();
+  }
+
+  // Настройка автокомплита товара
+  function setupTreasureCombo(wrapEl) {
+    const input = wrapEl.querySelector(".treasure-input");
+    const menu = wrapEl.querySelector(".combo-menu");
+
+    function renderMenu(filterText) {
+      const q = (filterText || "").toLowerCase().trim();
+      let html = "";
+      let foundAny = false;
+
+      PRIZE_GROUPS.forEach(group => {
+        const matches = group.items.filter(item => {
+          return !q || item.title.toLowerCase().includes(q) || (item.tier && item.tier.toLowerCase().includes(q));
+        });
+
+        if (matches.length > 0) {
+          foundAny = true;
+          html += `<div class="combo-group-title">${group.group}</div>`;
+          matches.forEach(item => {
+            const safeTitle = item.title.replace(/"/g, '&quot;');
+            const priceTag = item.price ? `<span class="combo-option-price">${item.price.toLocaleString("ru-RU")} абб.</span>` : "";
+            html += `
+              <div class="combo-option" data-title="${safeTitle}">
+                <span>${item.title}</span>
+                ${priceTag}
+              </div>
+            `;
+          });
+        }
+      });
+
+      if (!foundAny) {
+        html = `<div class="combo-empty">Не найдено в каталоге (можно оставить свой текст)</div>`;
+      }
+
+      menu.innerHTML = html;
+
+      menu.querySelectorAll(".combo-option").forEach(opt => {
+        opt.addEventListener("mousedown", (e) => {
+          e.preventDefault();
+          input.value = opt.getAttribute("data-title");
+          menu.classList.remove("open");
+        });
+      });
+    }
+
+    input.addEventListener("focus", () => {
+      document.querySelectorAll(".combo-menu.open").forEach(m => {
+        if (m !== menu) m.classList.remove("open");
+      });
+      renderMenu(input.value);
+      menu.classList.add("open");
+    });
+
+    input.addEventListener("input", () => {
+      renderMenu(input.value);
+      menu.classList.add("open");
+    });
+
+    input.addEventListener("blur", () => {
+      setTimeout(() => {
+        menu.classList.remove("open");
+      }, 180);
+    });
+  }
+
+  // Добавление строки дара (с полем Количество)
+  function addTreasureRow(itemVal = '', qtyVal = '1', eventVal = '', extraVal = '', afterRow = null) {
+    const container = document.getElementById("treasureRowsContainer");
+    const row = document.createElement("div");
+    row.className = "action-row";
+    row.innerHTML = `
+      <div class="combo-wrap" style="position: relative;">
+        <input type="text" class="input-text treasure-input" placeholder="Название дара / товара (поиск)..." value="${itemVal.replace(/"/g, '&quot;')}" autocomplete="off">
+        <span class="combo-arrow" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--gold-soft); font-size: 11px; pointer-events: none;">▼</span>
+        <div class="combo-menu"></div>
+      </div>
+
+      <div>
+        <input type="number" class="input-text t-qty" placeholder="Кол-во" value="${qtyVal}" min="1" max="999" title="Количество">
+      </div>
+
+      <div>
+        <input type="text" class="input-text t-event" placeholder="Повод (свадьба, победа...)" value="${eventVal.replace(/"/g, '&quot;')}" autocomplete="off">
+      </div>
+
+      <div>
+        <input type="text" class="input-text t-extra" placeholder="Особые примечания..." value="${extraVal.replace(/"/g, '&quot;')}" autocomplete="off">
+      </div>
+
+      <div class="row-actions">
+        <button type="button" class="dup-row-btn" onclick="duplicateTreasureRow(this)" title="Продублировать дар">❐</button>
+        <button type="button" class="remove-row-btn" onclick="removeTreasureRow(this)" title="Убрать из описи">✕</button>
+      </div>
+    `;
+
+    if (afterRow && afterRow.parentNode === container) {
+      afterRow.insertAdjacentElement("afterend", row);
+    } else {
+      container.appendChild(row);
+    }
+
+    setupTreasureCombo(row.querySelector(".combo-wrap"));
+  }
+
+  function duplicateTreasureRow(btn) {
+    const sourceRow = btn.closest(".action-row");
+    if (!sourceRow) return;
+    const itemVal = sourceRow.querySelector(".treasure-input").value;
+    const qtyVal = sourceRow.querySelector(".t-qty").value || '1';
+    const eventVal = sourceRow.querySelector(".t-event").value;
+    const extraVal = sourceRow.querySelector(".t-extra").value;
+    addTreasureRow(itemVal, qtyVal, eventVal, extraVal, sourceRow);
+  }
+
+  function removeTreasureRow(btn) {
+    const container = document.getElementById("treasureRowsContainer");
+    if (container.querySelectorAll(".action-row").length > 1) {
+      btn.closest(".action-row").remove();
+    } else {
+      const row = btn.closest(".action-row");
+      row.querySelector(".treasure-input").value = "";
+      row.querySelector(".t-qty").value = "1";
+      row.querySelector(".t-event").value = "";
+      row.querySelector(".t-extra").value = "";
+    }
+  }
+
+  // Отправка подношений в государственную таблицу на вкладку "Сокровищница" с правильным количеством
+  async function submitRoyalGifts() {
+    const submitBtn = document.getElementById("submitBtn");
+
+    if (selectedReceivers.length === 0) {
+      alert("Пожалуйста, укажите хотя бы одного получателя сокровищ (пункт 1).");
+      focusTagInput("receiverInput");
+      return;
+    }
+
+    const rows = Array.from(document.querySelectorAll("#treasureRowsContainer .action-row"));
+    const itemsList = [];
+
+    rows.forEach(r => {
+      const name = r.querySelector(".treasure-input").value.trim();
+      const qty = parseInt(r.querySelector(".t-qty").value) || 1;
+      const eventVal = r.querySelector(".t-event").value.trim();
+      const extraVal = r.querySelector(".t-extra").value.trim();
+      if (name) {
+        itemsList.push({ name, qty, event: eventVal || "—", extra: extraVal || "—" });
+      }
+    });
+
+    if (itemsList.length === 0) {
+      alert("Внесите хотя бы одно наименование дара или сокровища (пункт 3).");
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.innerText = "Скрепление печатью и внесение в сокровищницу...";
+
+    const giversStr = selectedGivers.length > 0 ? selectedGivers.join(", ") : "Анонимный благодетель";
+    const receiversStr = selectedReceivers.join(", ");
+    const currentDate = new Date().toLocaleString("ru-RU", { timeZone: "Europe/Moscow" });
+
+    try {
+      for (const receiverName of selectedReceivers) {
+        for (const it of itemsList) {
+          const payloadText = JSON.stringify({
+            name: it.name,
+            giver: giversStr,
+            event: it.event,
+            extra: it.extra
+          });
+
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              character: receiverName,
+              sender: giversStr,
+              category: "Сокровищница",
+              text: payloadText,
+              quantity: it.qty,
+              date: currentDate
+            })
+          });
+        }
+      }
+
+      showToast();
+
+      const summaryBox = document.getElementById("manifestSummary");
+      summaryBox.style.display = "block";
+      summaryBox.innerHTML = `
+        <div style="font-weight:bold; color:var(--gold-light); margin-bottom:6px;">✦ Подношение скреплено шахской печатью:</div>
+        <div><b>Получатели:</b> ${receiversStr}</div>
+        <div><b>Дарители:</b> ${giversStr}</div>
+        <div><b>Преподнесённые сокровища:</b> ${itemsList.map(i => `${i.name} (${i.qty} шт.)`).join(", ")}</div>
+        <div style="margin-top:6px; font-size:12.5px; color:var(--muted); font-style:italic;">
+          Все записи успешно отправлены на вторую страницу «Сокровищница» в таблицы с учетом указанного количества.
+        </div>
+      `;
+
+      setTimeout(() => {
+        selectedReceivers = [];
+        selectedGivers = [];
+        setupTagMultiSelect("receiverTagContainer", "receiverInput", "receiverMenu", selectedReceivers);
+        setupTagMultiSelect("giverTagContainer", "giverInput", "giverMenu", selectedGivers);
+        document.getElementById("treasureRowsContainer").innerHTML = "";
+        addTreasureRow();
+        submitBtn.disabled = false;
+        submitBtn.innerText = "Скрепить печатью и внести в сокровищницу";
+      }, 1800);
+
+    } catch (err) {
+      console.error("Ошибка при отправке в сокровищницу:", err);
+      alert("Не удалось отправить запись в государственную таблицу. Проверьте соединение.");
+      submitBtn.disabled = false;
+      submitBtn.innerText = "Скрепить печатью и внести в сокровищницу";
+    }
+  }
+
+  function showToast() {
+    const toast = document.getElementById("toast");
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 3000);
+  }
+
+  // Инициализация
+  setupTagMultiSelect("receiverTagContainer", "receiverInput", "receiverMenu", selectedReceivers);
+  setupTagMultiSelect("giverTagContainer", "giverInput", "giverMenu", selectedGivers);
+  addTreasureRow();
+</script>
+
+</body>
+</html>
