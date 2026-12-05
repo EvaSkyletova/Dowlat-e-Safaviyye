@@ -141,7 +141,7 @@
             text-shadow: 0 0 10px rgba(251, 232, 166, 0.4);
         }
 
-        /* ===== СТИЛИ КАК У СЕФИ ===== */
+        /* ===== ОБЩАЯ ШИРИНА КАК У СЕФИ ===== */
         .sheet-wrapper { 
             width: 100%; 
             max-width: 1200px; 
@@ -150,24 +150,14 @@
             box-sizing: border-box; 
         }
 
-        /* Выносим кнопку "Назад" в отдельный блок, чтобы она стояла ровно */
-        .back-nav-container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto 15px auto;
-            padding: 0 20px;
-            display: flex;
-            justify-content: flex-start;
-            box-sizing: border-box;
-        }
-
+        /* Верхняя панель (Кнопка + Плеер) */
         .top-nav-bar {
             width: 100%;
             max-width: 1200px;
             margin: 0 auto 15px auto;
             padding: 0;
             display: flex;
-            justify-content: flex-end; /* Плеер справа */
+            justify-content: space-between;
             align-items: center;
             box-sizing: border-box;
             flex-wrap: wrap;
@@ -202,7 +192,7 @@
             box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
         }
 
-        /* ===== УМЕНЬШЕННЫЙ ПЛЕЕР ===== */
+        /* Плеер (уменьшен по высоте, чтобы не раздвигать верхнюю панель) */
         .music-player-wrap {
             display: inline-flex;
             align-items: center;
@@ -210,7 +200,7 @@
             background: rgba(14, 14, 16, 0.9);
             border: 1px solid var(--line);
             border-radius: 6px;
-            padding: 6px 12px; /* Уменьшили отступы */
+            padding: 4px 12px; 
             box-shadow: 0 4px 15px rgba(0,0,0,0.5);
             font-size: 11px;
             color: var(--gold-light);
@@ -222,13 +212,13 @@
             background: none;
             border: 1px solid var(--gold-soft);
             color: var(--gold-light);
-            width: 24px; /* Уменьшили кнопку */
-            height: 24px;
+            width: 22px; 
+            height: 22px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 10px;
+            font-size: 9px;
             transition: all 0.2s ease;
             flex-shrink: 0;
         }
@@ -242,8 +232,8 @@
         .music-info-area {
             display: flex;
             flex-direction: column;
-            gap: 4px;
-            min-width: 160px; /* Уменьшили ширину */
+            gap: 2px;
+            min-width: 160px; 
         }
 
         .music-meta {
@@ -266,7 +256,7 @@
 
         .music-progress-bar {
             width: 100%;
-            height: 4px;
+            height: 3px;
             background: rgba(255, 255, 255, 0.1);
             border-radius: 3px;
             position: relative;
@@ -417,7 +407,6 @@
         .tab-btn:hover { border-color: var(--gold); color: var(--gold-light); background: rgba(212, 175, 55, 0.1); }
         .tab-btn.active { background: linear-gradient(90deg, #b89947, #d4af37, #b89947); color: #121008; border-color: var(--gold-light); box-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
 
-        /* ===== ОТСТУПЫ ТЕКСТА КАК У СЕФИ ===== */
         .tab-content { display: none; line-height: 1.85; font-size: 14.5px; color: var(--text); animation: fadeIn 0.4s ease-out forwards; background: var(--panel-soft); padding: 24px 28px; border-radius: 4px; border: 1px solid var(--line); word-break: break-word; overflow-wrap: break-word; }
         .tab-content.active { display: block; }
 
@@ -779,13 +768,9 @@
     </header>
 
 <div class="sheet-wrapper">
-    <!-- Вынесли кнопку "Назад" в отдельный контейнер, чтобы она стояла ровно как у Сефи -->
-    <div class="back-nav-container">
-        <a href="ankets.html" class="back-btn">← К списку анкет</a>
-    </div>
-
-    <!-- Плеер сдвинут вправо и уменьшен -->
     <div class="top-nav-bar">
+        <a href="ankets.html" class="back-btn">← К списку анкет</a>
+
         <div class="music-player-wrap">
             <button type="button" class="music-toggle-btn" id="musicToggleBtn" onclick="toggleMusic()" title="Воспроизвести / Пауза">▶</button>
             <div class="music-info-area">
