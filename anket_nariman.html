@@ -5,13 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Анкета: Нариман</title>
 
-    <!-- Иконка вкладки -->
     <link rel="icon" type="image/png" href="leo.png">
 
     <style>
-        /* ========================================= */
-        /* ПОДКЛЮЧЕНИЕ ШРИФТА YIPES                  */
-        /* ========================================= */
         @font-face {
             font-family: 'Yipes';
             src: url('yipes-regular.otf') format('opentype');
@@ -34,7 +30,6 @@
             --panel-dark: rgba(14, 14, 16, 0.95);
         }
 
-        /* Золотая стрелочка для всего сайта */
         body, *, a, button, .tab-btn, input, select, textarea, option, optgroup, .custom-select-box, .custom-select-dropdown, .custom-select-option {
             cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2l18 10-8 3-4 7z' fill='%23d4af37' stroke='%238c6a08' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E"), auto !important;
         }
@@ -59,7 +54,6 @@
             overflow-y: auto;
         }
 
-        /* Эффект «пуньк» при клике */
         .click-echo {
             position: fixed;
             width: 12px;
@@ -77,7 +71,6 @@
             100% { width: 80px; height: 80px; opacity: 0; box-shadow: 0 0 30px rgba(212, 175, 55, 0); }
         }
 
-        /* Тонкий золотой скроллбар */
         * {
             scrollbar-width: thin;
             scrollbar-color: var(--gold-dark) transparent;
@@ -87,7 +80,6 @@
         ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 
-        /* ЕДИНАЯ ШАПКА САЙТА */
         .site-header {
             display: flex;
             justify-content: center;
@@ -117,9 +109,7 @@
             transition: transform 0.3s ease;
         }
 
-        .nav-logo:hover {
-            transform: scale(1.1);
-        }
+        .nav-logo:hover { transform: scale(1.1); }
 
         .site-nav a {
             color: var(--text);
@@ -145,29 +135,25 @@
             transition: width 0.3s ease;
         }
 
-        .site-nav a:hover::after, .site-nav a.active::after {
-            width: 100%;
-        }
-
+        .site-nav a:hover::after, .site-nav a.active::after { width: 100%; }
         .site-nav a:hover, .site-nav a.active {
             color: var(--gold-light);
             text-shadow: 0 0 10px rgba(251, 232, 166, 0.4);
         }
 
-        /* ОСНОВНОЙ КОНТЕЙНЕР АНКЕТЫ */
         .sheet-wrapper { 
             width: 100%; 
-            max-width: 1200px; 
-            margin: 20px auto 60px; 
+            max-width: 1250px; 
+            margin: 30px auto 60px; 
             padding: 0 20px; 
             box-sizing: border-box; 
         }
 
         .top-nav-bar {
             width: 100%;
-            max-width: 1200px;
-            margin: 0 auto 15px auto;
-            padding: 0 20px;
+            max-width: 1250px;
+            margin: 0 auto 20px auto;
+            padding: 0;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -185,10 +171,10 @@
             font-size: 12px;
             letter-spacing: 1.5px;
             text-transform: uppercase;
-            padding: 8px 14px;
-            background: rgba(14, 14, 16, 0.85);
+            padding: 9px 18px;
+            background: var(--panel-dark);
             border: 1px solid var(--line);
-            border-radius: 4px;
+            border-radius: 6px;
             transition: all 0.3s ease;
             box-shadow: 0 4px 15px rgba(0,0,0,0.5);
             font-weight: bold;
@@ -198,13 +184,12 @@
 
         .back-btn:hover {
             border-color: var(--gold);
-            background: rgba(212, 175, 55, 0.15);
+            background: rgba(212, 175, 55, 0.12);
             color: #fff;
             transform: translateX(-3px);
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
         }
 
-        /* ПЕРЕКЛЮЧАТЕЛЬ МУЗЫКАЛЬНОГО ПЛЕЕРА СПРАВА */
         .music-player-wrap {
             display: inline-flex;
             align-items: center;
@@ -291,8 +276,8 @@
             border: 1px solid var(--line); 
             border-top: 2px solid var(--gold); 
             border-bottom: 2px solid var(--gold); 
-            border-radius: 6px; 
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9); 
+            border-radius: 12px; 
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), inset 0 0 25px rgba(212, 175, 55, 0.05); 
             overflow: hidden; 
             box-sizing: border-box; 
         }
@@ -355,7 +340,7 @@
             letter-spacing: 1.2px; 
             text-transform: uppercase; 
             transition: all 0.3s ease; 
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
             text-align: center; 
             margin-bottom: 10px;
         }
@@ -367,7 +352,7 @@
             transform: translateY(-2px); 
         }
 
-                .treasury-sidebar-btn {
+        .treasury-sidebar-btn {
             width: 100%; 
             padding: 14px 16px; 
             background: linear-gradient(145deg, rgba(212, 175, 55, 0.15), rgba(14, 14, 16, 0.95)); 
@@ -411,14 +396,14 @@
             left: 130%;
         }
 
-        .sheet-content { padding: 30px 40px; display: flex; flex-direction: column; min-width: 0; box-sizing: border-box; }
+        .sheet-content { padding: 30px 50px; display: flex; flex-direction: column; min-width: 0; box-sizing: border-box; }
 
         .tabs-header { display: flex; gap: 10px; padding-bottom: 15px; margin-bottom: 22px; border-bottom: 1px solid var(--line); width: 100%; flex-wrap: wrap; }
         .tab-btn { flex: 1; min-width: 110px; background: var(--panel-dark); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 11px 12px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; text-align: center; transition: all 0.3s ease; white-space: nowrap; font-weight: bold; }
         .tab-btn:hover { border-color: var(--gold); color: var(--gold-light); background: rgba(212, 175, 55, 0.1); }
         .tab-btn.active { background: linear-gradient(90deg, #b89947, #d4af37, #b89947); color: #121008; border-color: var(--gold-light); box-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
 
-        .tab-content { display: none; line-height: 1.85; font-size: 14.5px; color: var(--text); animation: fadeIn 0.4s ease-out forwards; background: var(--panel-soft); padding: 24px 28px; border-radius: 4px; border: 1px solid var(--line); word-break: break-word; overflow-wrap: break-word; }
+        .tab-content { display: none; line-height: 1.85; font-size: 14.5px; color: var(--text); animation: fadeIn 0.4s ease-out forwards; background: var(--panel-soft); padding: 30px 36px; border-radius: 4px; border: 1px solid var(--line); word-break: break-word; overflow-wrap: break-word; }
         .tab-content.active { display: block; }
 
         p { margin: 0 0 16px 0; text-align: justify; white-space: pre-line; }
@@ -426,7 +411,6 @@
 
         .family-key { color: var(--gold-soft); text-transform: uppercase; font-size: 11px; letter-spacing: 1px; font-weight: bold; }
 
-        /* КАСТОМНЫЙ ВЫПАДАЮЩИЙ СПИСОК (Стилизованный под сайт) */
         .custom-select-wrapper {
             position: relative;
             user-select: none;
@@ -505,9 +489,6 @@
             color: var(--gold-light);
         }
 
-        /* ========================================= */
-        /* ШКАЛЫ РЕПУТАЦИИ                           */
-        /* ========================================= */
         .reputation-stack {
             display: flex;
             flex-direction: column;
@@ -587,9 +568,6 @@
         .fill-yellow { background: linear-gradient(90deg, #d4af37, #fbe8a6); box-shadow: 0 0 10px rgba(212, 175, 55, 0.4); }
         .fill-green { background: linear-gradient(90deg, #27ae60, #2ecc71); box-shadow: 0 0 10px rgba(46, 204, 113, 0.4); }
 
-        /* ========================================= */
-        /* МОДАЛЬНОЕ ОКНО                            */
-        /* ========================================= */
         .modal-overlay { 
             position: fixed; 
             top: 0; left: 0; width: 100%; height: 100%; 
@@ -609,14 +587,15 @@
             border-bottom: 2px solid var(--gold); 
             border-radius: 6px; 
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9); 
-            max-width: 480px; 
+            max-width: 520px; 
             width: 100%; 
             padding: 28px 24px; 
             position: relative; 
         }
 
         .treasury-modal-card {
-            max-width: 650px;
+            max-width: 1000px;
+            width: 96%;
         }
 
         .modal-header { margin-bottom: 18px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
@@ -675,37 +654,52 @@
 
         .modal-status { margin-top: 10px; font-size: 12.5px; text-align: center; display: none; }
 
-        /* СПИСОК ИМУЩЕСТВА В СОКРОВИЩНИЦЕ */
         .treasury-list {
-            max-height: 350px;
+            max-height: 550px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            padding-right: 4px;
+            gap: 12px;
+            padding-right: 6px;
         }
 
         .treasury-item {
             background: var(--panel-dark);
             border: 1px solid var(--line);
             border-left: 3px solid var(--gold);
-            padding: 12px 16px;
+            padding: 14px 18px;
             border-radius: 4px;
-            font-size: 13.5px;
+            font-size: 14px;
             color: var(--text);
-            line-height: 1.6;
+            line-height: 1.65;
         }
 
-        .treasury-item-date {
-            font-size: 11px;
+        /* МЕТАДАННЫЕ (ДАТА, ОТПРАВИТЕЛЬ, ПОВОД, КОЛИЧЕСТВО) — ЗАЩИЩЕНЫ ОТ КОПИРОВАНИЯ */
+        .treasury-item-meta {
+            font-size: 11.5px;
             color: var(--muted);
-            margin-bottom: 4px;
+            margin-top: 6px;
             font-style: italic;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            line-height: 1.5;
+        }
+
+        .treasury-item-meta > div {
+            margin-bottom: 2px;
+        }
+
+        .treasury-item-body {
+            user-select: text;
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
         }
 
         @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* АДАПТАЦИЯ */
         @media (max-width: 920px) {
             .site-nav { gap: 12px 16px; }
             .site-nav a { font-size: 11px; }
@@ -718,7 +712,7 @@
             .sheet-content { padding: 20px 15px; }
             .tabs-header { gap: 6px; }
             .tab-btn { font-size: 11px; padding: 9px 6px; min-width: 45%; flex-grow: 1; }
-            .tab-content { padding: 16px 14px; font-size: 13.5px; }
+            .tab-content { padding: 20px 16px; font-size: 14px; }
             p { text-align: left; }
         }
 
@@ -728,7 +722,7 @@
             .nav-logo { height: 40px; margin-right: 8px; }
             .site-nav a { font-size: 10px; letter-spacing: 0.6px; }
             .sheet-content { padding: 15px 10px; }
-            .tab-content { padding: 12px 10px; }
+            .tab-content { padding: 14px 12px; font-size: 13.5px; }
             .top-nav-bar { flex-direction: column; align-items: stretch; }
             .music-player-wrap { justify-content: center; }
 
@@ -752,7 +746,6 @@
 </head>
 <body>
 
-    <!-- ШАПКА САЙТА -->
     <header class="site-header">
         <nav class="site-nav">
             <img src="logo.png" alt="Логотип" class="nav-logo">
@@ -772,7 +765,6 @@
     </header>
 
 <div class="sheet-wrapper">
-    <!-- ВЕРХНЯЯ ПАНЕЛЬ: КНОПКА НАЗАД И ПЛЕЕР ПЕСНИ-АССИОЦИАЦИИ -->
     <div class="top-nav-bar">
         <a href="ankets.html" class="back-btn">← К списку анкет</a>
 
@@ -792,7 +784,6 @@
         </div>
     </div>
 
-    <!-- СКРЫТЫЙ АУДИОПЛЕЕР -->
     <audio id="charAudio" src="/songs/shades_of_cool.mp3" loop></audio>
 
     <div class="sheet-container">
@@ -843,7 +834,7 @@
                     <p>В январе 1633 года, согласно указу, был назван главным наследником престола, однако чуть позднее, в этом же году, это было подвергнуто сомнением некоторыми личностями из-за уличения Акбану Ульи-бегим в неподобающем воспитании наследника. Мать Наримана была сослана в старый дворец в Казвине вместе со своим вторым ребенком – дочерью Нурхаят, сам наследник был отдан на воспитание старшей супруге Шаха – Рухангиз Баят. Болезненная разлука с матерью и разлад с отцом вылились в приступы неконтролируемой агрессии, чаще всего в сторону слуг, и были усугублены решением Шаха Мохаммеда выделить свою другую наложницу – Хайзуран от остальных и сделать ее своей законной женой. Чуть позднее Рухангиз-бану смогла перевоспитать наследника путем внушения того, как должен и не должен вести себя наследник государства. Однако это перевоспитание, в свою очередь, заставило Наримана навсегда закрыться в себе.</p>
                     <p>С 1639 года Нариман-мирза был подопечным Великого Векила, брата Рухангиз Баят, Аббаса. Совместное обучение у брата и сестры из племени Баят давало свои плоды и Шах, довольный этим, нередко брал с собой наследника на заседания совета.</p>
                     <p>В конце января 1645 года состоялся никях Наримана с дочерью главы племени Бахтиар, Зулейкой-аль Саламат, который, впервые в истории связал кровь сефевидов с истинно персидской. К этой же свадьбе было приурочено введение новых титулов: Баш-мирзы и Баш-ханым, которые и получили молодожены.</p>
-                    <p>В следующем месяце этого же года Шах Мохаммед получил травму на праздновании церемонии посвящения в орден Сефевийе из-за чего впал в кому, Нариман же, фактически, стал исполнять роль главы семьи. Во время эпидемии в апреле 1645 г. похоронил свою сестру Айсель и брата Али-мирзу, что наложило на него глубокий отпечаток.</p>
+                    <p>В следующем месяце этого года Шах Мохаммед получил травму на праздновании церемонии посвящения в орден Сефевийе из-за чего впал в кому, Нариман же, фактически, стал исполнять роль главы семьи. Во время эпидемии в апреле 1645 г. похоронил свою сестру Айсель и брата Али-мирзу, что наложило на него глубокий отпечаток.</p>
                     <p>Спустя месяц, в мае 1645 года, Шах Мохаммед II перестал дышать и Нариман стал 8 Шах-ан-Шахом Сефевидского Государства.</p>
                     <p>26 октября 1645 года Шах-ин-Шахи бану Зулейка аль-Саламат разродилась здоровым мальчиком-наследником, упрочнившим позицию отца на троне.</p>
                 </div>
@@ -872,7 +863,6 @@
                     <p><span class="family-key">Султанум Шах-бану</span> – тихая и спокойная девочка, именно в Султанум Нариман более всего видит свою собственную тягу к знаниям.</p>
                 </div>
 
-                <!-- Репутация -->
                 <div id="reputation" class="tab-content">
                     <div class="reputation-stack" id="reputationStackContainer">
                         <div style="text-align: center; color: var(--muted); padding: 20px;">Загрузка данных...</div>
@@ -884,9 +874,9 @@
     </div>
 </div>
 
-<!-- МОДАЛЬНОЕ ОКНО ДОБАВЛЕНИЯ ИНФОРМАЦИИ -->
+<!-- ДОБАВЛЕН КЛАСС treasury-modal-card ДЛЯ ШИРИНЫ -->
 <div class="modal-overlay" id="infoModal">
-    <div class="modal-card">
+    <div class="modal-card treasury-modal-card">
         <div class="modal-header">
             <h3 class="modal-title">Внести в летопись</h3>
             <p class="modal-desc">Данные будут направлены в государственную таблицу на проверку визирям</p>
@@ -900,14 +890,12 @@
 
             <div class="modal-form-group">
                 <label class="modal-label">Раздел дополнения:</label>
-                <!-- КАСТОМНЫЙ ВЫПАДАЮЩИЙ СПИСОК -->
                 <div class="custom-select-wrapper" id="customSelectWrapper">
                     <div class="custom-select-box" id="customSelectBox" onclick="toggleCustomSelect(event)">Биография</div>
                     <div class="custom-select-dropdown" id="customSelectDropdown">
                         <div class="custom-select-option" onclick="selectCustomOption('Биография')">Биография</div>
                         <div class="custom-select-option" onclick="selectCustomOption('Характер')">Характер</div>
                         <div class="custom-select-option" onclick="selectCustomOption('Дополнительно')">Дополнительно</div>
-                        <div class="custom-select-option" onclick="selectCustomOption('Сокровищница')">Сокровищница</div>
                     </div>
                 </div>
                 <input type="hidden" id="infoCategory" value="Биография">
@@ -928,7 +916,6 @@
     </div>
 </div>
 
-<!-- МОДАЛЬНОЕ ОКНО СОКРОВИЩНИЦЫ -->
 <div class="modal-overlay" id="treasuryModal">
     <div class="modal-card treasury-modal-card">
         <div class="modal-header">
@@ -947,7 +934,6 @@
 </div>
 
 <script>
-    // НАСТРОЙКА ПЕСНИ И АУДИО (Плеер с паузой, временем и перемоткой)
     const CHARACTER_SONG = {
         title: "Lana Del Rey - Shades Of Cool",
         url: "songs/shades_of_cool.mp3"
@@ -999,7 +985,7 @@
                 btn.style.borderColor = "var(--gold)";
             }).catch(e => {
                 console.error("Ошибка воспроизведения аудио:", e);
-                alert("Не удалось воспроизвести песню. Убедитесь, что файл 'songs/bad_girls.mp3' существует в папке с сайтом и путь указан верно.");
+                alert("Не удалось воспроизвести песню.");
             });
         } else {
             audio.pause();
@@ -1019,11 +1005,9 @@
         audio.currentTime = percent * audio.duration;
     }
 
-    // Эффект «пуньк» при клике
     window.addEventListener('click', (e) => {
         if (e.target.closest('a') || e.target.closest('.tab-btn') || e.target.closest('button') || e.target.closest('.custom-select-wrapper')) return;
 
-        // Закрываем кастомный селект при клике вне его
         document.getElementById('customSelectDropdown').classList.remove('active');
         document.getElementById('customSelectBox').classList.remove('open');
 
@@ -1035,7 +1019,6 @@
         setTimeout(() => { echo.remove(); }, 550);
     });
 
-    // КАСТОМНЫЙ ВЫПАДАЮЩИЙ СПИСОК ЛОГИКА
     function toggleCustomSelect(e) {
         e.stopPropagation();
         const dropdown = document.getElementById('customSelectDropdown');
@@ -1064,7 +1047,6 @@
     function closeModal() { document.getElementById('infoModal').style.display = 'none'; }
     document.getElementById('infoModal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
 
-    // МОДАЛЬНОЕ ОКНО СОКРОВИЩНИЦЫ
     function openTreasuryModal() {
         document.getElementById('treasuryModal').style.display = 'flex';
         loadTreasuryItems();
@@ -1074,7 +1056,6 @@
     }
     document.getElementById('treasuryModal').addEventListener('click', function(e) { if (e.target === this) closeTreasuryModal(); });
 
-    // --- ОТПРАВКА В ТАБЛИЦУ ---
     const SUBMIT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw1XRoA9bE8w8RBi9thUmm1JOZ3PQbpNhlKFJNtnjohcjqhwLGNl8KE9m-tyNlaDZBs/exec";
 
     function submitToSheet(e) {
@@ -1121,22 +1102,16 @@
         });
     }
 
-    // --- ЗАГРУЗКА СОКРОВИЩНИЦЫ ИЗ ТАБЛИЦЫ ---
-    const FETCH_SHEET_URL = "https://script.google.com/macros/s/AKfycbw1XRoA9bE8w8RBi9thUmm1JOZ3PQbpNhlKFJNtnjohcjqhwLGNl8KE9m-tyNlaDZBs/exec"; 
-    // Если у вас есть скрипт для чтения записей летописи/сокровищницы, используем его или GET-запрос к вебхуку:
     async function loadTreasuryItems() {
         const container = document.getElementById('treasuryListContainer');
         container.innerHTML = `<div style="text-align: center; color: var(--muted); padding: 25px;">Извлечение свитков сокровищницы...</div>`;
 
         try {
-            // Делаем GET-запрос к веб-скрипту для получения записей по Нариману и категории Сокровищница
             const res = await fetch(`${SUBMIT_WEBHOOK_URL}?character=Нариман&category=Сокровищница`);
             const data = await res.json();
 
-            // Ожидаем массив записей вида [{date, sender, category, text}, ...] или data.items
             const items = data.items || data.data || [];
 
-            // Фильтруем на клиенте на всякий случай по персонажу и категории
             const treasuryItems = items.filter(item => {
                 const charMatch = (item.character || "").trim().toLowerCase() === "нариман";
                 const catMatch = (item.category || "").trim().toLowerCase() === "сокровищница";
@@ -1150,10 +1125,65 @@
 
             let html = "";
             treasuryItems.forEach(item => {
+                let parsedText = item.text || "";
+                let itemTitle = parsedText;
+                let metaLines = [];
+
+                // Извлекаем только дату (без времени)
+                let dateOnly = "";
+                if (item.date) {
+                    // Ожидаем формат "05.12.2026, 19:00" или "05.12.2026"
+                    // Берем первые 10 символов для формата ДД.ММ.ГГГГ
+                    dateOnly = item.date.substring(0, 10).trim();
+                }
+
+                // Отправитель
+                if (item.sender) {
+                    metaLines.push(`От кого: ${item.sender}`);
+                }
+
+                try {
+                    const obj = JSON.parse(parsedText);
+                    if (obj.name) {
+                        itemTitle = obj.name;
+                        if (obj.event && obj.event !== "—") metaLines.push(`Повод: ${obj.event}`);
+                        if (obj.extra && obj.extra !== "—") metaLines.push(`Примечания: ${obj.extra}`);
+                    }
+                } catch (e) {
+                    // Если текст не JSON, оставляем как есть
+                }
+
+                // Количество
+                let qty = 1;
+                if (item.quantity && Number(item.quantity) > 1) {
+                    qty = Number(item.quantity);
+                } else {
+                    try {
+                        const obj = JSON.parse(parsedText);
+                        if (obj.qty && Number(obj.qty) > 1) qty = Number(obj.qty);
+                    } catch (e) {}
+                }
+                if (qty > 1) {
+                    metaLines.push(`Количество: ${qty} шт.`);
+                }
+
+                // Формируем HTML для метаданных (каждая строка с нового абзаца)
+                let metaHtml = "";
+                if (dateOnly) {
+                    metaHtml += `<div>${dateOnly}</div>`;
+                }
+                metaLines.forEach(line => {
+                    metaHtml += `<div>${line}</div>`;
+                });
+
                 html += `
                     <div class="treasury-item">
-                        <div class="treasury-item-date">${item.date || ""} ${item.sender ? '— от ' + item.sender : ''}</div>
-                        <div>${item.text || ""}</div>
+                        <div class="treasury-item-body">
+                            <b>${itemTitle}</b>
+                        </div>
+                        <div class="treasury-item-meta">
+                            ${metaHtml}
+                        </div>
                     </div>
                 `;
             });
@@ -1161,12 +1191,10 @@
 
         } catch (err) {
             console.error("Ошибка загрузки сокровищницы:", err);
-            // Фолбек: если GET вебхука не возвращает массив, выведем информационное сообщение
-            container.innerHTML = `<div style="text-align: center; color: var(--muted); padding: 25px; font-style: italic;">Свитки сокровищницы запечатаны. Добавьте первую запись через кнопку «Добавить информацию» (категория: Сокровищница).</div>`;
+            container.innerHTML = `<div style="text-align: center; color: var(--muted); padding: 25px; font-style: italic;">Свитки сокровищницы запечатаны.</div>`;
         }
     }
 
-    // --- ЛОГИКА ЗАГРУЗКИ РЕПУТАЦИИ ИЗ ТАБЛИЦЫ ---
     const REP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzEBGZb1BIG5GkAvld2NIWgCPHMKdyHZGgPLkHLBAe4e-liIj3vdXKAT96B0WZBIsVDpw/exec"; 
     const CURRENT_CHARACTER_NAME = "Нариман"; 
 
