@@ -141,18 +141,19 @@
             text-shadow: 0 0 10px rgba(251, 232, 166, 0.4);
         }
 
+        /* ===== ИЗМЕНЕНО НА ЗНАЧЕНИЯ КАК У СЕФИ ===== */
         .sheet-wrapper { 
             width: 100%; 
-            max-width: 1250px; 
-            margin: 30px auto 60px; 
+            max-width: 1200px; 
+            margin: 20px auto 60px; 
             padding: 0 20px; 
             box-sizing: border-box; 
         }
 
         .top-nav-bar {
             width: 100%;
-            max-width: 1250px;
-            margin: 0 auto 20px auto;
+            max-width: 1200px;
+            margin: 0 auto 15px auto;
             padding: 0;
             display: flex;
             justify-content: space-between;
@@ -171,10 +172,10 @@
             font-size: 12px;
             letter-spacing: 1.5px;
             text-transform: uppercase;
-            padding: 9px 18px;
-            background: var(--panel-dark);
+            padding: 8px 14px;
+            background: rgba(14, 14, 16, 0.85);
             border: 1px solid var(--line);
-            border-radius: 6px;
+            border-radius: 4px;
             transition: all 0.3s ease;
             box-shadow: 0 4px 15px rgba(0,0,0,0.5);
             font-weight: bold;
@@ -184,10 +185,10 @@
 
         .back-btn:hover {
             border-color: var(--gold);
-            background: rgba(212, 175, 55, 0.12);
+            background: rgba(212, 175, 55, 0.15);
             color: #fff;
             transform: translateX(-3px);
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
         }
 
         .music-player-wrap {
@@ -276,8 +277,8 @@
             border: 1px solid var(--line); 
             border-top: 2px solid var(--gold); 
             border-bottom: 2px solid var(--gold); 
-            border-radius: 12px; 
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), inset 0 0 25px rgba(212, 175, 55, 0.05); 
+            border-radius: 6px; 
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9); 
             overflow: hidden; 
             box-sizing: border-box; 
         }
@@ -396,14 +397,16 @@
             left: 130%;
         }
 
-        .sheet-content { padding: 30px 50px; display: flex; flex-direction: column; min-width: 0; box-sizing: border-box; }
+        /* ===== ИЗМЕНЕНО НА ЗНАЧЕНИЯ КАК У СЕФИ ===== */
+        .sheet-content { padding: 30px 40px; display: flex; flex-direction: column; min-width: 0; box-sizing: border-box; }
 
         .tabs-header { display: flex; gap: 10px; padding-bottom: 15px; margin-bottom: 22px; border-bottom: 1px solid var(--line); width: 100%; flex-wrap: wrap; }
         .tab-btn { flex: 1; min-width: 110px; background: var(--panel-dark); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 11px 12px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; text-align: center; transition: all 0.3s ease; white-space: nowrap; font-weight: bold; }
         .tab-btn:hover { border-color: var(--gold); color: var(--gold-light); background: rgba(212, 175, 55, 0.1); }
         .tab-btn.active { background: linear-gradient(90deg, #b89947, #d4af37, #b89947); color: #121008; border-color: var(--gold-light); box-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
 
-        .tab-content { display: none; line-height: 1.85; font-size: 14.5px; color: var(--text); animation: fadeIn 0.4s ease-out forwards; background: var(--panel-soft); padding: 30px 36px; border-radius: 4px; border: 1px solid var(--line); word-break: break-word; overflow-wrap: break-word; }
+        /* ===== ИЗМЕНЕНО НА ЗНАЧЕНИЯ КАК У СЕФИ ===== */
+        .tab-content { display: none; line-height: 1.85; font-size: 14.5px; color: var(--text); animation: fadeIn 0.4s ease-out forwards; background: var(--panel-soft); padding: 24px 28px; border-radius: 4px; border: 1px solid var(--line); word-break: break-word; overflow-wrap: break-word; }
         .tab-content.active { display: block; }
 
         p { margin: 0 0 16px 0; text-align: justify; white-space: pre-line; }
@@ -674,7 +677,6 @@
             line-height: 1.65;
         }
 
-        /* МЕТАДАННЫЕ (ДАТА, ОТПРАВИТЕЛЬ, ПОВОД, КОЛИЧЕСТВО) — ЗАЩИЩЕНЫ ОТ КОПИРОВАНИЯ */
         .treasury-item-meta {
             font-size: 11.5px;
             color: var(--muted);
@@ -712,7 +714,7 @@
             .sheet-content { padding: 20px 15px; }
             .tabs-header { gap: 6px; }
             .tab-btn { font-size: 11px; padding: 9px 6px; min-width: 45%; flex-grow: 1; }
-            .tab-content { padding: 20px 16px; font-size: 14px; }
+            .tab-content { padding: 16px 14px; font-size: 13.5px; }
             p { text-align: left; }
         }
 
@@ -722,7 +724,7 @@
             .nav-logo { height: 40px; margin-right: 8px; }
             .site-nav a { font-size: 10px; letter-spacing: 0.6px; }
             .sheet-content { padding: 15px 10px; }
-            .tab-content { padding: 14px 12px; font-size: 13.5px; }
+            .tab-content { padding: 12px 10px; }
             .top-nav-bar { flex-direction: column; align-items: stretch; }
             .music-player-wrap { justify-content: center; }
 
@@ -874,7 +876,6 @@
     </div>
 </div>
 
-<!-- ДОБАВЛЕН КЛАСС treasury-modal-card ДЛЯ ШИРИНЫ -->
 <div class="modal-overlay" id="infoModal">
     <div class="modal-card treasury-modal-card">
         <div class="modal-header">
@@ -1129,15 +1130,11 @@
                 let itemTitle = parsedText;
                 let metaLines = [];
 
-                // Извлекаем только дату (без времени)
                 let dateOnly = "";
                 if (item.date) {
-                    // Ожидаем формат "05.12.2026, 19:00" или "05.12.2026"
-                    // Берем первые 10 символов для формата ДД.ММ.ГГГГ
                     dateOnly = item.date.substring(0, 10).trim();
                 }
 
-                // Отправитель
                 if (item.sender) {
                     metaLines.push(`От кого: ${item.sender}`);
                 }
@@ -1150,10 +1147,8 @@
                         if (obj.extra && obj.extra !== "—") metaLines.push(`Примечания: ${obj.extra}`);
                     }
                 } catch (e) {
-                    // Если текст не JSON, оставляем как есть
                 }
 
-                // Количество
                 let qty = 1;
                 if (item.quantity && Number(item.quantity) > 1) {
                     qty = Number(item.quantity);
@@ -1167,7 +1162,6 @@
                     metaLines.push(`Количество: ${qty} шт.`);
                 }
 
-                // Формируем HTML для метаданных (каждая строка с нового абзаца)
                 let metaHtml = "";
                 if (dateOnly) {
                     metaHtml += `<div>${dateOnly}</div>`;
