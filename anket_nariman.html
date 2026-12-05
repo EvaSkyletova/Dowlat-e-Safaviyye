@@ -141,7 +141,7 @@
             text-shadow: 0 0 10px rgba(251, 232, 166, 0.4);
         }
 
-        /* ===== ИЗМЕНЕНО НА ЗНАЧЕНИЯ КАК У СЕФИ ===== */
+        /* ===== СТИЛИ КАК У СЕФИ ===== */
         .sheet-wrapper { 
             width: 100%; 
             max-width: 1200px; 
@@ -150,13 +150,24 @@
             box-sizing: border-box; 
         }
 
+        /* Выносим кнопку "Назад" в отдельный блок, чтобы она стояла ровно */
+        .back-nav-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto 15px auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: flex-start;
+            box-sizing: border-box;
+        }
+
         .top-nav-bar {
             width: 100%;
             max-width: 1200px;
             margin: 0 auto 15px auto;
             padding: 0;
             display: flex;
-            justify-content: space-between;
+            justify-content: flex-end; /* Плеер справа */
             align-items: center;
             box-sizing: border-box;
             flex-wrap: wrap;
@@ -191,16 +202,17 @@
             box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
         }
 
+        /* ===== УМЕНЬШЕННЫЙ ПЛЕЕР ===== */
         .music-player-wrap {
             display: inline-flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             background: rgba(14, 14, 16, 0.9);
             border: 1px solid var(--line);
             border-radius: 6px;
-            padding: 8px 14px;
+            padding: 6px 12px; /* Уменьшили отступы */
             box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-            font-size: 12px;
+            font-size: 11px;
             color: var(--gold-light);
             letter-spacing: 0.8px;
             z-index: 10;
@@ -210,13 +222,13 @@
             background: none;
             border: 1px solid var(--gold-soft);
             color: var(--gold-light);
-            width: 28px;
-            height: 28px;
+            width: 24px; /* Уменьшили кнопку */
+            height: 24px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 11px;
+            font-size: 10px;
             transition: all 0.2s ease;
             flex-shrink: 0;
         }
@@ -230,16 +242,16 @@
         .music-info-area {
             display: flex;
             flex-direction: column;
-            gap: 5px;
-            min-width: 190px;
+            gap: 4px;
+            min-width: 160px; /* Уменьшили ширину */
         }
 
         .music-meta {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            font-size: 11.5px;
-            gap: 15px;
+            font-size: 10.5px;
+            gap: 10px;
         }
 
         .music-label {
@@ -249,12 +261,12 @@
 
         .music-time {
             color: var(--gold-soft);
-            font-size: 10.5px;
+            font-size: 10px;
         }
 
         .music-progress-bar {
             width: 100%;
-            height: 5px;
+            height: 4px;
             background: rgba(255, 255, 255, 0.1);
             border-radius: 3px;
             position: relative;
@@ -397,7 +409,7 @@
             left: 130%;
         }
 
-        /* ===== ИЗМЕНЕНО НА ЗНАЧЕНИЯ КАК У СЕФИ ===== */
+        /* ===== ОТСТУПЫ КАК У СЕФИ ===== */
         .sheet-content { padding: 30px 40px; display: flex; flex-direction: column; min-width: 0; box-sizing: border-box; }
 
         .tabs-header { display: flex; gap: 10px; padding-bottom: 15px; margin-bottom: 22px; border-bottom: 1px solid var(--line); width: 100%; flex-wrap: wrap; }
@@ -405,7 +417,7 @@
         .tab-btn:hover { border-color: var(--gold); color: var(--gold-light); background: rgba(212, 175, 55, 0.1); }
         .tab-btn.active { background: linear-gradient(90deg, #b89947, #d4af37, #b89947); color: #121008; border-color: var(--gold-light); box-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
 
-        /* ===== ИЗМЕНЕНО НА ЗНАЧЕНИЯ КАК У СЕФИ ===== */
+        /* ===== ОТСТУПЫ ТЕКСТА КАК У СЕФИ ===== */
         .tab-content { display: none; line-height: 1.85; font-size: 14.5px; color: var(--text); animation: fadeIn 0.4s ease-out forwards; background: var(--panel-soft); padding: 24px 28px; border-radius: 4px; border: 1px solid var(--line); word-break: break-word; overflow-wrap: break-word; }
         .tab-content.active { display: block; }
 
@@ -767,15 +779,19 @@
     </header>
 
 <div class="sheet-wrapper">
-    <div class="top-nav-bar">
+    <!-- Вынесли кнопку "Назад" в отдельный контейнер, чтобы она стояла ровно как у Сефи -->
+    <div class="back-nav-container">
         <a href="ankets.html" class="back-btn">← К списку анкет</a>
+    </div>
 
+    <!-- Плеер сдвинут вправо и уменьшен -->
+    <div class="top-nav-bar">
         <div class="music-player-wrap">
             <button type="button" class="music-toggle-btn" id="musicToggleBtn" onclick="toggleMusic()" title="Воспроизвести / Пауза">▶</button>
             <div class="music-info-area">
                 <div class="music-meta">
                     <div>
-                        <span id="musicSongName" style="color: var(--text); font-weight: bold;">MIA - Bad girl</span>
+                        <span id="musicSongName" style="color: var(--text); font-weight: bold;">Lana Del Rey - Shades Of Cool</span>
                     </div>
                     <span class="music-time" id="musicTimeDisplay">0:00 / 0:00</span>
                 </div>
