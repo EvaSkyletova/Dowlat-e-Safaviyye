@@ -348,6 +348,15 @@
     font-weight: bold;
     position: sticky;
     top: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Список товаров шире колонки, иначе длинные названия нечитаемы */
+  .desc-combo .combo-menu {
+    right: auto;
+    width: min(480px, 90vw);
   }
 
   .combo-option {
@@ -393,7 +402,7 @@
 
   .action-row {
     display: grid;
-    grid-template-columns: 180px 200px 1fr 140px 90px;
+    grid-template-columns: minmax(140px, 1fr) minmax(140px, 1fr) minmax(220px, 1.6fr) minmax(105px, 0.7fr) auto;
     gap: 8px;
     align-items: center;
     background: rgba(0, 0, 0, 0.25);
@@ -673,6 +682,34 @@
     letter-spacing: 0.5px;
   }
 
+  /* Статус загрузки товаров из банка */
+  .prize-status {
+    display: block;
+    margin: -2px 0 10px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .prize-status.ok { color: var(--success); }
+  .prize-status.error { color: var(--danger); }
+
+  .prize-status button {
+    margin-left: 8px;
+    padding: 2px 9px;
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--gold-light);
+    font-family: inherit;
+    font-size: 11.5px;
+    cursor: pointer;
+  }
+
+  .prize-status button:hover {
+    background: rgba(212, 175, 55, 0.15);
+  }
+
   /* Адаптив */
   @media (max-width: 860px) {
     .page-wrapper { padding: 0 10px; }
@@ -801,9 +838,11 @@
           <label class="section-label">3. Описание совершенного действия, получатель, категория и сумма:</label>
           
           <div>
-            <span style="font-size: 13px; color: var(--gold-soft); display: block; margin-bottom: 8px;">
+            <span style="font-size: 13px; color: var(--gold-soft); display: block; margin-bottom: 6px;">
               3.1. Нажмите на поле или начните печатать для быстрого поиска. При выборе подарка из списка его цена подставится сама:
             </span>
+
+            <span id="prizeStatus" class="prize-status">Загружаю список товаров из банка…</span>
 
             <div class="action-rows-container" id="actionRowsContainer">
               <!-- Строки генерируются скриптом -->
@@ -836,6 +875,10 @@
 <script>
   // ССЫЛКА НА ВАШ РАЗВЕРНУТЫЙ GOOGLE APPS SCRIPT:
   const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzEBGZb1BIG5GkAvld2NIWgCPHMKdyHZGgPLkHLBAe4e-liIj3vdXKAT96B0WZBIsVDpw/exec";
+
+  // ТО ЖЕ ВЕБ-ПРИЛОЖЕНИЕ, ЧТО У РЫНКА. Отсюда читаются все товары
+  // с разделами «Родовая казна».
+  const PRIZE_DATA_URL = "https://script.google.com/macros/s/AKfycbxrDlFrl4uh6eXvCMSFCHrdy8aTWC-nH1SeHV780g6i0RdokNRir-2YeO6N5qePAsj2/exec";
 
   // 1. Список категорий репутации
   const REPUTATION_CATEGORIES = [
@@ -1024,7 +1067,7 @@
   const Cu = (id, title, tier, price) => ({ id, title, tier, price });
   const C  = (id, title, tier, price) => ({ id, title, tier, price });
 
-  const PRIZE_GROUPS = [
+  const FALLBACK_PRIZE_GROUPS = [
     {
       group: "Родовая казна: мероприятия и зрелища",
       items: [
@@ -1472,6 +1515,210 @@ C('b37',"Военная крепость","V уровень, нужна земл
     }
   ];
 
+  // Рабочий список товаров. При загрузке заменяется данными из таблицы,
+  // пока таблица недоступна — используется встроенный список выше.
+  let PRIZE_GROUPS = FALLBACK_PRIZE_GROUPS;
+
+  /* =========================================================
+     ЗАГРУЗКА ТОВАРОВ «РОДОВАЯ КАЗНА» ИЗ GOOGLE ТАБЛИЦЫ
+     ---------------------------------------------------------
+     Берутся ВСЕ строки, у которых раздел начинается с
+     «Родовая казна». Название, описание (уровень) и цена
+     читаются из таблицы. Меняете таблицу → обновляете
+     страницу, и список товаров обновляется сам.
+     ========================================================= */
+
+  const PRIZE_CACHE_KEY = "prizeRowsV1";
+
+  function parsePrizePrice(value) {
+    if (typeof value === "number") return isFinite(value) ? value : 0;
+    const digits = String(value == null ? "" : value).replace(/[^\d]/g, "");
+    const number = digits ? parseInt(digits, 10) : 0;
+    return isFinite(number) ? number : 0;
+  }
+
+  function prizesFromRows(rows) {
+    if (!Array.isArray(rows) || !rows.length) throw new Error("таблица пустая");
+
+    let headerRow = 0;
+    for (let i = 0; i < Math.min(rows.length, 10); i++) {
+      const cells = (rows[i] || []).map(v => String(v || "").trim().toLowerCase());
+      if (cells.includes("раздел") && (cells.includes("название") || cells.includes("наименование"))) {
+        headerRow = i;
+        break;
+      }
+    }
+
+    const header = (rows[headerRow] || []).map(v => String(v || "").trim().toLowerCase());
+    const col = aliases => header.findIndex(h => h && aliases.includes(h));
+    const idx = {
+      id: col(["id", "ид"]),
+      section: col(["раздел", "категория"]),
+      name: col(["название", "наименование", "товар"]),
+      tier: col(["описание", "примечание", "уровень"]),
+      price: col(["цена", "стоимость"])
+    };
+
+    if (idx.name < 0) throw new Error("в таблице нет колонки «Название»");
+    if (idx.section < 0) throw new Error("в таблице нет колонки «Раздел»");
+    if (idx.price < 0) throw new Error("в таблице нет колонки «Цена»");
+
+    const order = [];
+    const grouped = new Map();
+    const seenIds = new Set();
+
+    rows.slice(headerRow + 1).forEach(row => {
+      const section = String(row[idx.section] || "").trim();
+      if (!/^родовая\s+казна/i.test(section)) return;
+
+      const title = String(row[idx.name] || "").trim();
+      if (!title) return;
+
+      const id = idx.id >= 0 ? String(row[idx.id] || "").trim() : "";
+      if (id) {
+        if (seenIds.has(id)) return;
+        seenIds.add(id);
+      }
+
+      const tier = idx.tier >= 0 ? String(row[idx.tier] || "").trim() : "";
+      const price = parsePrizePrice(row[idx.price]);
+
+      if (!grouped.has(section)) {
+        grouped.set(section, []);
+        order.push(section);
+      }
+
+      grouped.get(section).push({ id, title, tier, price });
+    });
+
+    const list = order
+      .map(section => ({ group: section, items: grouped.get(section) }))
+      .filter(g => g.items.length > 0);
+
+    if (!list.length) throw new Error("в таблице не нашлось товаров «Родовая казна»");
+    return list;
+  }
+
+  function readPrizeCache() {
+    try {
+      const data = JSON.parse(localStorage.getItem(PRIZE_CACHE_KEY) || "null");
+      return data && Array.isArray(data.rows) ? data.rows : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writePrizeCache(rows) {
+    try {
+      localStorage.setItem(PRIZE_CACHE_KEY, JSON.stringify({ rows, saved: Date.now() }));
+    } catch (e) {}
+  }
+
+  function setPrizeStatus(text, kind, withRetry) {
+    const box = document.getElementById("prizeStatus");
+    if (!box) return;
+    box.className = "prize-status" + (kind ? " " + kind : "");
+    box.textContent = text;
+    if (withRetry) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "Обновить";
+      btn.onclick = loadPrizeGroupsFromSheet;
+      box.appendChild(btn);
+    }
+  }
+
+  async function fetchPrizeRows() {
+    const sep = PRIZE_DATA_URL.includes("?") ? "&" : "?";
+    try {
+      const response = await fetch(PRIZE_DATA_URL + sep + "format=json&_=" + Date.now(), { cache: "no-store" });
+      if (!response.ok) throw new Error("скрипт ответил HTTP " + response.status);
+      const data = await response.json();
+      if (data && data.ok === false) throw new Error(data.error || "скрипт вернул ошибку");
+      if (data && Array.isArray(data.rows)) return data.rows;
+      throw new Error("неожиданный ответ скрипта");
+    } catch (fetchError) {
+      return fetchPrizeRowsJsonp(sep);
+    }
+  }
+
+  // Запасной путь: тег <script> не подчиняется правилам CORS
+  function fetchPrizeRowsJsonp(sep) {
+    return new Promise((resolve, reject) => {
+      const name = "prizeJsonp" + Math.random().toString(36).slice(2);
+      const script = document.createElement("script");
+      let done = false;
+
+      const finish = (fn, value) => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        try { delete window[name]; } catch (e) { window[name] = undefined; }
+        script.remove();
+        fn(value);
+      };
+
+      const timer = setTimeout(() => finish(reject, new Error("скрипт не ответил за 20 секунд")), 20000);
+
+      window[name] = data => {
+        if (!data || data.ok === false) {
+          finish(reject, new Error((data && data.error) || "пустой ответ скрипта"));
+          return;
+        }
+        if (!Array.isArray(data.rows)) {
+          finish(reject, new Error("неожиданный формат ответа"));
+          return;
+        }
+        finish(resolve, data.rows);
+      };
+
+      script.src = PRIZE_DATA_URL + sep + "callback=" + name + "&_=" + Date.now();
+      script.onerror = () => finish(reject, new Error("не удалось загрузить ответ скрипта"));
+      document.head.appendChild(script);
+    });
+  }
+
+  let prizesLoading = false;
+
+  async function loadPrizeGroupsFromSheet() {
+    if (prizesLoading) return;
+    prizesLoading = true;
+    setPrizeStatus("Загружаю список товаров из банка…");
+
+    try {
+      const rows = await fetchPrizeRows();
+      const list = prizesFromRows(rows);
+      PRIZE_GROUPS = list;
+      writePrizeCache(rows);
+      const total = list.reduce((sum, group) => sum + group.items.length, 0);
+      setPrizeStatus("Загружено товаров «Родовая казна»: " + total + " · разделов: " + list.length + ".", "ok");
+    } catch (error) {
+      const cached = readPrizeCache();
+      let restored = false;
+
+      if (cached) {
+        try {
+          const list = prizesFromRows(cached);
+          PRIZE_GROUPS = list;
+          const total = list.reduce((sum, group) => sum + group.items.length, 0);
+          setPrizeStatus("Банк сейчас недоступен — показан последний сохранённый список (" + total + ").", "error", true);
+          restored = true;
+        } catch (e) {}
+      }
+
+      if (!restored) {
+        PRIZE_GROUPS = FALLBACK_PRIZE_GROUPS;
+        setPrizeStatus("Банк недоступен — показан встроенный список.", "error", true);
+      }
+
+      console.warn("Не удалось загрузить товары «Родовая казна» из банка:", error);
+    } finally {
+      prizesLoading = false;
+      // Чтобы открытый список не остался со старыми данными
+      document.querySelectorAll(".desc-combo .combo-menu.open").forEach(m => m.classList.remove("open"));
+    }
+  }
+
   // Вспомогательная функция разбора нескольких имен через запятую
   function parseNamesList(rawStr) {
     if (!rawStr) return [];
@@ -1509,7 +1756,11 @@ C('b37',"Военная крепость","V уровень, нужна земл
       const alreadySelected = isMulti ? parseNamesList(input.value).map(s => s.toLowerCase()) : [];
       let html = "";
 
-      dataGroups.forEach(groupObj => {
+      // Список может быть функцией — тогда он берётся заново при каждом
+      // открытии меню и сразу видит данные, загруженные из таблицы.
+      const groups = typeof dataGroups === "function" ? dataGroups() : dataGroups;
+
+      groups.forEach(groupObj => {
         const matched = groupObj.items.filter(item => {
           const text = (item.label || "").toLowerCase();
           const sub = (item.sub || "").toLowerCase();
@@ -1637,7 +1888,7 @@ C('b37',"Военная крепость","V уровень, нужна земл
     return PRIZE_GROUPS.map(g => ({
       group: g.group,
       items: g.items.map(it => ({
-        label: `${it.title} (${it.tier})`,
+        label: it.tier ? `${it.title} (${it.tier})` : it.title,
         value: it.title,
         sub: it.tier,
         price: it.price
@@ -1696,7 +1947,7 @@ C('b37',"Военная крепость","V уровень, нужна земл
 
     setupSearchableCombo(charCombo, getCharacterComboData(true), null, true);
     setupSearchableCombo(catCombo, getCategoryComboData());
-    setupSearchableCombo(descCombo, getPrizeComboData(), (selected) => {
+    setupSearchableCombo(descCombo, getPrizeComboData, (selected) => {
       if (selected && selected.price) {
         sumInput.value = selected.price;
       }
@@ -1982,6 +2233,7 @@ C('b37',"Военная крепость","V уровень, нужна земл
 
   setupSearchableCombo(document.getElementById("applicantComboWrap"), getCharacterComboData(false), null, true);
   addActionRow();
+  loadPrizeGroupsFromSheet();
 </script>
 
 </body>
