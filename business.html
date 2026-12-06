@@ -240,7 +240,7 @@
     line-height: 1.65;
   }
 
-  /* ТРИПТИХ ПЕРЕКЛЮЧАТЕЛЕЙ (БЕЗ ЧЁРНЫХ ПОЛОС) */
+  /* ТРИПТИХ ПЕРЕКЛЮЧАТЕЛЕЙ */
   .biz-mode-tabs {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -274,7 +274,6 @@
     background: rgba(212, 175, 55, 0.1);
   }
 
-  /* Активная кнопка: чистое благородное золото без темных полос снизу */
   .biz-tab-btn.active {
     background: linear-gradient(180deg, #dfbc4c 0%, #caa030 100%) !important;
     border: 1px solid #fbe8a6 !important;
@@ -296,7 +295,7 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* СВОРАЧИВАЕМЫЕ КАРТОЧКИ СТАТЕЙ (СВЕРНУТЫЕ ОКНА) */
+  /* СВОРАЧИВАЕМЫЕ КАРТОЧКИ СТАТЕЙ */
   .biz-statute-card {
     background: var(--panel-soft);
     border: 1px solid var(--line);
@@ -308,10 +307,7 @@
     box-shadow: 0 8px 24px rgba(0,0,0,0.55);
   }
 
-  .biz-statute-card:hover {
-    border-color: var(--gold);
-  }
-
+  .biz-statute-card:hover { border-color: var(--gold); }
   .biz-statute-card[open] {
     border-color: var(--gold);
     border-left-color: var(--gold-light);
@@ -388,7 +384,6 @@
   .biz-list li { margin-bottom: 8px; color: var(--text); }
   .biz-list li::marker { color: var(--gold); }
 
-  /* ВЫНОСКИ (NOTE, WARN, SUCC) */
   .box-note, .box-succ {
     padding: 14px 18px;
     margin: 16px 0;
@@ -402,7 +397,6 @@
     background: rgba(212, 175, 55, 0.08);
     color: #f4df9d;
     border: 1px dashed var(--gold);
-    border-left: 3px solid var(--gold);
   }
 
   .box-succ {
@@ -411,7 +405,6 @@
     color: #cceccc;
   }
 
-  /* ТАБЛИЦЫ */
   .table-box {
     width: 100%;
     overflow-x: auto;
@@ -448,12 +441,9 @@
   .biz-table tr:last-child td { border-bottom: none; }
   .biz-table tr:hover td { background: rgba(212, 175, 55, 0.05); }
 
-  /* =========================================================
-     РАЗДЕЛ II: ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР
-     РАСТЯНУТ НА ВСЮ ШИРИНУ СТРАНИЦЫ (КАК В 1 И 3 ПУНКТАХ)
-     ========================================================= */
+  /* КАЛЬКУЛЯТОР */
   .calc-card-container {
-    width: 100%; /* Растянут на всю ширину страницы */
+    width: 100%;
     background: linear-gradient(150deg, rgba(24, 24, 28, 0.98), rgba(13, 13, 16, 0.99));
     border: 1px solid var(--line);
     border-top: 3px solid var(--gold);
@@ -535,7 +525,6 @@
     box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
   }
 
-  /* ВСПЛЫВАЮЩИЙ СЕЛЕКТ (КАК В ПОДСЛУШКЕ) */
   .custom-select-wrap {
     position: relative;
     width: 100%;
@@ -556,9 +545,7 @@
     transition: all 0.3s;
   }
 
-  .custom-select-box:hover {
-    border-color: var(--gold-light);
-  }
+  .custom-select-box:hover { border-color: var(--gold-light); }
 
   .custom-select-dropdown {
     display: none;
@@ -574,9 +561,7 @@
     overflow: hidden;
   }
 
-  .custom-select-wrap.open .custom-select-dropdown {
-    display: block;
-  }
+  .custom-select-wrap.open .custom-select-dropdown { display: block; }
 
   .custom-select-option {
     padding: 11px 14px;
@@ -590,7 +575,6 @@
     color: var(--gold-light);
   }
 
-  /* Панель результатов с полным отображением без обрезаний */
   .calc-summary-panel {
     background: rgba(10, 11, 14, 0.9);
     border: 1px solid var(--line);
@@ -599,7 +583,6 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
-    overflow: visible; /* Исключаем обрезание */
   }
 
   .calc-row-item {
@@ -610,28 +593,12 @@
     padding-bottom: 8px;
     border-bottom: 1px dashed rgba(212, 175, 55, 0.15);
   }
-  .calc-row-item:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-  }
+  .calc-row-item:last-child { border-bottom: none; padding-bottom: 0; }
 
-  .calc-label-text {
-    color: var(--text);
-  }
-  .calc-pct-tag {
-    font-size: 11.5px;
-    color: var(--muted);
-    margin-left: 4px;
-  }
+  .calc-label-text { color: var(--text); }
+  .calc-pct-tag { font-size: 11.5px; color: var(--muted); margin-left: 4px; }
+  .calc-value-text { font-weight: bold; font-size: 14.5px; color: #fff; white-space: nowrap; }
 
-  .calc-value-text {
-    font-weight: bold;
-    font-size: 14.5px;
-    color: #fff;
-    white-space: nowrap;
-  }
-
-  /* Блок чистой прибыли - исправлен от обрезания */
   .calc-total-highlight {
     background: rgba(212, 175, 55, 0.12);
     border: 1px solid var(--gold);
@@ -652,7 +619,6 @@
     font-weight: bold;
     text-transform: uppercase;
     letter-spacing: 1px;
-    line-height: 1.3;
   }
 
   .calc-total-highlight .calc-value-text {
@@ -664,12 +630,10 @@
     padding-left: 10px;
   }
 
-  /* =========================================================
-     РАЗДЕЛ III: РЕЕСТР ПРЕДПРИЯТИЙ (СТРОГО 3 В РЯД)
-     ========================================================= */
+  /* РЕЕСТР ПРЕДПРИЯТИЙ (3 В РЯД) */
   .registry-container {
     display: grid;
-    grid-template-columns: repeat(3, 1fr); /* Ровно 3 в ряд на десктопе */
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
     width: 100%;
   }
@@ -685,13 +649,10 @@
     flex-direction: column;
     justify-content: space-between;
     transition: transform 0.25s, border-color 0.25s;
-    min-width: 0; /* защита от разрыва колонок */
+    min-width: 0;
   }
 
-  .enterprise-card:hover {
-    border-color: var(--gold);
-    transform: translateY(-2px);
-  }
+  .enterprise-card:hover { border-color: var(--gold); transform: translateY(-2px); }
 
   .enterprise-header {
     display: flex;
@@ -754,11 +715,7 @@
     min-width: 95px;
   }
 
-  .meta-txt {
-    color: var(--text);
-    text-align: right;
-    word-break: break-word;
-  }
+  .meta-txt { color: var(--text); text-align: right; word-break: break-word; }
 
   .deals-vault {
     background: rgba(10, 11, 14, 0.85);
@@ -801,107 +758,22 @@
   }
   .deal-item-row:last-child { border-bottom: none; }
 
-  .deal-gold-amt {
-    color: var(--gold-light);
-    font-weight: bold;
-    text-align: right;
+  /* Зачеркнутая сделка (истекшая) */
+  .deal-item-row.strikethrough span {
+    text-decoration: line-through !important;
+    opacity: 0.55;
   }
 
-  .deal-date {
-    font-weight: normal;
-    color: var(--muted);
-    font-size: 11px;
-    margin-left: 4px;
-    display: inline-block;
-  }
+  .deal-gold-amt { color: var(--gold-light); font-weight: bold; text-align: right; }
+  .deal-date { font-weight: normal; color: var(--muted); font-size: 11px; margin-left: 4px; display: inline-block; }
+  .deal-empty { font-size: 12px; color: var(--muted); font-style: italic; padding: 4px 0; }
 
-  .deal-empty {
-    font-size: 12px;
-    color: var(--muted);
-    font-style: italic;
-    padding: 4px 0;
-  }
-
-  /* ========================================= */
-  /* АДАПТИВНОСТЬ ДЛЯ ПЛАНШЕТОВ И СМАРТФОНОВ   */
-  /* ========================================= */
-  @media (max-width: 1050px) {
-    .registry-container {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
+  @media (max-width: 1050px) { .registry-container { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 800px) {
-    .biz-mode-tabs {
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    .registry-container {
-      grid-template-columns: 1fr;
-    }
-    .calc-grid {
-      grid-template-columns: 1fr;
-    }
-    .calc-card-container {
-      padding: 24px 18px;
-    }
-  }
-
-  @media (max-width: 520px) {
-    .site-header { padding: 12px 10px; }
-    .site-nav { gap: 8px 14px; }
-    .nav-logo { height: 38px; margin-right: 6px; }
-    .site-nav a { font-size: 10px; letter-spacing: 0.5px; }
-
-    .business-wrapper { padding: 14px 10px 50px; }
-    .top-action-bar { margin-bottom: 14px; }
-    .back-btn { padding: 8px 14px; font-size: 11px; }
-
-    .imperial-crest-banner { padding: 22px 14px; margin-bottom: 20px; }
-    .imperial-title { font-size: 20px; letter-spacing: 2px; }
-    .imperial-subtitle { font-size: 12px; line-height: 1.5; }
-
-    .biz-tab-btn { padding: 12px 10px; font-size: 11.5px; }
-
-    .biz-statute-card summary { padding: 13px 14px; font-size: 13px; }
-    .biz-statute-body { padding: 16px 12px; font-size: 12.5px; }
-
-    /* Калькулятор на телефоне */
-    .calc-card-container { padding: 18px 12px; }
-    .calc-title { font-size: 18px; }
-    .calc-summary-panel { padding: 16px 12px; }
-    
-    .calc-row-item {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 3px;
-    }
-    .calc-value-text {
-      align-self: flex-end;
-    }
-
-    .calc-total-highlight {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
-      padding: 14px 12px;
-    }
-    .calc-total-highlight .calc-value-text {
-      align-self: flex-end;
-      font-size: 17px;
-      padding-left: 0;
-    }
-
-    /* Карточки предприятий на телефоне */
-    .enterprise-card { padding: 18px 14px; }
-    .deal-item-row {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 2px;
-    }
-    .deal-gold-amt {
-      align-self: flex-start;
-    }
+    .biz-mode-tabs { grid-template-columns: 1fr; gap: 10px; }
+    .registry-container { grid-template-columns: 1fr; }
+    .calc-grid { grid-template-columns: 1fr; }
+    .calc-card-container { padding: 24px 18px; }
   }
 </style>
 </head>
@@ -942,7 +814,7 @@
             </p>
         </header>
 
-        <!-- ТРИПТИХ ПЕРЕКЛЮЧАТЕЛЕЙ (БЕЗ ЧЁРНЫХ ПОЛОС) -->
+        <!-- ТРИПТИХ ПЕРЕКЛЮЧАТЕЛЕЙ -->
         <div class="biz-mode-tabs">
             <button type="button" class="biz-tab-btn active" onclick="switchBizSection('rules', this)">
                 <span>1. Правила торговли</span>
@@ -955,9 +827,7 @@
             </button>
         </div>
 
-        <!-- =========================================================
-             ВКЛАДКА 1: ПРАВИЛА ТОРГОВОЙ МЕХАНИКИ (СВЕРНУТЫЕ ОКНА)
-             ========================================================= -->
+        <!-- ВКЛАДКА 1: ПРАВИЛА ТОРГОВОЙ МЕХАНИКИ -->
         <div class="biz-view-section active" id="sec-rules">
             
             <details class="biz-statute-card">
@@ -1177,8 +1047,7 @@
         </div>
 
         <!-- =========================================================
-             ВКЛАДКА 2: ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР («СЧЁТНЫЙ ДИВАН»)
-             РАСТЯНУТ ПО ШИРИНЕ КАК В 1 И 3 ПУНКТАХ
+             ВКЛАДКА 2: КАЛЬКУЛЯТОР
              ========================================================= -->
         <div class="biz-view-section" id="sec-calc">
             <div class="calc-card-container">
@@ -1189,13 +1058,11 @@
                 </header>
 
                 <div class="calc-grid">
-                    <!-- Поле 1: Сумма сделки -->
                     <div class="form-group">
                         <label for="dealAmountInput">1. Сумма сделки (S) в аббаси</label>
                         <input type="number" id="dealAmountInput" class="calc-input" value="40000" min="0" step="1000" oninput="calculateProfit()">
                     </div>
 
-                    <!-- Поле 2: Кастомный селект статуса (как в подслушке) -->
                     <div class="form-group">
                         <label>2. Правовой статус торговца</label>
                         <div class="custom-select-wrap" id="statusSelectWrap">
@@ -1212,7 +1079,6 @@
                     </div>
                 </div>
 
-                <!-- Блок расчета без обрезаний -->
                 <div class="calc-summary-panel">
                     <div class="calc-row-item">
                         <span class="calc-label-text">Казна Сефевидов (государственный налог): <span class="calc-pct-tag">(20%)</span></span>
@@ -1243,228 +1109,190 @@
         </div>
 
         <!-- =========================================================
-             ВКЛАДКА 3: ДЕЙСТВУЮЩИЙ БИЗНЕС (РЕЕСТР СТРОГО 3 В РЯД)
+             ВКЛАДКА 3: ДЕЙСТВУЮЩИЙ БИЗНЕС (ДИНАМИЧЕСКИЙ РЕЕСТР)
              ========================================================= -->
         <div class="biz-view-section" id="sec-registry">
-            <div class="registry-container">
-
-                <!-- 1. Конный бизнес -->
-                <article class="enterprise-card">
-                    <div>
-                        <div class="enterprise-header">
-                            <h2 class="enterprise-title">1. Конный бизнес</h2>
-                            <span class="scale-tag">Средний</span>
-                        </div>
-                        <div class="meta-lines">
-                            <div class="meta-line-item">
-                                <span class="meta-lbl">Основатель:</span>
-                                <span class="meta-txt">Туре Каратурлу</span>
-                            </div>
-                            <div class="meta-line-item">
-                                <span class="meta-lbl">Принадлежность:</span>
-                                <span class="meta-txt">Клан Каратурлу</span>
-                            </div>
-                            <div class="meta-line-item" style="flex-direction:column; align-items:flex-start; gap:4px;">
-                                <span class="meta-lbl">Товар:</span>
-                                <span class="meta-txt" style="text-align:left;">Боевые и породистые кони, амуниция и шорные изделия</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="deals-vault">
-                        <div class="deals-vault-head">
-                            <span>Открытые сделки</span>
-                            <span>Всего: 3</span>
-                        </div>
-                        <div class="region-tag">◆ Остан Гилян (3/3)</div>
-                        <div class="deal-item-row">
-                            <span>Анзуванды</span>
-                            <span class="deal-gold-amt">72.000 аббаси <span class="deal-date">(до Мехра 1025)</span></span>
-                        </div>
-                        <div class="deal-item-row">
-                            <span>Исмаилванды</span>
-                            <span class="deal-gold-amt">108.000 аббаси <span class="deal-date">(до Мехра 1025)</span></span>
-                        </div>
-                        <div class="deal-item-row">
-                            <span>Салуки</span>
-                            <span class="deal-gold-amt">12.000 аббаси <span class="deal-date">(до Абана 1025)</span></span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 2. Маковый бизнес -->
-                <article class="enterprise-card">
-                    <div>
-                        <div class="enterprise-header">
-                            <h2 class="enterprise-title">2. Маковый бизнес</h2>
-                            <span class="scale-tag">Средний</span>
-                        </div>
-                        <div class="meta-lines">
-                            <div class="meta-line-item">
-                                <span class="meta-lbl">Основатель:</span>
-                                <span class="meta-txt">Малахат Устаджлы</span>
-                            </div>
-                            <div class="meta-line-item">
-                                <span class="meta-lbl">Принадлежность:</span>
-                                <span class="meta-txt">Племя Устаджлы</span>
-                            </div>
-                            <div class="meta-line-item" style="flex-direction:column; align-items:flex-start; gap:4px;">
-                                <span class="meta-lbl">Товар:</span>
-                                <span class="meta-txt" style="text-align:left;">Опийный мак-сырец, медицинские и опийные снадобья</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="deals-vault">
-                        <div class="deals-vault-head">
-                            <span>Открытые сделки</span>
-                            <span>Всего: 0</span>
-                        </div>
-                        <div class="deal-empty">Активных открытых сделок на данный момент нет.</div>
-                    </div>
-                </article>
-
-                <!-- 3. Мебельный бизнес -->
-                <article class="enterprise-card">
-                    <div>
-                        <div class="enterprise-header">
-                            <h2 class="enterprise-title">3. Мебельный бизнес</h2>
-                            <span class="scale-tag">Малый</span>
-                        </div>
-                        <div class="meta-lines">
-                            <div class="meta-line-item">
-                                <span class="meta-lbl">Основатель:</span>
-                                <span class="meta-txt">Фарид Фавадари</span>
-                            </div>
-                            <div class="meta-line-item">
-                                <span class="meta-lbl">Принадлежность:</span>
-                                <span class="meta-txt">Племя Каджар</span>
-                            </div>
-                            <div class="meta-line-item" style="flex-direction:column; align-items:flex-start; gap:4px;">
-                                <span class="meta-lbl">Товар:</span>
-                                <span class="meta-txt" style="text-align:left;">Мебель, товары военного назначения, инструменты</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="deals-vault">
-                        <div class="deals-vault-head">
-                            <span>Открытые сделки</span>
-                            <span>Всего: 2</span>
-                        </div>
-                        <div class="region-tag">◆ Остан Хамадан (2/3)</div>
-                        <div class="deal-item-row">
-                            <span>Сараф</span>
-                            <span class="deal-gold-amt">16.500 аббаси <span class="deal-date">(до Азара 1024)</span></span>
-                        </div>
-                        <div class="deal-item-row">
-                            <span>Даяни</span>
-                            <span class="deal-gold-amt">11.000 аббаси <span class="deal-date">(до Абана 1025)</span></span>
-                        </div>
-                    </div>
-                </article>
-
+            <div class="registry-container" id="registryContainer">
+                <div style="grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px;">
+                    Загрузка реестра предприятий из государственной таблицы...
+                </div>
             </div>
         </div>
 
     </div>
 
 <script>
-// Эффект «пуньк» при клике
-window.addEventListener('click', (e) => {
-    if (e.target.closest('a') || e.target.closest('button')) return;
-    const echo = document.createElement('div');
-    echo.className = 'click-echo';
-    echo.style.left = `${e.clientX}px`;
-    echo.style.top = `${e.clientY}px`;
-    document.body.appendChild(echo);
-    setTimeout(() => { echo.remove(); }, 550);
-});
+    // URL вашего Google Apps Script вебхука
+    const BIZ_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwSANxVmfK1H4oVuk8OMLbSG15mirpbmXc4Wxl9pbn3Pq0PdTwLUyIcFwDCijkN9ICw8g/exec";
 
-// ПЕРЕКЛЮЧЕНИЕ СЕКЦИЙ
-function switchBizSection(secId, btn) {
-  document.querySelectorAll(".biz-tab-btn").forEach(b => b.classList.remove("active"));
-  document.querySelectorAll(".biz-view-section").forEach(s => s.classList.remove("active"));
+    async function loadEnterpriseRegistry() {
+        const container = document.getElementById('registryContainer');
+        try {
+            const res = await fetch(`${BIZ_WEBHOOK_URL}?action=getBusiness`);
+            const data = await res.json();
+            const enterprises = data.enterprises || [];
 
-  btn.classList.add("active");
-  const target = document.getElementById("sec-" + secId);
-  if (target) target.classList.add("active");
+            if (enterprises.length === 0) {
+                container.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px; font-style: italic;">Предприятия в реестре не найдены.</div>`;
+                return;
+            }
 
-  if (secId === 'calc') {
-    calculateProfit();
-  }
-}
+            let html = "";
+            enterprises.forEach(ent => {
+                let dealsHtml = "";
+                if (ent.deals && ent.deals.length > 0) {
+                    let currentRegion = "";
+                    ent.deals.forEach(deal => {
+                        if (deal.region && deal.region !== currentRegion) {
+                            currentRegion = deal.region;
+                            dealsHtml += `<div class="region-tag">◆ ${currentRegion}</div>`;
+                        }
+                        const strikeClass = deal.strikethrough ? 'strikethrough' : '';
+                        dealsHtml += `
+                            <div class="deal-item-row ${strikeClass}">
+                                <span>${deal.client || ""}</span>
+                                <span class="deal-gold-amt">${deal.amount || ""} <span class="deal-date">(${deal.period || ""})</span></span>
+                            </div>
+                        `;
+                    });
+                } else {
+                    dealsHtml = `<div class="deal-empty">Активных открытых сделок на данный момент нет.</div>`;
+                }
 
-// ЛОГИКА ВСПЛЫВАЮЩИХ ОКОН (КАСТОМНЫЙ СЕЛЕКТ КАК В ПОДСЛУШКЕ)
-function toggleCustomSelect(wrapId) {
-  const wrap = document.getElementById(wrapId);
-  const isOpen = wrap.classList.contains('open');
-  document.querySelectorAll('.custom-select-wrap').forEach(w => w.classList.remove('open'));
-  if (!isOpen) wrap.classList.add('open');
-}
+                html += `
+                    <article class="enterprise-card">
+                        <div>
+                            <div class="enterprise-header">
+                                <h2 class="enterprise-title">${ent.title || ""}</h2>
+                                <span class="scale-tag">${ent.scale || "Малый"}</span>
+                            </div>
+                            <div class="meta-lines">
+                                <div class="meta-line-item">
+                                    <span class="meta-lbl">Основатель:</span>
+                                    <span class="meta-txt">${ent.founder || ""}</span>
+                                </div>
+                                <div class="meta-line-item">
+                                    <span class="meta-lbl">Принадлежность:</span>
+                                    <span class="meta-txt">${ent.affiliation || ""}</span>
+                                </div>
+                                <div class="meta-line-item" style="flex-direction:column; align-items:flex-start; gap:4px;">
+                                    <span class="meta-lbl">Товар:</span>
+                                    <span class="meta-txt" style="text-align:left;">${ent.goods || ""}</span>
+                                </div>
+                            </div>
+                        </div>
 
-function selectCustomOption(wrapId, val, text) {
-  const wrap = document.getElementById(wrapId);
-  const valSpan = document.getElementById('statusSelectVal');
-  valSpan.textContent = text;
-  valSpan.setAttribute('data-value', val);
-  wrap.classList.remove('open');
-  
-  calculateProfit();
-}
+                        <div class="deals-vault">
+                            <div class="deals-vault-head">
+                                <span>Открытые сделки</span>
+                                <span>Всего: ${ent.totalDeals || (ent.deals ? ent.deals.length : 0)}</span>
+                            </div>
+                            ${dealsHtml}
+                        </div>
+                    </article>
+                `;
+            });
 
-document.addEventListener('click', (e) => {
-  if (!e.target.closest('.custom-select-wrap')) {
-    document.querySelectorAll('.custom-select-wrap').forEach(w => w.classList.remove('open'));
-  }
-});
+            container.innerHTML = html;
 
-// ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР ПРИБЫЛИ
-function calculateProfit() {
-  const amountInput = document.getElementById("dealAmountInput");
-  const S = Math.max(0, Number(amountInput.value) || 0);
-  const status = document.getElementById("statusSelectVal").getAttribute("data-value") || "tribe";
+        } catch (err) {
+            console.error("Ошибка загрузки реестра предприятий:", err);
+            container.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; color: var(--danger); padding: 40px;">Не удалось загрузить реестр предприятий из таблицы.</div>`;
+        }
+    }
 
-  const govTax = Math.round(S * 0.20);
-  const costs = Math.round(S * 0.20);
-  let tribeTax = 0;
-  let agentComm = 0;
-  let netProfit = 0;
+    document.addEventListener('DOMContentLoaded', () => {
+        loadEnterpriseRegistry();
+        calculateProfit();
+    });
 
-  const rowTribe = document.getElementById("rowTribeTax");
-  const rowAgent = document.getElementById("rowAgentCommission");
+    // Эффект «пуньк» при клике
+    window.addEventListener('click', (e) => {
+        if (e.target.closest('a') || e.target.closest('button')) return;
+        const echo = document.createElement('div');
+        echo.className = 'click-echo';
+        echo.style.left = `${e.clientX}px`;
+        echo.style.top = `${e.clientY}px`;
+        document.body.appendChild(echo);
+        setTimeout(() => { echo.remove(); }, 550);
+    });
 
-  if (status === "tribe") {
-    tribeTax = Math.round(S * 0.10);
-    netProfit = Math.round(S * 0.50);
-    rowTribe.style.display = "flex";
-    rowAgent.style.display = "none";
-  } else if (status === "free") {
-    tribeTax = 0;
-    netProfit = Math.round(S * 0.60);
-    rowTribe.style.display = "none";
-    rowAgent.style.display = "none";
-  } else if (status === "slave") {
-    tribeTax = 0;
-    const baseProfit = Math.round(S * 0.60);
-    agentComm = Math.round(baseProfit * 0.20);
-    netProfit = baseProfit - agentComm;
-    rowTribe.style.display = "none";
-    rowAgent.style.display = "flex";
-  }
+    function switchBizSection(secId, btn) {
+      document.querySelectorAll(".biz-tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".biz-view-section").forEach(s => s.classList.remove("active"));
 
-  const fmt = (n) => new Intl.NumberFormat('ru-RU').format(n) + " аббаси";
+      btn.classList.add("active");
+      const target = document.getElementById("sec-" + secId);
+      if (target) target.classList.add("active");
 
-  document.getElementById("valTax").textContent = fmt(govTax);
-  document.getElementById("valCosts").textContent = fmt(costs);
-  document.getElementById("valTribe").textContent = fmt(tribeTax);
-  document.getElementById("valAgent").textContent = fmt(agentComm);
-  document.getElementById("valNetProfit").textContent = fmt(netProfit);
-}
+      if (secId === 'calc') {
+        calculateProfit();
+      }
+    }
 
-document.addEventListener("DOMContentLoaded", () => {
-  calculateProfit();
-});
+    function toggleCustomSelect(wrapId) {
+      const wrap = document.getElementById(wrapId);
+      const isOpen = wrap.classList.contains('open');
+      document.querySelectorAll('.custom-select-wrap').forEach(w => w.classList.remove('open'));
+      if (!isOpen) wrap.classList.add('open');
+    }
+
+    function selectCustomOption(wrapId, val, text) {
+      const wrap = document.getElementById(wrapId);
+      const valSpan = document.getElementById('statusSelectVal');
+      valSpan.textContent = text;
+      valSpan.setAttribute('data-value', val);
+      wrap.classList.remove('open');
+      calculateProfit();
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.custom-select-wrap')) {
+        document.querySelectorAll('.custom-select-wrap').forEach(w => w.classList.remove('open'));
+      }
+    });
+
+    function calculateProfit() {
+      const amountInput = document.getElementById("dealAmountInput");
+      const S = Math.max(0, Number(amountInput.value) || 0);
+      const status = document.getElementById("statusSelectVal").getAttribute("data-value") || "tribe";
+
+      const govTax = Math.round(S * 0.20);
+      const costs = Math.round(S * 0.20);
+      let tribeTax = 0;
+      let agentComm = 0;
+      let netProfit = 0;
+
+      const rowTribe = document.getElementById("rowTribeTax");
+      const rowAgent = document.getElementById("rowAgentCommission");
+
+      if (status === "tribe") {
+        tribeTax = Math.round(S * 0.10);
+        netProfit = Math.round(S * 0.50);
+        rowTribe.style.display = "flex";
+        rowAgent.style.display = "none";
+      } else if (status === "free") {
+        tribeTax = 0;
+        netProfit = Math.round(S * 0.60);
+        rowTribe.style.display = "none";
+        rowAgent.style.display = "none";
+      } else if (status === "slave") {
+        tribeTax = 0;
+        const baseProfit = Math.round(S * 0.60);
+        agentComm = Math.round(baseProfit * 0.20);
+        netProfit = baseProfit - agentComm;
+        rowTribe.style.display = "none";
+        rowAgent.style.display = "flex";
+      }
+
+      const fmt = (n) => new Intl.NumberFormat('ru-RU').format(n) + " аббаси";
+
+      document.getElementById("valTax").textContent = fmt(govTax);
+      document.getElementById("valCosts").textContent = fmt(costs);
+      document.getElementById("valTribe").textContent = fmt(tribeTax);
+      document.getElementById("valAgent").textContent = fmt(agentComm);
+      document.getElementById("valNetProfit").textContent = fmt(netProfit);
+    }
 </script>
 
 </body>
