@@ -775,6 +775,30 @@
     .calc-grid { grid-template-columns: 1fr; }
     .calc-card-container { padding: 24px 18px; }
   }
+
+  /* ====== МОБИЛЬНАЯ АДАПТАЦИЯ ШАПКИ (ИЗ ПЕРВОГО ФАЙЛА) ====== */
+  @media (max-width: 768px) {
+    .site-header {
+      padding: 12px 10px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .site-header {
+      padding: 12px 10px;
+    }
+    .site-nav {
+      gap: 10px 15px;
+    }
+    .nav-logo {
+      height: 40px;
+      margin-right: 8px;
+    }
+    .site-nav a {
+      font-size: 10px;
+      letter-spacing: 0.6px;
+    }
+  }
 </style>
 </head>
 
