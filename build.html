@@ -448,6 +448,27 @@
     white-space: nowrap;
   }
 
+  /* СТАТУС ЗАГРУЗКИ СПИСКА ПОСТРОЕК ИЗ БАНКА */
+  .buildings-status {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .buildings-status.ok { color: var(--gold-soft); }
+  .buildings-status.error { color: #e6a8a8; }
+  .buildings-status button {
+    background: none;
+    border: none;
+    color: var(--gold-light);
+    font: inherit;
+    text-decoration: underline;
+    padding: 0;
+    margin-left: 4px;
+  }
+
   /* ВЫБОР МИНАРЕТОВ */
   .minaret-box {
     display: none;
@@ -695,13 +716,14 @@
           <!-- 2. НАИМЕНОВАНИЕ ПОСТРОЙКИ -->
           <div class="field-card">
             <label class="field-label" for="buildingInput">2. Наименование постройки:</label>
-            <span class="field-hint">Название строго как в банке! Если постройки нет в списке, впишите её название (срок будет выбран случайно от 1 до 12 месяцев).</span>
+            <span class="field-hint">Список построек подтягивается из банка автоматически. Если постройки нет в списке, впишите её название (срок будет выбран случайно от 1 до 12 месяцев).</span>
             
             <div class="combo-wrap" id="buildingCombo">
               <input type="text" id="buildingInput" class="input-text" placeholder="Начните вводить или выберите постройку из списка..." required autocomplete="off">
               <div class="combo-arrow">▼</div>
               <div class="combo-menu" id="buildingMenu"></div>
             </div>
+            <span class="buildings-status" id="buildingsStatus">Загружаю список построек из банка…</span>
 
             <!-- Выбор минаретов для мечети -->
             <div class="minaret-box" id="minaretBox">
@@ -820,6 +842,9 @@
 
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwlF49zvDWqEa117mHXB5RT0Z75cj9HUudJTK8gVGjAVfAH89DtHZSMtN7cLfylQ60L9A/exec";
 
+  // Ссылка на веб-приложение, которое отдаёт товары/постройки из Google Таблицы
+  const MARKET_DATA_URL = "https://script.google.com/macros/s/AKfycbxrDlFrl4uh6eXvCMSFCHrdy8aTWC-nH1SeHV780g6i0RdokNRir-2YeO6N5qePAsj2/exec";
+
   const CHARACTER_NAMES = [
     "Нариман Сефеви", "Сефи Сефеви", "Эльдениз Сефеви", "Солейман-Амин Сефеви", "Саид Джаханфар Сефеви", "Шахмир Сефеви", "Рамазан Сефеви", "Тахмасп Сефеви", "Царсе Сефеви", "Рухангиз Баят", 
     "Зулейка аль-Саламат Чехарленг", "Хайзуран Сефеви", "Танзиля Сефеви", "Хафсанур Сефеви", "Нурхаят Сефеви", "Хюр‑ан‑Ниса Баят", "Кетеван Багратиони", "Султанум Сефеви", "Алия Сефеви", "Амаль Сефеви", 
@@ -834,7 +859,73 @@
     "Бутадже Каратурлу", "Элахех-Хити Каратурлу", "Ибрисам Каратурлу", "Ситаре Каратурлу", "Арья Каратурлу", "Мадиян", "Нушине Маджлиси", "Рахиль"
   ];
 
-  const BUILDINGS = [
+  /* =========================================================
+     СПИСОК ПОСТРОЕК
+     ---------------------------------------------------------
+     Постройки читаются из Google Таблицы — из тех же разделов,
+     что в банке:
+       • «Родовая казна: недвижимость и земля»
+       • «Родовая казна: благотворительность и строительство»
+     Меняете таблицу → открываете эту страницу заново, и список
+     построек обновляется сам. GitHub трогать не нужно.
+
+     Сроки строительства (в месяцах) заданы в DURATION_MAP.
+     Если добавить в таблицу новую постройку, она появится в
+     списке со случайным сроком 1–12 месяцев.
+     ========================================================= */
+
+  // Разделы таблицы, из которых берутся постройки
+  const BUILDING_SECTIONS = [
+    "Родовая казна: недвижимость и земля",
+    "Родовая казна: благотворительность и строительство"
+  ];
+
+  // false — только постройки; true — вообще все строки этих разделов
+  const SHOW_ALL_SECTION_ITEMS = false;
+
+  // Строки этих разделов, которые не являются строительством
+  const NON_BUILDING = /^(земельн|земля |дары |совершить пожертвование|профинансировать|выкуп невольниц|наращивание мощи)/i;
+
+  // Сроки: [от, до] в месяцах; "instant" — сразу после покупки
+  const DURATION_MAP = {
+    "Строительство охотничьего домика": [24, 36],
+    "Строительство малого поместья": [24, 36],
+    "Строительство просторного поместья": [24, 48],
+    "Строительство роскошного поместья": [24, 60],
+    "Строительство малого дворца": [48, 72],
+    "Строительство дворца": [72, 96],
+    "Строительство роскошного дворца": [96, 132],
+    "Построить фонтан": [1, 3],
+    "Строительство фонтана": [1, 3],
+    "Строительство конюшни с пастбищем": [12, 12],
+    "Строительство склада": [1, 1],
+    "Строительство дороги": "instant",
+    "Городская канализация": [1, 12],
+    "Строительство торгового судна": [10, 10],
+    "Строительство акведука": [18, 36],
+    "Столовая для бедняков": [12, 12],
+    "Строительство кузни": [1, 12],
+    "Базар": [12, 48],
+    "Школа искусств": [24, 24],
+    "Медресе": [48, 48],
+    "Приют для девочек/мальчиков-сирот и подкидышей": [24, 48],
+    "Школа для мальчиков/девочек": [36, 36],
+    "Галерея для демонстрации миниатюр и каллиграфии": [1, 12],
+    "Театр теней с мастерскими": [1, 12],
+    "Театр теней с мастерскими для изготовления кукол": [1, 12],
+    "Павильон для астрономических наблюдений": [1, 12],
+    "Лечебница и библиотека для лекарей": [48, 48],
+    "Строительство мечети с одним минаретом": "mosque",
+    "Строительство мечети с 1 минаретом": "mosque",
+    "Строительство военного корабля": [13, 13],
+    "Сторожевая башня на горной тропе": [1, 12],
+    "Верфь": [18, 18],
+    "Порт": [18, 18],
+    "Военная крепость": [24, 72]
+  };
+
+  // Запасной список — используется, только если банк недоступен
+  const FALLBACK_BUILDINGS = [
     { name: "Строительство охотничьего домика", label: "от 2 до 3 лет", minM: 24, maxM: 36 },
     { name: "Строительство малого поместья", label: "от 2 до 3 лет", minM: 24, maxM: 36 },
     { name: "Строительство просторного поместья", label: "от 2 до 4 лет", minM: 24, maxM: 48 },
@@ -867,6 +958,225 @@
     { name: "Порт", label: "1,5 года (18 мес.)", minM: 18, maxM: 18 },
     { name: "Военная крепость", label: "от 2 до 6 лет", minM: 24, maxM: 72 }
   ];
+
+  let BUILDINGS = FALLBACK_BUILDINGS.slice();
+
+  function normBuildingName(value) {
+    return String(value || "")
+      .toLowerCase()
+      .replace(/ё/g, "е")
+      .replace(/[«»"'`]/g, "")
+      .replace(/[^a-zа-я0-9]+/gi, " ")
+      .trim();
+  }
+
+  const NORMALIZED_DURATIONS = new Map(
+    Object.keys(DURATION_MAP).map(key => [normBuildingName(key), DURATION_MAP[key]])
+  );
+
+  function shortDuration(months) {
+    const y = Math.floor(months / 12);
+    const m = months % 12;
+    const parts = [];
+    if (y) parts.push(y + " г.");
+    if (m) parts.push(m + " мес.");
+    return parts.join(" ") || "0 мес.";
+  }
+
+  function shortRange(min, max) {
+    if (min === max) return shortDuration(min);
+    return "от " + shortDuration(min) + " до " + shortDuration(max);
+  }
+
+  function buildEntry(name) {
+    const duration = NORMALIZED_DURATIONS.get(normBuildingName(name));
+    const entry = { name, label: "срок случайный (1–12 мес.)", minM: null, maxM: null, instant: false, isMosque: false };
+
+    if (duration === "instant") {
+      entry.minM = entry.maxM = 0;
+      entry.instant = true;
+      entry.label = "сразу после покупки";
+    } else if (duration === "mosque") {
+      entry.isMosque = true;
+      entry.label = "срок зависит от числа минаретов";
+    } else if (Array.isArray(duration)) {
+      entry.minM = duration[0];
+      entry.maxM = duration[1];
+      entry.label = shortRange(duration[0], duration[1]);
+    }
+
+    return entry;
+  }
+
+  function buildingsFromRows(rows) {
+    if (!Array.isArray(rows) || !rows.length) throw new Error("таблица пустая");
+
+    let headerRow = 0;
+    for (let i = 0; i < Math.min(rows.length, 10); i++) {
+      const cells = (rows[i] || []).map(v => String(v || "").trim().toLowerCase());
+      if (cells.includes("название") || cells.includes("наименование")) { headerRow = i; break; }
+    }
+
+    const header = (rows[headerRow] || []).map(v => String(v || "").trim().toLowerCase());
+    const col = aliases => header.findIndex(h => h && aliases.includes(h));
+    const idx = {
+      section: col(["раздел", "категория"]),
+      name: col(["название", "наименование", "товар"]),
+      from: col(["срок от", "срок от (мес)", "от (мес)"]),
+      to: col(["срок до", "срок до (мес)", "до (мес)"])
+    };
+    if (idx.name < 0) throw new Error("в таблице нет колонки «Название»");
+    if (idx.section < 0) throw new Error("в таблице нет колонки «Раздел»");
+
+    const wanted = new Set(BUILDING_SECTIONS.map(normBuildingName));
+    const seen = new Set();
+    const list = [];
+
+    rows.slice(headerRow + 1).forEach(row => {
+      const section = normBuildingName(row[idx.section]);
+      if (!wanted.has(section)) return;
+
+      const name = String(row[idx.name] || "").trim();
+      if (!name) return;
+      if (!SHOW_ALL_SECTION_ITEMS && NON_BUILDING.test(name)) return;
+
+      const key = normBuildingName(name);
+      if (seen.has(key)) return;
+      seen.add(key);
+
+      const entry = buildEntry(name);
+
+      // Необязательные колонки «Срок от» и «Срок до» переопределяют срок
+      if (idx.from >= 0 && idx.to >= 0) {
+        const from = parseInt(String(row[idx.from] || "").replace(/[^\d]/g, ""), 10);
+        const to = parseInt(String(row[idx.to] || "").replace(/[^\d]/g, ""), 10);
+        if (isFinite(from) && isFinite(to) && from >= 0 && to >= from) {
+          entry.minM = from;
+          entry.maxM = to;
+          entry.instant = from === 0 && to === 0;
+          entry.label = entry.instant ? "сразу после покупки" : shortRange(from, to);
+        }
+      }
+
+      list.push(entry);
+    });
+
+    if (!list.length) throw new Error("в разделах о строительстве не нашлось построек");
+    return list;
+  }
+
+  /* ---------- Загрузка списка построек из банка ---------- */
+
+  const BUILD_CACHE_KEY = "buildRowsV1";
+
+  function readBuildCache() {
+    try {
+      const data = JSON.parse(localStorage.getItem(BUILD_CACHE_KEY) || "null");
+      return data && Array.isArray(data.rows) ? data.rows : null;
+    } catch (e) { return null; }
+  }
+
+  function writeBuildCache(rows) {
+    try { localStorage.setItem(BUILD_CACHE_KEY, JSON.stringify({ rows, saved: Date.now() })); } catch (e) {}
+  }
+
+  function setBuildingsStatus(text, kind, withRetry) {
+    const box = document.getElementById("buildingsStatus");
+    if (!box) return;
+    box.className = "buildings-status" + (kind ? " " + kind : "");
+    box.textContent = text;
+    if (withRetry) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "Обновить";
+      btn.onclick = loadBuildingsFromSheet;
+      box.appendChild(btn);
+    }
+  }
+
+  async function fetchBuildingRows() {
+    const sep = MARKET_DATA_URL.includes("?") ? "&" : "?";
+
+    try {
+      const response = await fetch(MARKET_DATA_URL + sep + "format=json&_=" + Date.now(), { cache: "no-store" });
+      if (!response.ok) throw new Error("скрипт ответил HTTP " + response.status);
+      const data = await response.json();
+      if (data && data.ok === false) throw new Error(data.error || "скрипт вернул ошибку");
+      if (data && Array.isArray(data.rows)) return data.rows;
+      throw new Error("неожиданный ответ скрипта");
+    } catch (fetchError) {
+      return fetchBuildingRowsJsonp(sep);
+    }
+  }
+
+  // Запасной путь: тег <script> не подчиняется правилам CORS
+  function fetchBuildingRowsJsonp(sep) {
+    return new Promise((resolve, reject) => {
+      const name = "buildJsonp" + Math.random().toString(36).slice(2);
+      const script = document.createElement("script");
+      let done = false;
+
+      const finish = (fn, value) => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        try { delete window[name]; } catch (e) { window[name] = undefined; }
+        script.remove();
+        fn(value);
+      };
+
+      const timer = setTimeout(() => finish(reject, new Error("скрипт не ответил за 20 секунд")), 20000);
+
+      window[name] = data => {
+        if (!data || data.ok === false) {
+          finish(reject, new Error((data && data.error) || "пустой ответ скрипта"));
+          return;
+        }
+        if (!Array.isArray(data.rows)) {
+          finish(reject, new Error("неожиданный формат ответа"));
+          return;
+        }
+        finish(resolve, data.rows);
+      };
+
+      script.src = MARKET_DATA_URL + sep + "callback=" + name + "&_=" + Date.now();
+      script.onerror = () => finish(reject, new Error("не удалось загрузить ответ скрипта"));
+      document.head.appendChild(script);
+    });
+  }
+
+  let buildingsLoading = false;
+
+  async function loadBuildingsFromSheet() {
+    if (buildingsLoading) return;
+    buildingsLoading = true;
+    setBuildingsStatus("Загружаю список построек из банка…");
+
+    try {
+      const rows = await fetchBuildingRows();
+      BUILDINGS = buildingsFromRows(rows);
+      writeBuildCache(rows);
+      setBuildingsStatus("Загружено построек из банка: " + BUILDINGS.length + ".", "ok");
+    } catch (error) {
+      const cached = readBuildCache();
+      if (cached) {
+        try {
+          BUILDINGS = buildingsFromRows(cached);
+          setBuildingsStatus("Банк сейчас недоступен — показан последний сохранённый список (" + BUILDINGS.length + ").", "error", true);
+        } catch (e) {
+          BUILDINGS = FALLBACK_BUILDINGS.slice();
+          setBuildingsStatus("Банк недоступен — показан встроенный список.", "error", true);
+        }
+      } else {
+        BUILDINGS = FALLBACK_BUILDINGS.slice();
+        setBuildingsStatus("Банк недоступен — показан встроенный список.", "error", true);
+      }
+      console.warn("Не удалось загрузить постройки из банка:", error);
+    } finally {
+      buildingsLoading = false;
+      if (buildingMenu.classList.contains("open")) renderBuildingMenu(buildingInput.value);
+    }
+  }
 
   const GREG_MONTHS = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
   const IRAN_MONTHS = ["Фарвардин", "Ордибехешт", "Хордад", "Тир", "Мордад", "Шахривар", "Мехр", "Абан", "Азар", "Дей", "Бахман", "Эсфанд"];
@@ -1073,17 +1383,20 @@
   buildingInput.addEventListener("input", () => { renderBuildingMenu(buildingInput.value); buildingMenu.classList.add("open"); checkMosqueField(buildingInput.value); });
 
   function rollDurationMonths(buildingName) {
-    const clean = buildingName.trim().toLowerCase();
+    const clean = normBuildingName(buildingName);
     if (clean.includes("мечет")) {
       const minarets = parseInt(document.getElementById('minaretSelectVal').getAttribute('data-value'), 10) || 1;
       const years = minarets + 1;
       return { months: years * 12, text: `${years} г. (${minarets} минар.)` };
     }
-    const found = BUILDINGS.find(b => b.name.toLowerCase() === clean);
+    const found = BUILDINGS.find(b => normBuildingName(b.name) === clean);
     if (found) {
       if (found.instant) return { months: 0, text: "Автоматически после покупки" };
-      const randMonths = Math.floor(Math.random() * (found.maxM - found.minM + 1)) + found.minM;
-      return { months: randMonths, text: formatMonthsDuration(randMonths) };
+      const min = Number.isFinite(found.minM) ? found.minM : 1;
+      const max = Number.isFinite(found.maxM) ? found.maxM : 12;
+      const randMonths = Math.floor(Math.random() * (max - min + 1)) + min;
+      const suffix = Number.isFinite(found.minM) ? "" : " (срок не задан)";
+      return { months: randMonths, text: formatMonthsDuration(randMonths) + suffix };
     }
     const fallbackMonths = Math.floor(Math.random() * 12) + 1;
     return { months: fallbackMonths, text: formatMonthsDuration(fallbackMonths) + " (своя постройка)" };
@@ -1111,7 +1424,7 @@
 
     if (buildingName.toLowerCase().includes("мечет")) {
       const minarets = parseInt(document.getElementById('minaretSelectVal').getAttribute('data-value'), 10) || 1;
-      if (minarets > 1 && buildingName === "Строительство мечети с 1 минаретом") {
+      if (minarets > 1) {
         buildingName = `Строительство мечети (${minarets} минарета/ов)`;
       }
     }
@@ -1154,6 +1467,7 @@
 
   initCustomMonthDropdowns();
   updateDatePreview();
+  loadBuildingsFromSheet();
 </script>
 
 </body>
