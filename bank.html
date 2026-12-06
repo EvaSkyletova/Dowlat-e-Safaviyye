@@ -659,12 +659,12 @@
                             <th>Персонаж</th>
                             <th>Размер казны</th>
                             <th>Жалование</th>
-                            <th>Общий доход</th>
+                            <th>Общ. доход</th>
                             <th>Траты</th>
                             <th>Остаток</th>
                             <th>Доп. деньги (разовые)</th>
-                            <th>Траты разовых денег</th>
-                            <th>Остаток разовых денег</th>
+                            <th>Траты раз. денег</th>
+                            <th>Ост. раз. денег</th>
                         </tr>
                     </thead>
                     <tbody id="modalTableBody">
@@ -695,7 +695,7 @@
                     for (const [name, obj] of Object.entries(globalTreasuryData)) {
                         let totalVal = obj.total;
                         let formattedAmount = totalVal;
-                        if (!isNaN(totalVal) && totalVal !== '') {
+                        if (!isNaN(totalVal) && totalVal !== '' && totalVal !== null) {
                             formattedAmount = Number(totalVal).toLocaleString('ru-RU') + ' аббаси';
                         }
 
@@ -727,7 +727,7 @@
             document.getElementById('modalTreasuryTitle').textContent = treasuryName;
             
             let formattedTotal = dataObj.total;
-            if (!isNaN(dataObj.total) && dataObj.total !== '') {
+            if (!isNaN(dataObj.total) && dataObj.total !== '' && dataObj.total !== null) {
                 formattedTotal = Number(dataObj.total).toLocaleString('ru-RU') + ' аббаси';
             }
             document.getElementById('modalTreasuryTotal').textContent = 'Остаток казны: ' + formattedTotal;
@@ -748,12 +748,15 @@
                     }
 
                     tr.innerHTML = `
-                        <td>${item.name}</td>
+                        <td>${item.name || ''}</td>
                         <td>${fmt(item.size)}</td>
                         <td>${fmt(item.salary)}</td>
                         <td>${fmt(item.totalIncome)}</td>
                         <td>${fmt(item.traty)}</td>
                         <td>${fmt(item.ost)}</td>
+                        <td>${fmt(item.extraMoney)}</td>
+                        <td>${fmt(item.extraTraty)}</td>
+                        <td>${fmt(item.extraOst)}</td>
                     `;
                     tbody.appendChild(tr);
                 });
