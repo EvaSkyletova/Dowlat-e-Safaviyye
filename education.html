@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<!-- Иконка вкладки -->
+<link rel="icon" type="image/png" href="leo.png">
+
+<title>Образование</title>
+
+<style>
+  /* ========================================= */
+  /* ПОДКЛЮЧЕНИЕ ШРИФТА И ПЕРЕМЕННЫХ           */
+  /* ========================================= */
+  @font-face {
+    font-family: 'Yipes';
+    src: url('yipes-regular.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  :root {
+    --gold-dark: #8c6a08;
+    --gold: #d4af37;
+    --gold-light: #fbe8a6;
+    --gold-soft: #c5a059;
+    --text: #f0ebd8;
+    --muted: #a69e88;
+    --line: rgba(212, 175, 55, 0.3);
+    --line-strong: rgba(212, 175, 55, 0.65);
+    --line-soft: rgba(212, 175, 55, 0.14);
+    --bg: #161618;
+    --panel: rgba(22, 22, 26, 0.96);
+    --panel-soft: rgba(26, 26, 32, 0.92);
+    --panel-dark: rgba(14, 14, 17, 0.97);
+  }
+
+  /* КАСТОМНЫЙ ЗОЛОТОЙ КУРСОР */
+  body, *, a, button, input, select, textarea, option, optgroup, details, summary {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2l18 10-8 3-4 7z' fill='%23d4af37' stroke='%238c6a08' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E"), auto !important;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-style: normal !important;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    background: var(--bg) !important;
+    color: var(--text);
+    background-image: 
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
+        linear-gradient(to bottom, #161618, #0b0b0d);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  /* ЭФФЕКТ ПУЛЬСАЦИИ-ЭХА («ПУНЬК») ПРИ КЛИКЕ */
+  .click-echo {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--gold-light);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    animation: echoPulse 0.55s cubic-bezier(0, 0.2, 0.8, 1) forwards;
+    z-index: 999999;
+  }
+  @keyframes echoPulse {
+    0% { width: 12px; height: 12px; opacity: 1; box-shadow: 0 0 12px var(--gold); }
+    100% { width: 80px; height: 80px; opacity: 0; box-shadow: 0 0 30px rgba(212, 175, 55, 0); }
+  }
+
+  /* Фирменный золотой скроллбар */
+  * { scrollbar-width: thin; scrollbar-color: var(--gold-dark) transparent; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+  /* ЕДИНАЯ СТРОГАЯ ШАПКА САЙТА */
+  .site-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 20px;
+    border-bottom: 2px solid var(--line);
+    background: rgba(18, 18, 20, 0.96);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.7);
+  }
+
+  .site-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+
+  .nav-logo {
+    height: 50px;
+    width: auto;
+    margin-right: 15px;
+    transition: transform 0.3s ease;
+  }
+  .nav-logo:hover { transform: scale(1.1); }
+
+  .site-nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    padding: 4px 0;
+    position: relative;
+    font-weight: 500;
+  }
+
+  .site-nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--gold);
+    transition: width 0.3s ease;
+  }
+  .site-nav a:hover::after, .site-nav a.active::after { width: 100%; }
+  .site-nav a:hover, .site-nav a.active {
+    color: var(--gold-light);
+    text-shadow: 0 0 10px rgba(251, 232, 166, 0.4);
+  }
+
+  /* КОНТЕЙНЕР КНОПКИ НАЗАД (ШИРИНА 1400PX) */
+  .back-nav-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 25px auto 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: flex-start;
+    box-sizing: border-box;
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold-light);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    background: var(--panel-dark);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    font-weight: bold;
+  }
+
+  .back-btn:hover {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.15);
+    color: #fff;
+    transform: translateX(-3px);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+  }
+
+  /* ОСНОВНОЙ КОНТЕЙНЕР (ШИРИНА 1400PX) */
+  .wrap {
+    width: 100%;
+    max-width: 1400px;
+    margin: 25px auto 60px;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  .archive-card {
+    width: 100%;
+    background: linear-gradient(145deg, rgba(22, 22, 25, 0.95), rgba(14, 14, 16, 0.98));
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    border-radius: 12px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), inset 0 0 25px rgba(212, 175, 55, 0.05);
+    padding: 40px 50px;
+    position: relative;
+    box-sizing: border-box;
+  }
+
+  .archive-card::before,
+  .archive-card::after {
+    content: '✦';
+    position: absolute;
+    color: var(--gold);
+    font-size: 12px;
+  }
+  .archive-card::before { top: 10px; left: 14px; }
+  .archive-card::after { top: 10px; right: 14px; }
+
+  /* Шапка */
+  .atlas-header {
+    padding: 0 0 25px;
+    margin-bottom: 25px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+  }
+
+  .atlas-title {
+    margin: 0 0 8px;
+    color: var(--gold-light);
+    font-size: clamp(24px, 3.2vw, 32px);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: 'Yipes', Georgia, serif !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    font-weight: normal;
+  }
+
+  .atlas-description {
+    max-width: 750px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.65;
+  }
+
+  /* Меню */
+  .main-nav {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    background: transparent;
+    border: none;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .main-nav button {
+    flex: 1;
+    min-width: 170px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel-dark);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    font-weight: bold;
+  }
+
+  .main-nav button:hover {
+    color: var(--gold-light);
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.1);
+  }
+
+  .main-nav button.active {
+    color: #121008;
+    background: linear-gradient(90deg, #b89947, #d4af37, #b89947);
+    border-color: var(--gold-light);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+  }
+
+  .page {
+    display: none;
+    padding: 0;
+  }
+
+  .page.active {
+    display: block;
+    animation: fadeIn 0.4s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Общие элементы */
+  .section-head {
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-head h2 {
+    margin: 0 0 6px;
+    color: var(--gold-light);
+    font-size: 22px;
+    font-weight: normal;
+    font-family: 'Yipes', Georgia, serif !important;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .section-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13.5px;
+    font-style: italic;
+  }
+
+  .gold-rule {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0;
+    color: var(--gold);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+  }
+
+  .gold-rule::before,
+  .gold-rule::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: var(--line);
+  }
+
+  .highlight {
+    color: var(--gold-light);
+    font-weight: bold;
+  }
+
+  .note {
+    padding: 16px 20px;
+    background: var(--panel-soft);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--gold);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.7;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  }
+
+  /* Карта путей */
+  .knowledge-map {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .path-column {
+    position: relative;
+    padding: 6px 0;
+  }
+
+  .path-column::before {
+    content: "";
+    position: absolute;
+    top: 35px;
+    bottom: 35px;
+    left: 23px;
+    width: 2px;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      var(--gold),
+      rgba(212, 175, 55, 0.25),
+      transparent
+    );
+  }
+
+  .path-node {
+    position: relative;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 14px;
+    padding: 14px;
+    text-align: left;
+    color: var(--text);
+    font-family: inherit;
+    background: var(--panel-dark);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.25s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  }
+
+  .path-node:hover,
+  .path-node.active {
+    border-color: var(--gold-light);
+    background: rgba(212, 175, 55, 0.12);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+  }
+
+  .node-number {
+    position: relative;
+    z-index: 1;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    background: #13120c;
+    color: var(--gold-light);
+    font-size: 16px;
+    font-weight: bold;
+  }
+
+  .node-title {
+    display: block;
+    color: var(--gold-light);
+    font-size: 15px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .node-caption {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 11.5px;
+    font-style: italic;
+  }
+
+  .lesson-panel {
+    min-height: 460px;
+    padding: 24px 28px;
+    background: var(--panel-soft);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  }
+
+  .lesson-topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: flex-start;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .lesson-topline h3 {
+    margin: 0;
+    color: var(--gold-light);
+    font-size: 20px;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: 'Yipes', Georgia, serif !important;
+  }
+
+  .age-label {
+    flex-shrink: 0;
+    padding: 5px 12px;
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    color: var(--gold-light);
+    background: rgba(212, 175, 55, 0.1);
+    font-size: 11px;
+    white-space: nowrap;
+    font-weight: bold;
+  }
+
+  .lesson-panel p {
+    margin: 12px 0;
+    line-height: 1.75;
+  }
+
+  .study-list {
+    display: grid;
+    gap: 10px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .study-list li {
+    padding: 12px 16px;
+    background: var(--panel-dark);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-size: 13.5px;
+  }
+
+  .study-list li::before {
+    content: "✦";
+    margin-right: 10px;
+    color: var(--gold);
+    font-size: 11px;
+  }
+
+  /* Учебные учреждения */
+  .institution-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+  }
+
+  .institution {
+    background: var(--panel-soft);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  }
+
+  .institution:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.15);
+  }
+
+  .institution-index {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--gold-soft);
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    font-weight: bold;
+  }
+
+  .institution h3 {
+    margin: 0 0 10px;
+    color: var(--gold-light);
+    font-size: 17px;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .institution p {
+    margin: 8px 0;
+    color: var(--text);
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+
+  /* Ардебиль */
+  .ardabil-layout {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+
+  .school-types {
+    padding: 20px;
+    background: var(--panel-soft);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  }
+
+  .school-types h3,
+  .curriculum h3 {
+    margin: 0 0 14px;
+    color: var(--gold-light);
+    font-size: 17px;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .school-types button {
+    width: 100%;
+    margin: 0 0 10px;
+    padding: 12px 14px;
+    text-align: left;
+    font-family: inherit;
+    color: var(--text);
+    background: var(--panel-dark);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 13.5px;
+  }
+
+  .school-types button:hover,
+  .school-types button.active {
+    color: var(--gold-light);
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.15);
+  }
+
+  .curriculum {
+    padding: 24px;
+    background: var(--panel-soft);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  }
+
+  .rings {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin: 16px 0 20px;
+  }
+
+  .ring {
+    min-height: 85px;
+    padding: 8px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    text-align: center;
+    font-family: inherit;
+    font-size: 11.5px;
+    background: var(--panel-dark);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .ring strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--gold-soft);
+    font-size: 15px;
+  }
+
+  .ring:hover,
+  .ring.active {
+    color: #fff;
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.2);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+  }
+
+  .curriculum-detail {
+    min-height: 220px;
+    padding: 20px;
+    background: var(--panel-dark);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+
+  .curriculum-detail h4 {
+    margin: 0 0 10px;
+    color: var(--gold-light);
+    font-size: 17px;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .curriculum-detail p {
+    margin: 0;
+    line-height: 1.7;
+    font-size: 13.5px;
+  }
+
+  /* Образование мирзы */
+  .mirza-hero {
+    padding: 24px 28px;
+    background: var(--panel-soft);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    margin-bottom: 24px;
+  }
+
+  .mirza-hero h3 {
+    margin: 0 0 12px;
+    color: var(--gold-light);
+    font-size: 20px;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: 'Yipes', Georgia, serif !important;
+  }
+
+  .mirza-hero p {
+    margin: 10px 0;
+    color: var(--text);
+    font-size: 14.5px;
+    line-height: 1.75;
+  }
+
+  .mirza-timeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .mirza-stage {
+    padding: 20px;
+    background: var(--panel-soft);
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--gold);
+    border-radius: 6px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  }
+
+  .mirza-stage-number {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--gold-soft);
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    font-weight: bold;
+  }
+
+  .mirza-stage h4 {
+    margin: 0 0 10px;
+    color: var(--gold-light);
+    font-size: 16px;
+    font-weight: normal;
+    text-transform: uppercase;
+  }
+
+  .mirza-stage p {
+    margin: 0;
+    color: var(--text);
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+
+  .lala-card {
+    padding: 24px;
+    background: var(--panel-soft);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  }
+
+  .lala-card h3 {
+    margin: 0 0 12px;
+    color: var(--gold-light);
+    font-size: 18px;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .lala-card p {
+    margin: 10px 0;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* Глоссарий */
+  .term-search {
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-family: inherit;
+    background: var(--panel-dark);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    outline: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+  }
+
+  .term-search:focus {
+    border-color: var(--gold-light);
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+  }
+
+  .terms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .term {
+    padding: 18px;
+    background: var(--panel-soft);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  }
+
+  .term h3 {
+    margin: 0 0 6px;
+    color: var(--gold-light);
+    font-size: 16px;
+    font-weight: normal;
+    text-transform: uppercase;
+  }
+
+  .term p {
+    margin: 0;
+    color: var(--text);
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+
+  /* Адаптация */
+  @media (max-width: 900px) {
+    .knowledge-map,
+    .ardabil-layout,
+    .mirza-timeline {
+      grid-template-columns: 1fr;
+    }
+
+    .lesson-panel {
+      min-height: auto;
+    }
+
+    .archive-card { padding: 25px 16px; }
+  }
+
+  @media (max-width: 620px) {
+    .wrap {
+      padding: 0 10px;
+    }
+
+    .page {
+      padding: 0;
+    }
+
+    .rings {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .lesson-topline {
+      flex-direction: column;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+    <script>
+        window.addEventListener('click', (e) => {
+            if (e.target.closest('a') || e.target.closest('button')) return;
+            const echo = document.createElement('div');
+            echo.className = 'click-echo';
+            echo.style.left = `${e.clientX}px`;
+            echo.style.top = `${e.clientY}px`;
+            document.body.appendChild(echo);
+            setTimeout(() => { echo.remove(); }, 550);
+        });
+    </script>
+
+    <!-- ЕДИНАЯ СТРОГАЯ ШАПКА САЙТА -->
+    <header class="site-header">
+        <nav class="site-nav">
+            <img src="logo.png" alt="Логотип" class="nav-logo">
+            <a href="index.html">Главная</a>
+            <a href="activity.html">Активность</a>
+            <a href="ankets.html">Анкеты</a>
+            <a href="pravila.html">Правила</a>
+            <a href="bank.html">Банк</a>
+            <a href="reputation.html">Репутация</a>
+            <a href="structure.html">Устройство Персии</a>
+            <a href="army.html">Армия</a>
+            <a href="map.html">Карта</a>
+            <a href="map.html">Звездный гид</a>
+            <a href="guide.html" class="active">Летопись</a>
+        </nav>
+    </header>
+
+    <!-- КНОПКА ВОЗВРАТА НА ЛЕТОПИСЬ -->
+    <div class="back-nav-container">
+        <a href="letopis.html" class="back-btn">← Вернуться назад</a>
+    </div>
+
+<div class="wrap">
+  <main class="archive-card">
+
+    <header class="atlas-header">
+      <h1 class="atlas-title">Карта путей знания</h1>
+      <p class="atlas-description">
+        Устройство образования, учебные учреждения и путь ученика от мактаба до службы при дворе.
+      </p>
+    </header>
+
+    <nav class="main-nav">
+      <button class="active" onclick="openPage(event, 'map')">Пути знания</button>
+      <button onclick="openPage(event, 'institutions')">Учебные учреждения</button>
+      <button onclick="openPage(event, 'ardabil')">Ардебильский мактаб</button>
+      <button onclick="openPage(event, 'harem')">Образование наложниц</button>
+      <button onclick="openPage(event, 'mirza')">Образование мирзы</button>
+      <button onclick="openPage(event, 'terms')">Словарь терминов</button>
+    </nav>
+
+    <!-- ПУТИ ЗНАНИЯ -->
+    <section id="page-map" class="page active">
+      <div class="section-head">
+        <h2>Четыре направления образования</h2>
+        <p>Выберите ступень на маршруте, чтобы открыть её цели, аудиторию и учебную программу.</p>
+      </div>
+
+      <div class="knowledge-map">
+        <div class="path-column">
+          <button class="path-node active" onclick="showEducation('maktab', this)">
+            <span class="node-number">I</span>
+            <span>
+              <span class="node-title">Мактаб</span>
+              <span class="node-caption">Начальная грамотность и религиозное воспитание</span>
+            </span>
+          </button>
+
+          <button class="path-node" onclick="showEducation('madrasa', this)">
+            <span class="node-number">II</span>
+            <span>
+              <span class="node-title">Медресе</span>
+              <span class="node-caption">Богословие, науки и подготовка чиновников</span>
+            </span>
+          </button>
+
+          <button class="path-node" onclick="showEducation('court', this)">
+            <span class="node-number">III</span>
+            <span>
+              <span class="node-title">Дворцовая академия</span>
+              <span class="node-caption">Военная, административная и дипломатическая школа</span>
+            </span>
+          </button>
+
+          <button class="path-node" onclick="showEducation('guild', this)">
+            <span class="node-number">IV</span>
+            <span>
+              <span class="node-title">Цех и мастерская</span>
+              <span class="node-caption">Путь «Устад — Шагирд»</span>
+            </span>
+          </button>
+        </div>
+
+        <article id="educationPanel" class="lesson-panel"></article>
+      </div>
+    </section>
+
+    <!-- УЧРЕЖДЕНИЯ -->
+    <section id="page-institutions" class="page">
+      <div class="section-head">
+        <h2>Обители учения</h2>
+        <p>Основные учреждения, в которых проходило обучение в Персии XVII века.</p>
+      </div>
+
+      <div class="institution-grid">
+        <article class="institution">
+          <span class="institution-index">Начальная ступень</span>
+          <h3>Мактабхане</h3>
+          <p><span class="highlight">Где:</span> при мечетях, в кварталах махалля или в доме учителя.</p>
+          <p><span class="highlight">Порядок:</span> дети сидели на коврах вокруг муоллима, читали тексты вслух и заучивали их наизусть.</p>
+          <p><span class="highlight">Финансирование:</span> родители платили деньгами, продуктами или тканями.</p>
+        </article>
+
+        <article class="institution">
+          <span class="institution-index">Высшая ступень</span>
+          <h3>Медресе</h3>
+          <p>Медресе включало внутренний двор, кельи для студентов-туллаб, аудитории дарсхане и библиотеку.</p>
+          <p>Содержалось за счёт <span class="highlight">вакфа</span>; учащиеся могли получать жильё и стипендию.</p>
+          <p>Преподавали признанные мударрисы — богословы и учёные.</p>
+        </article>
+
+        <article class="institution">
+          <span class="institution-index">Дворцовая подготовка</span>
+          <h3>Шахи-хане</h3>
+          <p>Закрытая академия при дворце Али-Капу в Исфахане для детей шаха, знати и гулямов.</p>
+          <p>Её выпускники становились наместниками останов, сипахсаларами, чиновниками и руководителями ведомств.</p>
+        </article>
+
+        <article class="institution">
+          <span class="institution-index">Прикладные искусства</span>
+          <h3>Кархане и Китабхане</h3>
+          <p>Дворцовые и городские мастерские Исфахана, Тебриза, Кашана и Йезда.</p>
+          <p>Здесь осваивали каллиграфию, миниатюру, переплёт книг, производство шёлка, оружейное и ювелирное дело.</p>
+        </article>
+
+        <article class="institution">
+          <span class="institution-index">Духовное направление</span>
+          <h3>Ханака и Теккие</h3>
+          <p>Суфийские обители, в которых муриды обучались у муршидов поэзии, аскезе, мистической философии и духовной дисциплине.</p>
+        </article>
+
+        <article class="institution">
+          <span class="institution-index">Известные центры</span>
+          <h3>Шираз, Исфахан, Кум и Мешхед</h3>
+          <p><span class="highlight">Медресе Хан в Ширазе:</span> философский центр Муллы Садры.</p>
+          <p><span class="highlight">Медресе Шах и Шейха Бахаи:</span> право, математика и точные науки в Исфахане.</p>
+          <p><span class="highlight">Кум и Мешхед:</span> центры шиитского богословия при святынях.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- АРДЕБИЛЬ -->
+    <section id="page-ardabil" class="page">
+      <div class="section-head">
+        <h2>Ардебильский мактаб</h2>
+        <p>Устройство начальных школ Ардебиля, программа обучения и дальнейшие пути ученика.</p>
+      </div>
+
+      <div class="ardabil-layout">
+        <aside class="school-types">
+          <h3>Типы школ</h3>
+
+          <button class="active" onclick="showSchoolType('shrine', this)">
+            Присвятилищные мактабы
+          </button>
+
+          <button onclick="showSchoolType('quarter', this)">
+            Квартальные мактабы
+          </button>
+
+          <button onclick="showSchoolType('private', this)">
+            Частные дома учения
+          </button>
+
+          <div class="gold-rule">Ардебиль</div>
+
+          <div id="schoolTypeText" class="note"></div>
+        </aside>
+
+        <div class="curriculum">
+          <h3>Пять кругов учебной программы</h3>
+
+          <p style="color: var(--muted); font-size: 13.5px; margin-top: 0; font-style: italic;">
+            Нажмите на круг, чтобы открыть содержание соответствующего этапа.
+          </p>
+
+          <div class="rings">
+            <button class="ring active" onclick="showStage('alphabet', this)">
+              <strong>1</strong>Алифба
+            </button>
+
+            <button class="ring" onclick="showStage('quran', this)">
+              <strong>2</strong>Коран
+            </button>
+
+            <button class="ring" onclick="showStage('poetry', this)">
+              <strong>3</strong>Этика
+            </button>
+
+            <button class="ring" onclick="showStage('calligraphy', this)">
+              <strong>4</strong>Хатати
+            </button>
+
+            <button class="ring" onclick="showStage('math', this)">
+              <strong>5</strong>Сийак
+            </button>
+          </div>
+
+          <div id="curriculumDetail" class="curriculum-detail"></div>
+
+          <div class="gold-rule">После мактаба</div>
+
+          <div class="note">
+            <strong>В 11–13 лет перед учеником открывались три пути:</strong><br><br>
+            1. <span class="highlight">Ремесло или торговля:</span> шагирд у мастера, в лавке купца, у кузнеца, ковродела или чеканщика.<br>
+            2. <span class="highlight">Продолжение в медресе:</span> путь богослова, судьи-кади или учёного-мирзы.<br>
+            3. <span class="highlight">Чиновничья служба:</span> обучение каллиграфии и делопроизводству при администрации наместника или вакфа.
+          </div>
+        </div>
+      </div>
+
+      <div class="gold-rule">Школьный порядок</div>
+
+      <div class="note">
+        <strong>Атмосфера:</strong> дети сидели на коврах или циновках-зилу вокруг учителя-муоллима и одновременно повторяли тексты вслух.<br><br>
+        <strong>Языки:</strong> персидский применялся как язык литературы и науки, арабский — как язык религии; в быту жители Ардебиля говорили на азербайджанском тюркском языке.<br><br>
+        <strong>Дисциплина:</strong> за невыученный урок применялись розги или фалака — наказание с фиксацией ног и ударами по стопам.
+      </div>
+    </section>
+
+    <!-- ОБРАЗОВАНИЕ НАЛОЖНИЦ -->
+    <section id="page-harem" class="page">
+      <div class="section-head">
+        <h2>Образование женщин дворцового гарема</h2>
+        <p>
+          Обучение при дворе Сефевидов было связано с грамотностью,
+          религиозным воспитанием, придворным этикетом и практическими навыками.
+        </p>
+      </div>
+
+      <div class="note">
+        Образование женщин гарема зависело от их происхождения, статуса и положения
+        при дворе. Часть обучения проходила у наставниц во дворцовых покоях,
+        а наиболее способные женщины могли стать воспитательницами, хранительницами
+        традиций, мастерицами или придворными служащими.
+      </div>
+
+      <div class="institution-grid" style="margin-top: 18px;">
+        <article class="institution">
+          <span class="institution-index">Грамотность</span>
+          <h3>Чтение и письмо</h3>
+          <p>Женщин могли обучать чтению на персидском языке, письму, переписыванию коротких текстов и составлению личных посланий.</p>
+          <p>Для письма использовались тростниковое перо, чернила и каллиграфические упражнения.</p>
+        </article>
+
+        <article class="institution">
+          <span class="institution-index">Религиозное воспитание</span>
+          <h3>Коран и основы веры</h3>
+          <p>В программу входило чтение и заучивание отдельных сур Корана на арабском языке, основы молитвы, омовения, поста и шиитского вероучения.</p>
+        </article>
+
+        <article class="institution">
+          <span class="institution-index">Придворная культура</span>
+          <h3>Поэзия и этикет</h3>
+          <p>Образованные женщины знакомились с персидской поэзией Саади, Хафиза и Низами, правилами поведения при дворе, формами обращения и нормами общения с представителями разных рангов.</p>
+          <p>Интеллектуальная подготовка помогала выстраивать доверительное общение и проявлять личную привлекательность через изящную словесную игру.</p>
+        </article>
+
+        <article class="institution">
+          <span class="institution-index">Искусства</span>
+          <h3>Музыка и рукоделие</h3>
+          <p>Практическая подготовка могла включать вышивку, шитьё, ткачество, изготовление украшений, работу с тканями и декоративное оформление дворцовых помещений.</p>
+          <p>Для части женщин важными навыками были пение, музыкальная культура и знание придворного репертуара.</p>
+        </article>
+
+        <article class="institution">
+          <span class="institution-index">Дворцовое управление</span>
+          <h3>Хозяйство и распорядок</h3>
+          <p>Женщины высокого статуса могли обучаться ведению дворцового хозяйства, распределению одежды и припасов, контролю слуг и организации внутреннего распорядка покоев.</p>
+        </article>
+
+        <article class="institution">
+          <span class="institution-index">Наставничество</span>
+          <h3>Учительницы и старшие женщины</h3>
+          <p>Обучением занимались приглашённые наставницы, придворные женщины, старшие служительницы и опытные воспитательницы. Образование обычно проходило внутри дворцового женского пространства.</p>
+        </article>
+      </div>
+
+      <div class="gold-rule">Сроки и этапы обучения</div>
+
+      <div class="note">
+        <strong>Обучение наложниц носило длительный, систематический характер:</strong><br><br>
+        1. <span class="highlight">Этап интеграции:</span> изучение персидского языка и придворного этикета, усвоение правил личной гигиены, освоение основ веры и исламского распорядка дня.<br>
+        2. <span class="highlight">Специальный этап:</span> обучение художественным искусствам, каллиграфии, кулинарии, чтению классической поэзии, рукоделию и правилам дворцового поведения.<br>
+        3. <span class="highlight">Непрерывное образование:</span> на протяжении всего времени пребывания в гареме женщины продолжали совершенствоваться под надзором старших наставниц и служащих дворца.
+      </div>
+
+      <div class="gold-rule">Возможные роли при дворе</div>
+
+      <div class="note">
+        <strong>После обучения женщина могла выполнять различные функции:</strong><br><br>
+        Хранительница дворцовых традиций, воспитательница детей правящей семьи,
+        наставница по этикету, мастерица, переписчица, певица, музыкантша или
+        управляющая внутренним хозяйством покоев.
+      </div>
+
+      <div class="gold-rule">Важное уточнение</div>
+
+      <div class="note">
+        Образование женщин гарема не было единым для всех. Его содержание зависело
+        от положения женщины, её происхождения, личных способностей и близости
+        к шахской семье. Для одних оно ограничивалось религиозным воспитанием
+        и рукоделием, для других включало грамотность, поэзию, управление хозяйством
+        и наставничество.
+      </div>
+    </section>
+
+    <!-- ОБРАЗОВАНИЕ МИРЗЫ -->
+    <section id="page-mirza" class="page">
+      <div class="section-head">
+        <h2>Образование шахского мирзы</h2>
+        <p>
+          Воспитание сыновей Шах-ан-шаха: путь от дворцовой грамоты
+          до военного командования и искусства управления державой.
+        </p>
+      </div>
+
+      <div class="mirza-hero">
+        <h3>Наследник воспитывается не только для трона</h3>
+
+        <p>
+          Сыновья Шах-ан-шаха — мирзы — с ранних лет получали особое образование
+          при дворе. Их учили не только чтению Корана, каллиграфии и придворному
+          этикету, но и искусству повелевать, вести переговоры, понимать устройство
+          государства и быть достойными представителями правящей династии.
+        </p>
+
+        <p>
+          Образование мирзы было строгим и многоступенчатым. От будущего правителя
+          ожидали благочестия, выдержки, знания языков, воинской доблести и умения
+          обращаться как с кызылбашской знатью, так и с чиновниками, купцами,
+          богословами и иностранными послами.
+        </p>
+      </div>
+
+      <div class="gold-rule">Три ступени воспитания</div>
+
+      <div class="mirza-timeline">
+        <article class="mirza-stage">
+          <span class="mirza-stage-number">Первая ступень · ранние годы</span>
+          <h4>Дворцовая грамота и благочестие</h4>
+          <p>
+            В раннем возрасте мирзу обучали чтению и письму на сефевидском (азербайджанском) и персидском языках,
+            основам арабского, чтению Корана, правилам молитвы и шиитскому
+            вероучению. Значительное место занимали каллиграфия, поэзия,
+            нравственные наставления и придворный этикет.
+          </p>
+        </article>
+
+        <article class="mirza-stage">
+          <span class="mirza-stage-number">Вторая ступень · около 10 лет</span>
+          <h4>Передача под опеку наставника</h4>
+          <p>
+            По традиции, примерно в возрасте <span class="highlight">десяти лет</span>
+            мирзе назначался личный наставник — <span class="highlight">лала</span>.
+            Эту роль обычно получал один из влиятельных и проверенных
+            кызылбашских беглербегов, способный отвечать за воспитание,
+            безопасность и подготовку юного представителя шахской семьи.
+          </p>
+        </article>
+
+        <article class="mirza-stage">
+          <span class="mirza-stage-number">Третья ступень · 10–18 лет</span>
+          <h4>Военная и государственная школа</h4>
+          <p>
+            Под руководством лалы мирза учился военному искусству, управлению
+            людьми, ведению хозяйства и пониманию политических интересов державы.
+            Такое обучение продолжалось до достижения примерно
+            <span class="highlight">восемнадцати лет</span>, когда мирза мог быть
+            допущен к самостоятельной службе, управлению областью или командованию.
+          </p>
+        </article>
+      </div>
+
+      <div class="gold-rule">Лала — наставник шахского сына</div>
+
+      <div class="lala-card">
+        <h3>Кызылбашский беглербег как лала</h3>
+
+        <p>
+          Лала не был простым учителем. Он являлся опекуном, военным наставником,
+          политическим советником и человеком, отвечающим перед Шах-ан-шахом
+          за воспитание мирзы. Его назначение считалось знаком исключительного
+          доверия к роду и лично к самому беглербегу.
+        </p>
+
+        <p>
+          Наставник сопровождал мирзу в поездках, следил за его окружением,
+          формировал круг приближённых и приучал юношу к будущей ответственности.
+          Если мирзе поручалось управление областью, лала мог находиться рядом
+          как старший советник, военный руководитель и представитель интересов
+          шахского двора.
+        </p>
+
+        <p>
+          В то же время такое положение было опасным: слишком сильное влияние
+          лалы на юного наследника могло вызвать тревогу при дворе и подозрения
+          со стороны других кызылбашских родов.
+        </p>
+      </div>
+
+      <div class="gold-rule">Чему обучали мирзу</div>
+
+      <div class="institution-grid">
+        <article class="institution">
+          <span class="institution-index">Вера и слово</span>
+          <h3>Коран, языки и поэзия</h3>
+          <p>Чтение Корана, шиитское богословие, основы арабского языка, персидская грамота, каллиграфия и знание классической поэзии.</p>
+          <p>Мирза должен был уметь говорить красиво, понимать религиозные тексты и читать важные документы без помощи писцов.</p>
+        </article>
+
+        <article class="institution">
+          <span class="institution-index">Воинская подготовка</span>
+          <h3>Конь, оружие и поход</h3>
+          <p>Верховая езда, стрельба из лука, владение саблей, копьём и огнестрельным оружием, охота, лагерная дисциплина и основы полевой тактики.</p>
+          <p>Мирза должен был выглядеть достойным предводителем войска и понимать, как устроены кызылбашские отряды, гарнизоны и снабжение армии.</p>
+        </article>
+
+        <article class="institution">
+          <span class="institution-index">Искусство власти</span>
+          <h3>Управление и казна</h3>
+          <p>
+            Основы управления областями, сбор налогов, вакфное имущество,
+            ведение переписки, работа Меджлиса, распределение жалования
+            и принятие прошений подданных.
+          </p>
+          <p>Особое внимание уделялось умению отличать полезного советника от льстеца и сохранять равновесие между влиятельными родами.</p>
+        </article>
+
+        <article class="institution">
+          <span class="institution-index">Двор и дипломатия</span>
+          <h3>Этикет и переговоры</h3>
+          <p>Мирзу обучали правилам аудиенций, порядку обращения со знатью, духовенством и послами, искусству даров, торжественных речей и дипломатической переписки.</p>
+          <p>Важной частью подготовки было знание придворного тюркского языка и умение говорить от имени дома Сефевидов.</p>
+        </article>
+
+        <article class="institution">
+          <span class="institution-index">Характер правителя</span>
+          <h3>Сдержанность и ответственность</h3>
+          <p>Юного мирзу приучали к самообладанию, щедрости, справедливости, уважению к старшим и осторожности в словах. Его поступки с ранних лет рассматривались как поступки будущего представителя династии.</p>
+        </article>
+
+        <article class="institution">
+          <span class="institution-index">Практика службы</span>
+          <h3>Первые поручения</h3>
+          <p>
+            По мере взросления мирза мог присутствовать на заседаниях Меджлиса,
+            сопровождать Шаха в поездках, участвовать в приёме послов, наблюдать
+            за учениями войск и получать небольшие поручения под надзором своего лалы.
+          </p>
+        </article>
+      </div>
+
+      <div class="gold-rule">После восемнадцати лет</div>
+
+      <div class="note">
+        <strong>Достигнув примерно восемнадцати лет, мирза считался подготовленным к самостоятельной роли.</strong>
+        <br><br>
+        Он мог получить управление областью или городом, стать номинальным либо
+        действительным главой военного отряда, участвовать в заседаниях Меджлиса,
+        сопровождать Шах-ан-шаха в походах и представлять интересы династии
+        перед кызылбашской знатью. Однако даже после завершения формального
+        воспитания многие мирзы сохраняли рядом с собой лалу как советника
+        и доверенное лицо.
+      </div>
+    </section>
+
+    <!-- ТЕРМИНЫ -->
+    <section id="page-terms" class="page">
+      <div class="section-head">
+        <h2>Словарь школы, науки и ремесла</h2>
+        <p>Введите название или часть слова для быстрого поиска.</p>
+      </div>
+
+      <input
+        id="termSearch"
+        class="term-search"
+        type="text"
+        placeholder="Например: вакф, лоух, сийак, фалака..."
+        oninput="filterTerms()"
+      >
+
+      <div id="termsGrid" class="terms-grid">
+        <article class="term" data-term="сийак счет купец арифметика">
+          <h3>Сийак</h3>
+          <p>Стенографическая система записи чисел и денежных сумм, применявшаяся купцами и счетоводами Персии.</p>
+        </article>
+
+        <article class="term" data-term="лоух дощечка калам письмо">
+          <h3>Лоух</h3>
+          <p>Деревянная или металлическая дощечка для упражнений в письме смываемыми чернилами.</p>
+        </article>
+
+        <article class="term" data-term="калам перо каллиграфия">
+          <h3>Калам</h3>
+          <p>Тростниковое перо, применявшееся в каллиграфии, переписке и школьном обучении.</p>
+        </article>
+
+        <article class="term" data-term="таджвид коран чтение">
+          <h3>Таджвид</h3>
+          <p>Правила правильного, выразительного и напевного чтения Корана на арабском языке.</p>
+        </article>
+
+        <article class="term" data-term="вакф медресе фонд">
+          <h3>Вакф</h3>
+          <p>Неприкосновенный религиозно-благотворительный фонд; его доходы могли обеспечивать работу медресе и содержание студентов.</p>
+        </article>
+
+        <article class="term" data-term="фалака дисциплина наказание">
+          <h3>Фалака</h3>
+          <p>Традиционное дисциплинарное наказание: ноги фиксировались на перекладине, после чего наносились удары по стопам.</p>
+        </article>
+
+        <article class="term" data-term="муаллим муоллим учитель мактаб">
+          <h3>Муаллим</h3>
+          <p>Учитель и наставник начальной школы — мактаба.</p>
+        </article>
+
+        <article class="term" data-term="мударрис преподаватель медресе">
+          <h3>Мударрис</h3>
+          <p>Преподаватель медресе, обычно признанный учёный или богослов.</p>
+        </article>
+
+        <article class="term" data-term="туллаб студент медресе">
+          <h3>Туллаб</h3>
+          <p>Студенты медресе, изучавшие богословие, право, логику, философию и иные дисциплины.</p>
+        </article>
+
+        <article class="term" data-term="шагирд устад ремесло ученик">
+          <h3>Шагирд</h3>
+          <p>Ученик или подмастерье, осваивающий ремесло у мастера-устава в системе «Устад — Шагирд».</p>
+        </article>
+
+        <article class="term" data-term="насх каллиграфия коран">
+          <h3>Насх</h3>
+          <p>Каллиграфический почерк, широко использовавшийся для Корана и религиозных текстов.</p>
+        </article>
+
+        <article class="term" data-term="насталик каллиграфия поэзия">
+          <h3>Насталик</h3>
+          <p>Изящный персидский почерк для поэзии, писем, документов и художественных рукописей.</p>
+        </article>
+
+        <article class="term" data-term="лала мирза наставник беглербег кызылбаш">
+          <h3>Лала</h3>
+          <p>Личный наставник и опекун шахского мирзы. Часто эту должность занимал влиятельный кызылбашский беглербег, отвечавший за воспитание, безопасность и политическую подготовку юного принца.</p>
+        </article>
+
+        <article class="term" data-term="мирза шах сын наследник сефевиды">
+          <h3>Мирза</h3>
+          <p>Титул представителя правящей династии; в данном контексте — сын Шах-ан-шаха, проходящий дворцовое, военное и государственное воспитание.</p>
+        </article>
+
+        <article class="term" data-term="меджлис совет государственное управление">
+          <h3>Меджлис</h3>
+          <p>Совет и собрание при власти, в котором обсуждаются государственные дела, управление, военные вопросы, назначения и важные прошения.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const educationData = {
+    maktab: {
+      title: "Мактабное начальное обучение",
+      age: "Возраст: 6–12 лет",
+      intro: "Первая ступень образования, предназначенная главным образом для мальчиков из городских семей, купцов, духовенства и знати. Девочки из состоятельных домов обычно обучались дома.",
+      goal: "Цель: дать начальную грамотность, религиозное воспитание и навыки красивого письма.",
+      lessons: [
+        "Чтение и письмо на персидском языке.",
+        "Заучивание сур Корана на арабском языке.",
+        "Основы арифметики и счёта.",
+        "Каллиграфия: работа с каламом и чернилами.",
+        "Поэзия Саади, Хафиза и основы нравственного воспитания."
+      ]
+    },
+
+    madrasa: {
+      title: "Мадрасинское и богословско-научное образование",
+      age: "От 13–15 лет",
+      intro: "Долгое обучение в медресе — от пяти до пятнадцати лет — готовило богословов, судей, лекарей, учёных, астрологов и чиновников.",
+      goal: "Цель: подготовка интеллектуальной, религиозной и административной элиты страны.",
+      lessons: [
+        "Накли: калам, фикх, хадисоведение, тафсир.",
+        "Акли: мантик, хикмат, математика, геометрия.",
+        "Арабская грамматика и риторика.",
+        "Астрономия и астрология.",
+        "Навыки судебной, богословской или канцелярской службы."
+      ]
+    },
+
+    court: {
+      title: "Придворно-военное и административное образование",
+      age: "Возраст: 10–20 лет",
+      intro: "Закрытая линия подготовки для детей шаха, высшей кызылбашской знати и гулямов, находившихся на службе у двора.",
+      goal: "Цель: формирование полководцев, дипломатов, наместников останов и высших чиновников.",
+      lessons: [
+        "Верховая езда, стрельба из лука и фехтование.",
+        "Охотничье искусство и военная тактика.",
+        "Управление войсками и гарнизонами.",
+        "Делопроизводство, ведение казны, дипломатический этикет.",
+        "Персидский, тюркский придворный и арабский языки."
+      ]
+    },
+
+    guild: {
+      title: "Профессионально-ремесленное образование",
+      age: "С 8–10 лет",
+      intro: "Большинство детей ремесленников, торговцев и крестьян осваивали профессию в городской мастерской или лавке.",
+      goal: "Цель: подготовка самостоятельного мастера, торговца или квалифицированного подмастерья.",
+      lessons: [
+        "Система «Устад — Шагирд»: мастер и ученик.",
+        "Ювелирное дело, ковроткачество, чеканка и оружейное ремесло.",
+        "Миниатюрная живопись, переплёт книг и каллиграфия.",
+        "Архитектурное и строительное ремесло.",
+        "Практическая медицина у опытного табиба."
+      ]
+    }
+  };
+
+  const schoolTypes = {
+    shrine: "<strong>Присвятилищные мактабы:</strong><br><br>Действовали при комплексе Шейха Сафи. Это были наиболее престижные школы Ардебиля, финансируемые из вакфа Сефевидской династии. Здесь учились дети духовенства, служащих комплекса и знатных семей; обучение могло быть бесплатным.",
+
+    quarter: "<strong>Квартальные мактабы:</strong><br><br>Находились при обычных мечетях кварталов Ардебиля, включая районы возле Мечети Джума. Родители платили учителю деньгами, пищей или тканью.",
+
+    private: "<strong>Частные дома учения:</strong><br><br>Муаллим собирал небольшую группу из пяти–десяти детей у себя дома или в доме богатого горожанина. Девочки из состоятельных семей часто обучались именно в такой форме — у приглашённой учительницы."
+  };
+
+  const stages = {
+    alphabet: {
+      title: "Первый круг: Алифба — грамота и чтение",
+      text: "Дети изучали персидско-арабский алфавит, формы букв в начале, середине и конце слова, а затем читали простые тексты по слогам. Упражнения выполнялись тростниковым пером — <span class='highlight'>каламом</span> — на дощечках <span class='highlight'>лоух</span>, с которых чернила можно было смыть."
+    },
+
+    quran: {
+      title: "Второй круг: Коран и религиозные основы",
+      text: "Ученик заучивал короткие суры, обычно начиная с тридцатого джуза Корана. Осваивался <span class='highlight'>таджвид</span> — правильное произношение и напевное чтение. Также изучались намаз, омовение, посты, почитание двенадцати имамов и основы шиитского вероучения."
+    },
+
+    poetry: {
+      title: "Третий круг: Поэзия, этика и воспитание",
+      text: "Особую роль играли «Гулистан» и «Бустан» Саади Ширази. Через притчи, стихи и нравственные примеры ребёнок осваивал этикет, скромность, справедливость и красноречие. Использовались также тексты Хафиза, Низами и духовное наследие Шейха Сафи ад-Дина."
+    },
+
+    calligraphy: {
+      title: "Четвёртый круг: Хатати — искусство каллиграфии",
+      text: "Красивый почерк считался признаком воспитанного человека. Учеников знакомили с почерком <span class='highlight'>насх</span> для священных текстов и <span class='highlight'>насталик</span> для поэзии, писем и деловых документов. Осваивались заточка пера и приготовление чернил."
+    },
+
+    math: {
+      title: "Пятый круг: Арифметика и сийак",
+      text: "Изучались сложение, вычитание, умножение и деление. Для будущих купцов и ремесленников существовал купеческий счёт <span class='highlight'>сийак</span> — система записи чисел и денежных сумм, применявшаяся на базарах Персии."
+    }
+  };
+
+  function openPage(event, pageId) {
+    document.querySelectorAll(".main-nav button").forEach(function(button) {
+      button.classList.remove("active");
+    });
+
+    document.querySelectorAll(".page").forEach(function(page) {
+      page.classList.remove("active");
+    });
+
+    event.currentTarget.classList.add("active");
+    document.getElementById("page-" + pageId).classList.add("active");
+  }
+
+  function showEducation(type, button) {
+    document.querySelectorAll(".path-node").forEach(function(node) {
+      node.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    const data = educationData[type];
+
+    const lessonList = data.lessons.map(function(item) {
+      return "<li>" + item + "</li>";
+    }).join("");
+
+    document.getElementById("educationPanel").innerHTML = `
+      <div class="lesson-topline">
+        <h3>${data.title}</h3>
+        <span class="age-label">${data.age}</span>
+      </div>
+
+      <p>${data.intro}</p>
+
+      <div class="note">
+        <strong>${data.goal}</strong>
+      </div>
+
+      <ul class="study-list">
+        ${lessonList}
+      </ul>
+    `;
+  }
+
+  function showSchoolType(type, button) {
+    document.querySelectorAll(".school-types button").forEach(function(btn) {
+      btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    document.getElementById("schoolTypeText").innerHTML = schoolTypes[type];
+  }
+
+  function showStage(stage, button) {
+    document.querySelectorAll(".ring").forEach(function(ring) {
+      ring.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    const data = stages[stage];
+
+    document.getElementById("curriculumDetail").innerHTML = `
+      <h4>${data.title}</h4>
+      <p>${data.text}</p>
+    `;
+  }
+
+  function filterTerms() {
+    const query = document.getElementById("termSearch").value.trim().toLowerCase();
+
+    document.querySelectorAll(".term").forEach(function(term) {
+      const content = (term.dataset.term + " " + term.textContent).toLowerCase();
+
+      if (!query || content.includes(query)) {
+        term.style.display = "block";
+      } else {
+        term.style.display = "none";
+      }
+    });
+  }
+
+  /* Начальное состояние */
+  showEducation("maktab", document.querySelector(".path-node"));
+
+  document.getElementById("schoolTypeText").innerHTML = schoolTypes.shrine;
+
+  document.getElementById("curriculumDetail").innerHTML = `
+    <h4>${stages.alphabet.title}</h4>
+    <p>${stages.alphabet.text}</p>
+  `;
+</script>
+
+</body>
+</html>
