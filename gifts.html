@@ -606,38 +606,19 @@
   }
   .toast.show { opacity: 1; }
 
-  /* === АДАПТИВНОСТЬ (КАК В ШПИОНЕ) === */
+  /* === АДАПТИВНОСТЬ === */
   @media (max-width: 860px) {
     .page-wrapper { padding: 0 10px; }
     .form-card { padding: 25px 16px; }
     .action-row { grid-template-columns: 1fr; }
-    
-    .back-btn {
-        top: 10px;
-        left: 10px;
-        padding: 8px 12px;
-        font-size: 11px;
-    }
   }
 
   @media (max-width: 480px) {
-    .site-header {
-      padding: 12px 10px;
-    }
-    .site-nav {
-      gap: 10px 15px;
-    }
-    .nav-logo {
-      height: 40px;
-      margin-right: 8px;
-    }
-    .site-nav a {
-      font-size: 10px;
-      letter-spacing: 0.6px;
-    }
-    .form-title {
-      font-size: 20px;
-    }
+    .site-header { padding: 12px 10px; }
+    .site-nav { gap: 10px 15px; }
+    .nav-logo { height: 40px; margin-right: 8px; }
+    .site-nav a { font-size: 10px; letter-spacing: 0.6px; }
+    .form-title { font-size: 20px; }
   }
 </style>
 </head>
@@ -704,7 +685,7 @@
         <!-- 2. ДАРИТЕЛИ -->
         <div class="section-box">
           <label class="section-label">2. От чьего имени преподнесено:</label>
-          <span class="section-hint">можно указать одного или группу дарителей</span>
+          <span class="section-hint">можно указать одного или группу дарителей (если оставить пустым, поле останется пустым)</span>
 
           <div class="tag-select-container" id="giverTagContainer" onclick="focusTagInput('giverInput')">
             <input type="text" id="giverInput" class="chip-input" placeholder="Начните вводить или выберите дарителя..." autocomplete="off">
@@ -738,7 +719,7 @@
     <div class="toast" id="toast">Дары благополучно запечатаны и отправлены в сокровищницу!</div>
 
 <script>
-  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw1XRoA9bE8w8RBi9thUmm1JOZ3PQbpNhlKFJNtnjohcjqhwLGNl8KE9m-tyNlaDZBs/exec";
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwSANxVmfK1H4oVuk8OMLbSG15mirpbmXc4Wxl9pbn3Pq0PdTwLUyIcFwDCijkN9ICw8g/exec";
 
   const CHARACTERS_LIST = [
     "Нариман", "Сефи", "Эльдениз", "Солейман Амин", "Саид Джаханфар", "Хамза Шахмир", "Рамазан", "Тахмасп", "Царсе", "Рухангиз", "Зулейка аль-Саламат", "Хайзуран", "Танзиля", "Хафсанур", "Нурхаят", "Хюр-ан-Ниса", "Кетеван", "Султанум", "Алия", "Амаль", "Хаснахан", "Шади", "Шахмеран", "Рахиль",
@@ -754,7 +735,6 @@
     "Нушине"
   ];
 
-  // Аварийный список теперь пустой, чтобы при загрузке не мелькали фейковые товары
   const FALLBACK_PRIZE_GROUPS = [];
 
   let PRIZE_GROUPS = FALLBACK_PRIZE_GROUPS;
@@ -780,7 +760,6 @@
       .toLowerCase();
   }
 
-  // Функция безопасного вывода HTML (чтобы работали ссылки в таблице)
   function safeRender(value) {
     return String(value == null ? "" : value).replace(/<script\b[^>]*>([\s\S]*?)<\/script>/gim, ""); 
   }
@@ -1295,7 +1274,7 @@
     submitBtn.disabled = true;
     submitBtn.innerText = "Скрепление печатью и внесение в сокровищницу...";
 
-    const giversStr = selectedGivers.length > 0 ? selectedGivers.join(", ") : "Анонимный благодетель";
+    const giversStr = selectedGivers.length > 0 ? selectedGivers.join(", ") : "";
     const receiversStr = selectedReceivers.join(", ");
     const currentDate = new Date().toLocaleString("ru-RU", { timeZone: "Europe/Moscow" });
 
@@ -1332,7 +1311,7 @@
       summaryBox.innerHTML = `
         <div style="font-weight:bold; color:var(--gold-light); margin-bottom:6px;">✦ Подношение скреплено шахской печатью:</div>
         <div><b>Получатели:</b> ${receiversStr}</div>
-        <div><b>Дарители:</b> ${giversStr}</div>
+        <div><b>Дарители:</b> ${giversStr || "<i>не указан</i>"}</div>
         <div><b>Преподнесённые сокровища:</b> ${itemsList.map(i => `${i.name} (${i.qty} шт.)`).join(", ")}</div>
         <div style="margin-top:6px; font-size:12.5px; color:var(--muted); font-style:italic;">
           Все записи успешно отправлены на вторую страницу «Сокровищница» в таблицы с учетом указанного количества.
