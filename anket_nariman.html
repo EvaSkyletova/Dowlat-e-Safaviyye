@@ -141,7 +141,6 @@
             text-shadow: 0 0 10px rgba(251, 232, 166, 0.4);
         }
 
-        /* ===== ОБЩАЯ ШИРИНА КАК У СЕФИ ===== */
         .sheet-wrapper { 
             width: 100%; 
             max-width: 1200px; 
@@ -150,7 +149,6 @@
             box-sizing: border-box; 
         }
 
-        /* Верхняя панель (Кнопка + Плеер) */
         .top-nav-bar {
             width: 100%;
             max-width: 1200px;
@@ -192,7 +190,6 @@
             box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
         }
 
-        /* Плеер (уменьшен по высоте, чтобы не раздвигать верхнюю панель) */
         .music-player-wrap {
             display: inline-flex;
             align-items: center;
@@ -355,51 +352,75 @@
             transform: translateY(-2px); 
         }
 
-        .treasury-sidebar-btn {
-            width: 100%; 
-            padding: 14px 16px; 
-            background: linear-gradient(145deg, rgba(212, 175, 55, 0.15), rgba(14, 14, 16, 0.95)); 
-            color: var(--gold-light); 
-            border: 1px solid var(--gold); 
-            border-radius: 4px; 
-            font-size: 12.5px; 
-            font-weight: bold; 
-            letter-spacing: 1.5px; 
-            text-transform: uppercase; 
-            transition: all 0.35s ease; 
-            box-shadow: 0 6px 20px rgba(0,0,0,0.6), inset 0 0 15px rgba(212, 175, 55, 0.12); 
-            text-align: center; 
-            cursor: pointer;
-            text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+        /* КАРТОЧКА «СОКРОВИЩНИЦА» В СТИЛЕ MEDIA-CARD (КАК ASK) */
+        .treasury-card {
             position: relative;
+            width: 100%;
+            height: 90px;
+            border-radius: 6px;
+            border: 1px solid var(--line);
+            background: var(--panel-soft);
             overflow: hidden;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            outline: none;
+            padding: 0;
+            margin-top: 4px;
         }
 
-        .treasury-sidebar-btn::before {
+        .treasury-card img {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            filter: brightness(0.35) contrast(1.1);
+            transition: transform 0.5s ease, filter 0.5s ease;
+        }
+
+        .treasury-card:hover img {
+            transform: scale(1.06);
+            filter: brightness(0.5) contrast(1.15);
+        }
+
+        .treasury-card::after {
             content: '';
             position: absolute;
-            top: 0;
-            left: -100%;
-            width: 60%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(251, 232, 166, 0.25), transparent);
-            transform: skewX(-25deg);
-            transition: all 0.7s ease;
+            inset: 6px;
+            border: 1px solid var(--gold);
+            opacity: 0.4;
+            border-radius: 4px;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
         }
 
-        .treasury-sidebar-btn:hover {
-            border-color: var(--gold-light); 
-            background: linear-gradient(145deg, rgba(212, 175, 55, 0.28), rgba(22, 22, 25, 0.98)); 
-            box-shadow: 0 0 22px rgba(212, 175, 55, 0.45), inset 0 0 20px rgba(212, 175, 55, 0.25); 
-            transform: translateY(-3px);
-            color: #fff;
+        .treasury-card:hover::after {
+            opacity: 0.9;
+            box-shadow: inset 0 0 15px rgba(212, 175, 55, 0.3);
         }
 
-        .treasury-sidebar-btn:hover::before {
-            left: 130%;
+        .treasury-card .treasury-card-title {
+            position: relative;
+            z-index: 2;
+            color: var(--gold-light);
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+            transition: transform 0.3s ease;
+            text-align: center;
+            padding: 0 10px;
         }
 
-        /* ===== ОТСТУПЫ КАК У СЕФИ ===== */
+        .treasury-card:hover .treasury-card-title {
+            transform: translateY(-2px);
+            text-shadow: 0 0 12px rgba(251, 232, 166, 0.8);
+        }
+
         .sheet-content { padding: 30px 40px; display: flex; flex-direction: column; min-width: 0; box-sizing: border-box; }
 
         .tabs-header { display: flex; gap: 10px; padding-bottom: 15px; margin-bottom: 22px; border-bottom: 1px solid var(--line); width: 100%; flex-wrap: wrap; }
@@ -630,18 +651,28 @@
 
         .modal-actions { display: flex; gap: 12px; margin-top: 20px; }
 
+        /* УЛУЧШЕННАЯ ИНТЕРАКТИВНАЯ КНОПКА ОТПРАВКИ В МОДАЛЬНОМ ОКНЕ */
         .modal-submit-btn { 
             flex: 2; 
             padding: 12px; 
             background: linear-gradient(90deg, #b89947, #d4af37, #b89947); 
             color: #121008; 
-            border: none; 
+            border: 1px solid var(--gold-light); 
             border-radius: 4px; 
             font-size: 13px; 
             font-weight: bold; 
             text-transform: uppercase; 
             cursor: pointer; 
             letter-spacing: 1.2px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .modal-submit-btn:hover:not(:disabled) { 
+            background: linear-gradient(90deg, #d4af37, #fbe8a6, #d4af37); 
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.6); 
+            transform: translateY(-2px);
         }
 
         .modal-close-btn { 
@@ -654,6 +685,14 @@
             font-size: 13px; 
             text-transform: uppercase; 
             cursor: pointer; 
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .modal-close-btn:hover {
+            border-color: var(--gold-soft);
+            color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.1);
         }
 
         .modal-status { margin-top: 10px; font-size: 12.5px; text-align: center; display: none; }
@@ -820,7 +859,11 @@
                 </div>
 
                 <button type="button" class="add-info-btn" onclick="openModal()">+ Добавить информацию</button>
-                <button type="button" class="treasury-sidebar-btn" onclick="openTreasuryModal()">✦ Сокровищница</button>
+
+                <button type="button" class="treasury-card" onclick="openTreasuryModal()" title="Открыть сокровищницу">
+                    <img src="images/gifts.png" alt="Сокровищница" onerror="this.style.display='none'">
+                    <span class="treasury-card-title">Сокровищница</span>
+                </button>
             </div>
 
             <div class="sheet-content">
@@ -1136,8 +1179,10 @@
                     dateOnly = item.date.substring(0, 10).trim();
                 }
 
-                if (item.sender) {
-                    metaLines.push(`От кого: ${item.sender}`);
+                // Отправитель выводится только если он реально заполнен
+                const senderClean = String(item.sender == null ? "" : item.sender).trim();
+                if (senderClean && senderClean !== "undefined" && senderClean !== "null" && senderClean !== "—") {
+                    metaLines.push(`От кого: ${senderClean}`);
                 }
 
                 try {
