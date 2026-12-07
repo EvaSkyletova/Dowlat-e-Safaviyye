@@ -282,6 +282,75 @@
             transform: translateY(-2px);
         }
 
+        /* КАРТОЧКА «СОКРОВИЩНИЦА» */
+        .treasury-card {
+            position: relative;
+            width: 100%;
+            height: 90px;
+            border-radius: 6px;
+            border: 1px solid var(--line);
+            background: var(--panel-soft);
+            overflow: hidden;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            outline: none;
+            padding: 0;
+            margin-top: 4px;
+        }
+
+        .treasury-card img {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            filter: brightness(0.35) contrast(1.1);
+            transition: transform 0.5s ease, filter 0.5s ease;
+        }
+
+        .treasury-card:hover img {
+            transform: scale(1.06);
+            filter: brightness(0.5) contrast(1.15);
+        }
+
+        .treasury-card::after {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px solid var(--gold);
+            opacity: 0.4;
+            border-radius: 4px;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .treasury-card:hover::after {
+            opacity: 0.9;
+            box-shadow: inset 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .treasury-card .treasury-card-title {
+            position: relative;
+            z-index: 2;
+            color: var(--gold-light);
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+            transition: transform 0.3s ease;
+            text-align: center;
+            padding: 0 10px;
+        }
+
+        .treasury-card:hover .treasury-card-title {
+            transform: translateY(-2px);
+            text-shadow: 0 0 12px rgba(251, 232, 166, 0.8);
+        }
+
         .sheet-content { padding: 30px 40px; display: flex; flex-direction: column; min-width: 0; box-sizing: border-box; }
 
         .tabs-header { display: flex; gap: 10px; padding-bottom: 15px; margin-bottom: 22px; border-bottom: 1px solid var(--line); width: 100%; flex-wrap: wrap; }
@@ -464,6 +533,11 @@
             position: relative;
         }
 
+        .treasury-modal-card {
+            max-width: 1000px;
+            width: 96%;
+        }
+
         .modal-header { margin-bottom: 18px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
         .modal-title { color: var(--gold-light); font-size: 18px; margin: 0 0 6px 0; text-transform: uppercase; letter-spacing: 1.5px; font-weight: normal; }
         .modal-desc { color: var(--muted); font-size: 12.5px; margin: 0; font-style: italic; }
@@ -492,33 +566,94 @@
 
         .modal-actions { display: flex; gap: 12px; margin-top: 20px; }
 
-        .modal-submit-btn {
-            flex: 2;
-            padding: 12px;
-            background: linear-gradient(90deg, #b89947, #d4af37, #b89947);
-            color: #121008;
-            border: none;
-            border-radius: 4px;
-            font-size: 13px;
-            font-weight: bold;
-            text-transform: uppercase;
-            cursor: pointer;
-            letter-spacing: 1.2px;
+        /* УЛУЧШЕННАЯ ИНТЕРАКТИВНАЯ КНОПКА ОТПРАВКИ В МОДАЛЬНОМ ОКНЕ */
+        .modal-submit-btn { 
+            flex: 2; 
+            padding: 12px; 
+            background: linear-gradient(90deg, #b89947, #d4af37, #b89947); 
+            color: #121008; 
+            border: 1px solid var(--gold-light); 
+            border-radius: 4px; 
+            font-size: 13px; 
+            font-weight: bold; 
+            text-transform: uppercase; 
+            cursor: pointer; 
+            letter-spacing: 1.2px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            transition: all 0.3s ease;
+            outline: none;
         }
 
-        .modal-close-btn {
-            flex: 1;
-            padding: 12px;
-            background: var(--panel-dark);
-            color: var(--muted);
-            border: 1px solid var(--line);
-            border-radius: 4px;
-            font-size: 13px;
-            text-transform: uppercase;
-            cursor: pointer;
+        .modal-submit-btn:hover:not(:disabled) { 
+            background: linear-gradient(90deg, #d4af37, #fbe8a6, #d4af37); 
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.6); 
+            transform: translateY(-2px);
+        }
+
+        .modal-close-btn { 
+            flex: 1; 
+            padding: 12px; 
+            background: var(--panel-dark); 
+            color: var(--muted); 
+            border: 1px solid var(--line); 
+            border-radius: 4px; 
+            font-size: 13px; 
+            text-transform: uppercase; 
+            cursor: pointer; 
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .modal-close-btn:hover {
+            border-color: var(--gold-soft);
+            color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.1);
         }
 
         .modal-status { margin-top: 10px; font-size: 12.5px; text-align: center; display: none; }
+
+        .treasury-list {
+            max-height: 550px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-right: 6px;
+        }
+
+        .treasury-item {
+            background: var(--panel-dark);
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--gold);
+            padding: 14px 18px;
+            border-radius: 4px;
+            font-size: 14px;
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        .treasury-item-meta {
+            font-size: 11.5px;
+            color: var(--muted);
+            margin-top: 6px;
+            font-style: italic;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            line-height: 1.5;
+        }
+
+        .treasury-item-meta > div {
+            margin-bottom: 2px;
+        }
+
+        .treasury-item-body {
+            user-select: text;
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+        }
 
         @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -620,6 +755,11 @@
                 </div>
 
                 <button type="button" class="add-info-btn" onclick="openModal()">+ Добавить информацию</button>
+
+                <button type="button" class="treasury-card" onclick="openTreasuryModal()" title="Открыть сокровищницу">
+                    <img src="images/gifts.png" alt="Сокровищница" onerror="this.style.display='none'">
+                    <span class="treasury-card-title">Сокровищница</span>
+                </button>
             </div>
 
             <div class="sheet-content">
@@ -665,7 +805,7 @@
 
 <!-- МОДАЛЬНОЕ ОКНО -->
 <div class="modal-overlay" id="infoModal">
-    <div class="modal-card">
+    <div class="modal-card treasury-modal-card">
         <div class="modal-header">
             <h3 class="modal-title">Внести в летопись</h3>
             <p class="modal-desc">Данные будут направлены в государственную таблицу на проверку визирям</p>
@@ -682,15 +822,13 @@
                 <label class="modal-label">Раздел дополнения:</label>
                 <div class="custom-select-wrap" id="infoCategoryWrap">
                     <div class="custom-select-box" onclick="toggleCustomSelect('infoCategoryWrap')">
-                        <span id="infoCategoryVal" data-value="Биография">Дополнение к биографии</span>
+                        <span id="infoCategoryVal" data-value="Биография">Биография</span>
                         <span style="font-size:10px; color:var(--gold);">▼</span>
                     </div>
                     <div class="custom-select-dropdown">
-                        <div class="custom-select-option" onclick="selectCustomOption('infoCategoryWrap', 'Биография', 'Дополнение к биографии')">Дополнение к биографии</div>
-                        <div class="custom-select-option" onclick="selectCustomOption('infoCategoryWrap', 'Характер / Черта', 'Черта характера / привычка')">Черта характера / привычка</div>
-                        <div class="custom-select-option" onclick="selectCustomOption('infoCategoryWrap', 'Событие / Слух', 'Слух или важное событие игры')">Слух или важное событие игры</div>
-                        <div class="custom-select-option" onclick="selectCustomOption('infoCategoryWrap', 'Титул / Должность', 'Новый титул / пожалование')">Новый титул / пожалование</div>
-                        <div class="custom-select-option" onclick="selectCustomOption('infoCategoryWrap', 'Слуги', 'Слуги')">Слуги</div>
+                        <div class="custom-select-option" onclick="selectCustomOption('infoCategoryWrap', 'Биография', 'Биография')">Биография</div>
+                        <div class="custom-select-option" onclick="selectCustomOption('infoCategoryWrap', 'Характер', 'Характер')">Характер</div>
+                        <div class="custom-select-option" onclick="selectCustomOption('infoCategoryWrap', 'Дополнительно', 'Дополнительно')">Дополнительно</div>
                     </div>
                 </div>
             </div>
@@ -707,6 +845,24 @@
                 <button type="button" class="modal-close-btn" onclick="closeModal()">Отмена</button>
             </div>
         </form>
+    </div>
+</div>
+
+<!-- СОКРОВИЩНИЦА -->
+<div class="modal-overlay" id="treasuryModal">
+    <div class="modal-card treasury-modal-card">
+        <div class="modal-header">
+            <h3 class="modal-title">Сокровищница: Аяна</h3>
+            <p class="modal-desc">Имущество, реликвии и ценности персонажа из шахских архивов</p>
+        </div>
+
+        <div class="treasury-list" id="treasuryListContainer">
+            <div style="text-align: center; color: var(--muted); padding: 25px;">Извлечение свитков сокровищницы...</div>
+        </div>
+
+        <div style="margin-top: 20px; text-align: center;">
+            <button type="button" class="modal-close-btn" onclick="closeTreasuryModal()" style="width: 150px;">Закрыть свиток</button>
+        </div>
     </div>
 </div>
 
@@ -758,6 +914,18 @@
         }
     });
 
+    function openTreasuryModal() {
+        document.getElementById('treasuryModal').style.display = 'flex';
+        loadTreasuryItems();
+    }
+    function closeTreasuryModal() {
+        document.getElementById('treasuryModal').style.display = 'none';
+    }
+    document.getElementById('treasuryModal').addEventListener('click', function(e) { if (e.target === this) closeTreasuryModal(); });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') { closeModal(); closeTreasuryModal(); }
+    });
+
     // --- ОТПРАВКА В ТАБЛИЦУ ---
     const SUBMIT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw1XRoA9bE8w8RBi9thUmm1JOZ3PQbpNhlKFJNtnjohcjqhwLGNl8KE9m-tyNlaDZBs/exec";
 
@@ -794,7 +962,7 @@
                 closeModal();
                 document.getElementById('infoForm').reset();
                 // Сбрасываем кастомный селект
-                document.getElementById('infoCategoryVal').textContent = "Дополнение к биографии";
+                document.getElementById('infoCategoryVal').textContent = "Биография";
                 document.getElementById('infoCategoryVal').setAttribute('data-value', "Биография");
                 submitBtn.disabled = false;
                 submitBtn.innerText = "Отправить";
@@ -806,6 +974,103 @@
             submitBtn.disabled = false;
             submitBtn.innerText = "Отправить";
         });
+    }
+
+    function escapeTreasuryHtml(value) {
+        return String(value == null ? "" : value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
+
+    async function loadTreasuryItems() {
+        const container = document.getElementById('treasuryListContainer');
+        const charNames = ["Аяна Баят", "Аяна"];
+        container.innerHTML = `<div style="text-align: center; color: var(--muted); padding: 25px;">Извлечение свитков сокровищницы...</div>`;
+
+        try {
+            const res = await fetch(`${SUBMIT_WEBHOOK_URL}?character=${encodeURIComponent(charNames[0])}&category=${encodeURIComponent("Сокровищница")}`);
+            const data = await res.json();
+
+            const items = data.items || data.data || [];
+            const treasuryItems = items.filter(item => {
+                const itemChar = String(item.character || "").trim().toLowerCase();
+                const charMatch = charNames.some(name => itemChar === String(name).trim().toLowerCase());
+                const catMatch = String(item.category || "").trim().toLowerCase() === "сокровищница";
+                return charMatch && catMatch;
+            });
+
+            if (treasuryItems.length === 0) {
+                container.innerHTML = `<div style="text-align: center; color: var(--muted); padding: 25px; font-style: italic;">В сокровищнице Аяны пока пусто.</div>`;
+                return;
+            }
+
+            let html = "";
+            treasuryItems.forEach(item => {
+                let parsedText = item.text || "";
+                let itemTitle = parsedText;
+                let metaLines = [];
+
+                let dateOnly = "";
+                if (item.date) {
+                    dateOnly = item.date.substring(0, 10).trim();
+                }
+
+                const senderClean = String(item.sender == null ? "" : item.sender).trim();
+                if (senderClean && senderClean !== "undefined" && senderClean !== "null" && senderClean !== "—") {
+                    metaLines.push(`От кого: ${senderClean}`);
+                }
+
+                try {
+                    const obj = JSON.parse(parsedText);
+                    if (obj.name) {
+                        itemTitle = obj.name;
+                        if (obj.event && obj.event !== "—") metaLines.push(`Повод: ${obj.event}`);
+                        if (obj.extra && obj.extra !== "—") metaLines.push(`Примечания: ${obj.extra}`);
+                    }
+                } catch (e) {
+                }
+
+                let qty = 1;
+                if (item.quantity && Number(item.quantity) > 1) {
+                    qty = Number(item.quantity);
+                } else {
+                    try {
+                        const obj = JSON.parse(parsedText);
+                        if (obj.qty && Number(obj.qty) > 1) qty = Number(obj.qty);
+                    } catch (e) {}
+                }
+                if (qty > 1) {
+                    metaLines.push(`Количество: ${qty} шт.`);
+                }
+
+                let metaHtml = "";
+                if (dateOnly) {
+                    metaHtml += `<div>${escapeTreasuryHtml(dateOnly)}</div>`;
+                }
+                metaLines.forEach(line => {
+                    metaHtml += `<div>${escapeTreasuryHtml(line)}</div>`;
+                });
+
+                html += `
+                    <div class="treasury-item">
+                        <div class="treasury-item-body">
+                            <b>${escapeTreasuryHtml(itemTitle)}</b>
+                        </div>
+                        <div class="treasury-item-meta">
+                            ${metaHtml}
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+
+        } catch (err) {
+            console.error("Ошибка загрузки сокровищницы:", err);
+            container.innerHTML = `<div style="text-align: center; color: var(--muted); padding: 25px; font-style: italic;">Свитки сокровищницы запечатаны.</div>`;
+        }
     }
 
     // --- ЛОГИКА ЗАГРУЗКИ РЕПУТАЦИИ ИЗ ТАБЛИЦЫ (СО ШКАЛАМИ) ---
