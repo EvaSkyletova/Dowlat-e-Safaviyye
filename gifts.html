@@ -476,7 +476,7 @@
     font-style: italic;
   }
 
-  /* СТРОКИ С ДАРАМИ (ВКЛЮЧАЯ КОЛИЧЕСТВО) */
+  /* СТРОКИ С ДАРАМИ (ВКЛЮЧАЯ КОЛИЧЕСТВО И ДАРИТЕЛЯ) */
   .action-rows-container {
     display: flex;
     flex-direction: column;
@@ -486,7 +486,7 @@
 
   .action-row {
     display: grid;
-    grid-template-columns: 2fr 75px 1fr 1fr 80px;
+    grid-template-columns: 2fr 75px 1.4fr 1fr 1fr 80px;
     gap: 8px;
     align-items: center;
     background: rgba(0, 0, 0, 0.25);
@@ -701,21 +701,10 @@
           </div>
         </div>
 
-        <!-- 2. ДАРИТЕЛИ -->
+        <!-- 2. ОПИСЬ ЦЕННОСТЕЙ С ДАРИТЕЛЕМ В КАЖДОЙ СТРОКЕ -->
         <div class="section-box">
-          <label class="section-label">2. От чьего имени преподнесено:</label>
-          <span class="section-hint">можно указать одного или группу дарителей (если оставить пустым, поле останется пустым)</span>
-
-          <div class="tag-select-container" id="giverTagContainer" onclick="focusTagInput('giverInput')">
-            <input type="text" id="giverInput" class="chip-input" placeholder="Начните вводить или выберите дарителя..." autocomplete="off">
-            <div class="combo-menu" id="giverMenu"></div>
-          </div>
-        </div>
-
-        <!-- 3. ОПИСЬ ЦЕННОСТЕЙ -->
-        <div class="section-box">
-          <label class="section-label">3. Опись преподносимых ценностей:</label>
-          <span class="section-hint">товары из разделов «Родовой казны». Выберите раздел ниже или начните вводить название — список отфильтруется.</span>
+          <label class="section-label">2. Опись преподносимых ценностей:</label>
+          <span class="section-hint">товары из разделов «Родовой казны». В каждой строке можно указать своего дарителя — так можно отправить все дары одной заявкой.</span>
 
           <div class="treasure-filter" id="treasureFilter"></div>
           <div class="prize-status" id="giftStatus">Загружаю список товаров из банка…</div>
@@ -1022,7 +1011,6 @@
   }
 
   let selectedReceivers = [];
-  let selectedGivers = [];
 
   function focusTagInput(inputId) {
     document.getElementById(inputId).focus();
@@ -1200,7 +1188,69 @@
     });
   }
 
-  function addTreasureRow(itemVal = '', qtyVal = '1', eventVal = '', extraVal = '', afterRow = null) {
+  // Простой комбобокс для дарителя внутри строки товара
+  function setupGiverCombo(wrapEl) {
+    const input = wrapEl.querySelector(".t-giver");
+    const menu = wrapEl.querySelector(".combo-menu");
+
+    function renderMenu(filterText) {
+      const q = (filterText || "").toLowerCase().trim();
+      const current = input.value.trim();
+
+      const matches = CHARACTERS_LIST.filter(name => {
+        if (name === current) return false;
+        return !q || name.toLowerCase().includes(q);
+      });
+
+      let html = "";
+      if (matches.length > 0) {
+        html += `<div class="combo-group-title">Даритель</div>`;
+        matches.forEach(name => {
+          const safeName = name.replace(/"/g, '&quot;');
+          html += `
+            <div class="combo-option" data-name="${safeName}">
+              <span>${name}</span>
+              <span style="color:var(--gold-soft); font-size:11px;">+ выбрать</span>
+            </div>
+          `;
+        });
+      } else {
+        html = `<div class="combo-empty">Ничего не найдено — можно вписать вручную</div>`;
+      }
+
+      menu.innerHTML = html;
+
+      menu.querySelectorAll(".combo-option").forEach(opt => {
+        opt.addEventListener("mousedown", (e) => {
+          e.preventDefault();
+          input.value = opt.getAttribute("data-name");
+          menu.classList.remove("open");
+        });
+      });
+    }
+
+    input.addEventListener("focus", () => {
+      document.querySelectorAll(".combo-menu.open").forEach(m => {
+        if (m !== menu) m.classList.remove("open");
+      });
+      renderMenu(input.value);
+      menu.classList.add("open");
+    });
+
+    input.addEventListener("input", () => {
+      renderMenu(input.value);
+      menu.classList.add("open");
+    });
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        menu.classList.remove("open");
+        input.blur();
+      }
+    });
+  }
+
+  function addTreasureRow(itemVal = '', qtyVal = '1', giverVal = '', eventVal = '', extraVal = '', afterRow = null) {
     const container = document.getElementById("treasureRowsContainer");
     const row = document.createElement("div");
     row.className = "action-row";
@@ -1213,6 +1263,12 @@
 
       <div>
         <input type="number" class="input-text t-qty" placeholder="Кол-во" value="${qtyVal}" min="1" max="999" title="Количество">
+      </div>
+
+      <div class="combo-wrap" style="position: relative;">
+        <input type="text" class="input-text t-giver" placeholder="Даритель..." value="${giverVal.replace(/"/g, '&quot;')}" autocomplete="off">
+        <span class="combo-arrow" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--gold-soft); font-size: 11px; pointer-events: none;">▼</span>
+        <div class="combo-menu"></div>
       </div>
 
       <div>
@@ -1236,6 +1292,8 @@
     }
 
     setupTreasureCombo(row.querySelector(".combo-wrap"));
+    const giverWrap = row.querySelectorAll(".combo-wrap")[1];
+    setupGiverCombo(giverWrap);
   }
 
   function duplicateTreasureRow(btn) {
@@ -1243,9 +1301,10 @@
     if (!sourceRow) return;
     const itemVal = sourceRow.querySelector(".treasure-input").value;
     const qtyVal = sourceRow.querySelector(".t-qty").value || '1';
+    const giverVal = sourceRow.querySelector(".t-giver").value;
     const eventVal = sourceRow.querySelector(".t-event").value;
     const extraVal = sourceRow.querySelector(".t-extra").value;
-    addTreasureRow(itemVal, qtyVal, eventVal, extraVal, sourceRow);
+    addTreasureRow(itemVal, qtyVal, giverVal, eventVal, extraVal, sourceRow);
   }
 
   function removeTreasureRow(btn) {
@@ -1256,6 +1315,7 @@
       const row = btn.closest(".action-row");
       row.querySelector(".treasure-input").value = "";
       row.querySelector(".t-qty").value = "1";
+      row.querySelector(".t-giver").value = "";
       row.querySelector(".t-event").value = "";
       row.querySelector(".t-extra").value = "";
     }
@@ -1276,23 +1336,28 @@
     rows.forEach(r => {
       const name = r.querySelector(".treasure-input").value.trim();
       const qty = parseInt(r.querySelector(".t-qty").value) || 1;
+      const giver = r.querySelector(".t-giver").value.trim();
       const eventVal = r.querySelector(".t-event").value.trim();
       const extraVal = r.querySelector(".t-extra").value.trim();
       if (name) {
-        itemsList.push({ name, qty, event: eventVal || "—", extra: extraVal || "—" });
+        itemsList.push({
+          name,
+          qty,
+          giver: giver || "",
+          event: eventVal || "—",
+          extra: extraVal || "—"
+        });
       }
     });
 
     if (itemsList.length === 0) {
-      alert("Внесите хотя бы одно наименование дара или сокровища (пункт 3).");
+      alert("Внесите хотя бы одно наименование дара или сокровища (пункт 2).");
       return;
     }
 
     submitBtn.disabled = true;
     submitBtn.innerText = "Скрепление печатью и внесение в сокровищницу...";
 
-    // Если даритель не выбран — строка остаётся пустой (без «Анонимный благодетель»)
-    const giversStr = selectedGivers.length > 0 ? selectedGivers.join(", ") : "";
     const receiversStr = selectedReceivers.join(", ");
     const currentDate = new Date().toLocaleString("ru-RU", { timeZone: "Europe/Moscow" });
 
@@ -1301,7 +1366,7 @@
         for (const it of itemsList) {
           const payloadText = JSON.stringify({
             name: it.name,
-            giver: giversStr,
+            giver: it.giver,
             event: it.event,
             extra: it.extra
           });
@@ -1312,7 +1377,7 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               character: receiverName,
-              sender: giversStr,
+              sender: it.giver || "",
               category: "Сокровищница",
               text: payloadText,
               quantity: it.qty,
@@ -1329,18 +1394,17 @@
       summaryBox.innerHTML = `
         <div style="font-weight:bold; color:var(--gold-light); margin-bottom:6px;">Подношение скреплено шахской печатью:</div>
         <div><b>Получатели:</b> ${receiversStr}</div>
-        <div><b>Дарители:</b> ${giversStr || "<i>не указан</i>"}</div>
-        <div><b>Преподнесённые сокровища:</b> ${itemsList.map(i => `${i.name} (${i.qty} шт.)`).join(", ")}</div>
+        <div><b>Преподнесённые сокровища:</b></div>
+        <ul style="margin:6px 0 0 18px; padding:0;">
+          ${itemsList.map(i => `<li>${i.name} (${i.qty} шт.) — <i>${i.giver || "не указан"}</i></li>`).join("")}
+        </ul>
         <div style="margin-top:6px; font-size:12.5px; color:var(--muted); font-style:italic;">
           Все записи успешно отправлены в «Сокровищницу».
         </div>
       `;
 
       setTimeout(() => {
-        selectedReceivers = [];
-        selectedGivers = [];
-        setupTagMultiSelect("receiverTagContainer", "receiverInput", "receiverMenu", selectedReceivers);
-        setupTagMultiSelect("giverTagContainer", "giverInput", "giverMenu", selectedGivers);
+        // Получатели НЕ сбрасываются — остаются в чипсах и в selectedReceivers
         document.getElementById("treasureRowsContainer").innerHTML = "";
         addTreasureRow();
         submitBtn.disabled = false;
@@ -1363,7 +1427,6 @@
 
   // Инициализация
   setupTagMultiSelect("receiverTagContainer", "receiverInput", "receiverMenu", selectedReceivers);
-  setupTagMultiSelect("giverTagContainer", "giverInput", "giverMenu", selectedGivers);
   addTreasureRow();
   renderTreasureFilter();
   loadGiftGroupsFromSheet();
