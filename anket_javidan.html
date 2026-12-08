@@ -201,6 +201,94 @@
             box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
         }
 
+        /* ПЛЕЕР ПЕСНИ ПЕРСОНАЖА */
+        .music-player-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(14, 14, 16, 0.9);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 4px 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            font-size: 11px;
+            color: var(--gold-light);
+            letter-spacing: 0.8px;
+            z-index: 10;
+            margin-left: auto;
+        }
+
+        .music-toggle-btn {
+            background: none;
+            border: 1px solid var(--gold-soft);
+            color: var(--gold-light);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .music-toggle-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: var(--gold);
+            transform: scale(1.08);
+        }
+
+        .music-info-area {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 160px;
+        }
+
+        .music-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 10.5px;
+            gap: 10px;
+        }
+
+        .music-label {
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        .music-time {
+            color: var(--gold-soft);
+            font-size: 10px;
+        }
+
+        .music-progress-bar {
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .music-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #b89947, #d4af37, #fbe8a6);
+            border-radius: 3px;
+            transition: width 0.1s linear;
+        }
+
+        @media (max-width: 620px) {
+            .back-nav-container { flex-wrap: wrap; gap: 10px; }
+            .music-player-wrap { margin-left: 0; width: 100%; }
+            .music-info-area { flex: 1; }
+        }
+
         .sheet-container {
             width: 100%;
             background: linear-gradient(145deg, rgba(22, 22, 25, 0.96), rgba(14, 14, 16, 0.99));
@@ -745,7 +833,24 @@
 <div class="sheet-wrapper">
     <div class="back-nav-container">
         <a href="ankets.html" class="back-btn">← К списку анкет</a>
+
+        <div class="music-player-wrap">
+            <button type="button" class="music-toggle-btn" id="musicToggleBtn" onclick="toggleMusic()" title="Воспроизвести / Пауза">▶</button>
+            <div class="music-info-area">
+                <div class="music-meta">
+                    <div>
+                        <span id="musicSongName" style="color: var(--text); font-weight: bold;">PHARAOH - Лаллипап (Lollipop)</span>
+                    </div>
+                    <span class="music-time" id="musicTimeDisplay">0:00 / 0:00</span>
+                </div>
+                <div class="music-progress-bar" id="musicProgressBar" onclick="seekAudio(event)" title="Перемотать">
+                    <div class="music-progress-fill" id="musicProgressFill"></div>
+                </div>
+            </div>
+        </div>
     </div>
+
+    <audio id="charAudio" src="songs/lollipop.mp3" loop></audio>
 
     <div class="sheet-container">
         <div class="sheet-grid">
@@ -904,6 +1009,79 @@
 </div>
 
 <script>
+    const CHARACTER_SONG = {
+        title: "PHARAOH - Лаллипап (Lollipop)",
+        url: "songs/lollipop.mp3"
+    };
+
+    function formatTime(seconds) {
+        if (isNaN(seconds)) return "0:00";
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const audio = document.getElementById('charAudio');
+        const songNameSpan = document.getElementById('musicSongName');
+        const timeDisplay = document.getElementById('musicTimeDisplay');
+        const progressFill = document.getElementById('musicProgressFill');
+        const btn = document.getElementById('musicToggleBtn');
+        if (!audio) return;
+
+        songNameSpan.textContent = CHARACTER_SONG.title;
+        audio.src = CHARACTER_SONG.url;
+
+        audio.addEventListener('timeupdate', () => {
+            if (audio.duration) {
+                const percent = (audio.currentTime / audio.duration) * 100;
+                progressFill.style.width = `${percent}%`;
+                timeDisplay.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
+            }
+        });
+
+        audio.addEventListener('loadedmetadata', () => {
+            timeDisplay.textContent = `0:00 / ${formatTime(audio.duration)}`;
+        });
+
+        audio.addEventListener('ended', () => {
+            btn.textContent = "▶";
+            btn.style.borderColor = "var(--gold-soft)";
+            progressFill.style.width = "0%";
+        });
+    });
+
+    function toggleMusic() {
+        const audio = document.getElementById('charAudio');
+        const btn = document.getElementById('musicToggleBtn');
+        if (!audio) return;
+
+        if (audio.paused) {
+            audio.play().then(() => {
+                btn.textContent = "❚❚";
+                btn.style.borderColor = "var(--gold)";
+            }).catch(e => {
+                console.error("Ошибка воспроизведения аудио:", e);
+                alert("Не удалось воспроизвести песню.");
+            });
+        } else {
+            audio.pause();
+            btn.textContent = "▶";
+            btn.style.borderColor = "var(--gold-soft)";
+        }
+    }
+
+    function seekAudio(e) {
+        const audio = document.getElementById('charAudio');
+        const bar = document.getElementById('musicProgressBar');
+        if (!audio || !audio.duration) return;
+        const rect = bar.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const width = rect.width;
+        const percent = Math.max(0, Math.min(1, clickX / width));
+        audio.currentTime = percent * audio.duration;
+    }
+
     // Эффект «пуньк» при клике
     window.addEventListener('click', (e) => {
         if (e.target.closest('a') || e.target.closest('.tab-btn') || e.target.closest('button')) return;
