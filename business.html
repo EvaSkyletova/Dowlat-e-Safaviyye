@@ -1463,6 +1463,69 @@
                     </div>
                 </div>
 
+                
+                <!-- НАСТРОЙКА НАЛОГОВ (ПО УМОЛЧАНИЮ СВЁРНУТА) -->
+                <details class="biz-statute-card" id="dealCustomTaxesDetails" style="margin-top: 18px; margin-bottom: 18px; border-left: 3px solid var(--gold);">
+                    <summary style="font-size: 13.5px; padding: 13px 18px; color: var(--gold-light);">
+                        <span>⚙ Индивидуальная ставка налогов (Сефевиды 20%, Племя 10%)</span>
+                    </summary>
+                    <div class="biz-statute-body" style="padding: 18px 20px; background: rgba(14, 14, 18, 0.95);">
+                        <p style="font-size: 12.5px; color: var(--muted); margin-bottom: 14px;">
+                            По умолчанию установлены государственные ставки: <strong>20% Сефевидам</strong> и <strong>10% казне племени</strong>. Если предоставлена льгота или ставка изменена, укажите процент (можно 0).
+                        </p>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                            <div class="form-group">
+                                <label for="dealSafavidTaxPct">Налог Сефевидов (%)</label>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="number" id="dealSafavidTaxPct" class="calc-input" value="20" min="0" max="100" step="1" oninput="updateDealCalcUI()" style="border-color: var(--gold-soft);">
+                                    <span style="color: var(--gold-light); font-weight: bold;">%</span>
+                                </div>
+                                <span id="dealSafavidTaxSum" style="font-size: 11.5px; color: var(--gold-soft); margin-top: 2px;">
+                                    Сумма: 35 000 аббаси
+                                </span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dealTribeTaxPct">Налог казне племени (%)</label>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="number" id="dealTribeTaxPct" class="calc-input" value="10" min="0" max="100" step="1" oninput="updateDealCalcUI()" style="border-color: var(--gold-soft);">
+                                    <span style="color: var(--gold-light); font-weight: bold;">%</span>
+                                </div>
+                                <span id="dealTribeTaxSum" style="font-size: 11.5px; color: var(--gold-soft); margin-top: 2px;">
+                                    Сумма: 17 500 аббаси
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Расчёт распределения средств по сделке с учётом налогов -->
+                        <div style="margin-top: 14px; padding: 12px 14px; background: rgba(0,0,0,0.35); border: 1px dashed var(--line); border-radius: 4px; font-size: 12.5px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                <span>Расходы на производство / логистику (20%, сгорает):</span>
+                                <strong id="dealCostsSummary" style="color: var(--text);">35 000 аббаси</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                <span>Чистая прибыль до завершающего списания:</span>
+                                <strong id="dealNetProfitSummary" style="color: var(--gold-light);">87 500 аббаси</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; border-top: 1px solid rgba(212,175,55,0.15); padding-top: 6px; margin-top: 6px;">
+                                <span style="color: var(--success); font-weight: bold;">Итог Продавцу в казну (+80% от чистой):</span>
+                                <strong id="dealSellerProfitSummary" style="color: var(--success); font-size: 13.5px;">+70 000 аббаси</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-top: 4px;">
+                                <span style="color: var(--danger);">Итог Покупателю (расход 20% от сделки):</span>
+                                <strong id="dealBuyerLossSummary" style="color: var(--danger);">-35 000 аббаси</strong>
+                            </div>
+                        </div>
+
+                        <div style="text-align: right; margin-top: 10px;">
+                            <button type="button" class="back-btn" onclick="resetDealTaxes()" style="padding: 6px 12px; font-size: 11px;">
+                                ↺ Сбросить к стандартным (20% и 10%)
+                            </button>
+                        </div>
+                    </div>
+                </details>
+
                 <!-- БЛОК КАЛЕНДАРЯ -->
                 <div style="background: var(--panel-soft); border: 1px solid var(--line); border-radius: 4px; padding: 18px 22px; margin-top: 20px; margin-bottom: 20px;">
                     <label class="field-label" style="color: var(--gold-light); font-size: 12.5px; font-weight: bold; margin-bottom: 6px; letter-spacing: 1px; text-transform: uppercase; display: block;">Дата начала сделки (месяц, год)</label>
@@ -1685,12 +1748,53 @@
         updateDealCalcUI();
     }
 
+    function resetDealTaxes() {
+        const sInput = document.getElementById('dealSafavidTaxPct');
+        const tInput = document.getElementById('dealTribeTaxPct');
+        if (sInput) sInput.value = '20';
+        if (tInput) tInput.value = '10';
+        updateDealCalcUI();
+    }
+
     function updateDealCalcUI() {
         const amount = Math.max(0, Number(document.getElementById('dealAmount').value) || 0);
         const payment = Math.max(1, Number(document.getElementById('dealMonthlyPayment').value) || currentBaseRate);
         const months = Math.max(1, parseInt(document.getElementById('dealMonths').value, 10) || 1);
 
         const fmt = (n) => new Intl.NumberFormat('ru-RU').format(n);
+
+        // Налоговые ставки
+        const sPctEl = document.getElementById('dealSafavidTaxPct');
+        const tPctEl = document.getElementById('dealTribeTaxPct');
+        const safavidPct = sPctEl ? Math.max(0, Number(sPctEl.value) || 0) : 20;
+        const tribePct = tPctEl ? Math.max(0, Number(tPctEl.value) || 0) : 10;
+
+        const safavidTax = Math.round(amount * (safavidPct / 100));
+        const tribeTax = Math.round(amount * (tribePct / 100));
+        const costs = Math.round(amount * 0.20); // сопутствующие затраты 20%
+        const netProfit = Math.max(0, amount - safavidTax - costs - tribeTax);
+
+        const buyerLoss = Math.round(amount * 0.20);
+        const sellerProfitFinal = Math.round(netProfit * 0.80);
+
+        // Обновление строк налогового дивана в заявке
+        const sTaxSum = document.getElementById('dealSafavidTaxSum');
+        if (sTaxSum) sTaxSum.textContent = `Сумма: ${fmt(safavidTax)} аббаси`;
+
+        const tTaxSum = document.getElementById('dealTribeTaxSum');
+        if (tTaxSum) tTaxSum.textContent = `Сумма: ${fmt(tribeTax)} аббаси`;
+
+        const costsSummary = document.getElementById('dealCostsSummary');
+        if (costsSummary) costsSummary.textContent = `${fmt(costs)} аббаси`;
+
+        const netProfitSummary = document.getElementById('dealNetProfitSummary');
+        if (netProfitSummary) netProfitSummary.textContent = `${fmt(netProfit)} аббаси`;
+
+        const sellerProfitSummary = document.getElementById('dealSellerProfitSummary');
+        if (sellerProfitSummary) sellerProfitSummary.textContent = `+${fmt(sellerProfitFinal)} аббаси`;
+
+        const buyerLossSummary = document.getElementById('dealBuyerLossSummary');
+        if (buyerLossSummary) buyerLossSummary.textContent = `-${fmt(buyerLoss)} аббаси`;
 
         // 1. Проверка кратности общей суммы сделки базовой ставке (35k / 45k / 55k)
         const isAmountMultiple = (amount > 0 && amount % currentBaseRate === 0);
@@ -1785,15 +1889,15 @@
     async function submitDealRequest(e) {
         const btn = (e && e.target) ? e.target.closest('button') : document.querySelector('#sec-deal button[onclick*="submitDealRequest"]');
         const statusMsg = document.getElementById('dealStatusMsg');
-        
+
         const buyer = document.getElementById('dealBuyer').value.trim();
         const seller = document.getElementById('dealSeller').value.trim();
         const dealType = document.getElementById('dealTypeVal').textContent;
-        
+
         const totalAmount = Number(document.getElementById('dealAmount').value) || 0; 
         const months = Number(document.getElementById('dealMonths').value) || 1;
         const monthlyAmount = Number(document.getElementById('dealMonthlyPayment').value) || Math.round(totalAmount / months);
-        
+
         if (!buyer || !seller || totalAmount <= 0) {
             statusMsg.style.display = 'block';
             statusMsg.style.color = 'var(--danger)';
@@ -1802,7 +1906,20 @@
         }
 
         const dates = updateDealEndDate();
-        
+
+        // Кастомные налоги из формы
+        const sPctEl = document.getElementById('dealSafavidTaxPct');
+        const tPctEl = document.getElementById('dealTribeTaxPct');
+        const safavidPct = sPctEl ? Math.max(0, Number(sPctEl.value) || 0) : 20;
+        const tribePct = tPctEl ? Math.max(0, Number(tPctEl.value) || 0) : 10;
+
+        const safavidTax = Math.round(totalAmount * (safavidPct / 100));
+        const tribeTax = Math.round(totalAmount * (tribePct / 100));
+        const costs = Math.round(totalAmount * 0.20);
+        const netProfit = Math.max(0, totalAmount - safavidTax - costs - tribeTax);
+        const buyerLoss = Math.round(totalAmount * 0.20);
+        const sellerProfitFinal = Math.round(netProfit * 0.80);
+
         const payload = {
             category: "Сделка",
             buyer: buyer,
@@ -1813,7 +1930,15 @@
             monthlyAmount: monthlyAmount,
             months: months,
             startDate: dates.startStr,
-            endDate: dates.endStr
+            endDate: dates.endStr,
+            safavidPct: safavidPct,
+            tribePct: tribePct,
+            safavidTax: safavidTax,
+            tribeTax: tribeTax,
+            costs: costs,
+            netProfit: netProfit,
+            buyerLoss: buyerLoss,
+            sellerProfitFinal: sellerProfitFinal
         };
 
         if (btn) {
@@ -1822,7 +1947,7 @@
         }
         statusMsg.style.display = 'none';
 
-                try {
+        try {
             // Отправляем как text/plain, чтобы избежать префлайт-блокировки CORS браузером
             const res = await fetch(BIZ_WEBHOOK_URL, {
                 method: 'POST',
@@ -1848,7 +1973,8 @@
                 document.getElementById('dealAmount').value = currentBaseRate;
                 document.getElementById('dealMonthlyPayment').value = currentBaseRate;
                 document.getElementById('dealMonths').value = '1';
-                                updateDealCalcUI();
+                resetDealTaxes();
+                updateDealCalcUI();
             } else {
                 throw new Error(data.message || 'Ошибка скрипта таблицы');
             }
