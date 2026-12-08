@@ -1370,7 +1370,7 @@
                     </div>
                 </div>
 
-                <div class="calc-grid" style="margin-top: 10px;">
+                                                <div class="calc-grid" style="margin-top: 10px;">
                     <div class="form-group">
                         <label>Тип сделки</label>
                         <div class="custom-select-wrap" id="dealTypeWrap">
@@ -1379,48 +1379,87 @@
                                 <span style="font-size:10px; color:var(--gold);">▼</span>
                             </div>
                             <div class="custom-select-dropdown">
-                                <div class="custom-select-option" onclick="selectCustomOption2('dealTypeWrap', 'Единоразовая', 'Единоразовая')">Единоразовая</div>
-                                <div class="custom-select-option" onclick="selectCustomOption2('dealTypeWrap', 'Долгосрочная', 'Долгосрочная')">Долгосрочная</div>
+                                <div class="custom-select-option" onclick="onDealTypeSelect('Единоразовая')">Единоразовая</div>
+                                <div class="custom-select-option" onclick="onDealTypeSelect('Долгосрочная')">Долгосрочная</div>
                             </div>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label>Срок действия (в месяцах)</label>
-                        <input type="number" id="dealMonths" class="calc-input" value="1" min="1" oninput="onDealMonthsChange()">
+                        <label>Масштаб предприятия</label>
+                        <div class="scale-chips-wrap">
+                            <button type="button" class="scale-chip active" id="chip-small" onclick="selectScale(35000, this)">
+                                <span>✦ Малый</span> <strong>35 000 / мес</strong>
+                            </button>
+                            <button type="button" class="scale-chip" id="chip-medium" onclick="selectScale(45000, this)">
+                                <span>✦ Средний</span> <strong>45 000 / мес</strong>
+                            </button>
+                            <button type="button" class="scale-chip" id="chip-large" onclick="selectScale(55000, this)">
+                                <span>✦ Крупный</span> <strong>55 000 / мес</strong>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
-                <!-- БЛОК ВЫБОРА МАСШТАБА И АВТОРАСЧЕТА СУММЫ СДЕЛКИ -->
-                <div style="background: var(--panel-soft); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 6px; padding: 16px 20px; margin-top: 14px; margin-bottom: 14px;">
-                    <label style="color: var(--gold-light); font-size: 11.5px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 8px;">
-                        Масштаб предприятия (базовая ставка за 1 месяц)
-                    </label>
-                    <div class="scale-chips-wrap" style="margin-bottom: 14px;">
-                        <button type="button" class="scale-chip active" id="chip-small" onclick="selectScaleChip(35000, this)">
-                            <span>Малый</span> <strong>35 000 / мес</strong>
-                        </button>
-                        <button type="button" class="scale-chip" id="chip-medium" onclick="selectScaleChip(45000, this)">
-                            <span>Средний</span> <strong>45 000 / мес</strong>
-                        </button>
-                        <button type="button" class="scale-chip" id="chip-large" onclick="selectScaleChip(55000, this)">
-                            <span>Крупный</span> <strong>55 000 / мес</strong>
-                        </button>
-                    </div>
+                <!-- БЛОК РАСЧЁТА СУММЫ, ПЛАТЕЖА И СРОКА -->
+                <div style="background: var(--panel-soft); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 6px; padding: 20px 22px; margin-top: 16px; margin-bottom: 16px;">
 
-                    <div class="form-group">
-                        <label for="dealAmount" style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px;">
-                            <span>Общая сумма сделки (за весь срок), аббаси</span>
-                            <span id="dealCalcFormulaNote" style="font-size: 12px; color: var(--gold-light); font-weight: normal; font-style: italic;">
-                                Расчёт: 35 000 × 1 мес. = 35 000 аббаси
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px;">
+
+                        <!-- 1. Общая сумма сделки -->
+                        <div class="form-group">
+                            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                                <label for="dealAmount">1. Общая сумма сделки (кратна ставке)</label>
+                            </div>
+                            <div style="display: flex; gap: 6px;">
+                                <input type="number" id="dealAmount" class="calc-input" value="175000" step="35000" oninput="onDealAmountChange()" style="border-color: var(--gold); font-weight: bold; color: var(--gold-light);">
+                                <button type="button" class="back-btn" onclick="stepDealAmount(-1)" style="padding: 0 12px; font-size: 14px; min-width: 36px; justify-content: center;" title="Уменьшить на 1 базовую ставку">−</button>
+                                <button type="button" class="back-btn" onclick="stepDealAmount(1)" style="padding: 0 12px; font-size: 14px; min-width: 36px; justify-content: center;" title="Увеличить на 1 базовую ставку">+</button>
+                            </div>
+                            <span id="dealAmountQuotaNote" style="font-size: 11px; color: var(--gold-soft); margin-top: 2px;">
+                                Кратность: 5 квот по 35 000 аббаси
                             </span>
-                        </label>
-                        <input type="number" id="dealAmount" class="calc-input" value="35000" step="1000" oninput="onDealAmountManualInput()">
+                        </div>
+
+                        <!-- 2. Ежемесячный платеж (с возможностью дробления) -->
+                        <div class="form-group">
+                            <label for="dealMonthlyPayment">2. Ежемесячный платёж</label>
+                            <input type="number" id="dealMonthlyPayment" class="calc-input" value="35000" step="1000" oninput="onMonthlyPaymentChange()">
+                            <span id="dealSplitFractionNote" style="font-size: 11px; color: var(--gold-soft); margin-top: 2px;">
+                                Доля: полная ставка (1/1)
+                            </span>
+                        </div>
+
+                        <!-- 3. Срок сделки (в месяцах) -->
+                        <div class="form-group">
+                            <label for="dealMonths">3. Срок сделки (в месяцах)</label>
+                            <input type="number" id="dealMonths" class="calc-input" value="5" min="1" oninput="onDealMonthsDirectChange()">
+                            <span id="dealMonthsFormulaNote" style="font-size: 11px; color: var(--gold-soft); margin-top: 2px;">
+                                175 000 : 35 000 = 5 мес.
+                            </span>
+                        </div>
                     </div>
 
-                    <p style="margin: 8px 0 0; font-size: 12px; color: var(--muted); line-height: 1.5; font-style: italic;">
-                        ℹ Сумма определяется базовой разовой ставкой масштаба (35k / 45k / 55k), умноженной на число месяцев. Кликните на масштаб для автоматического расчёта или введите скорректированную сумму вручную.
-                    </p>
+
+
+                    <!-- Плашка формулы и валидации -->
+                    <div id="calcStatusBanner" style="background: rgba(10, 11, 14, 0.8); border: 1px solid var(--line); border-radius: 4px; padding: 12px 16px; margin-top: 14px; font-size: 13px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+                        <span id="calcStatusText" style="color: var(--success); font-weight: bold;">
+                            ✔ Расчёт: 175 000 (сумма сделки) : 35 000 (ежемесячный платёж) = 5 месяцев
+                        </span>
+                        <span id="calcStatusPerMonth" style="color: var(--gold-light); font-size: 12px; font-style: italic;">
+                            Ежемесячно: 35 000 аббаси / мес.
+                        </span>
+                    </div>
+
+                    <!-- Памятка по правилам расчета -->
+                    <div class="box-note" style="margin-top: 14px; margin-bottom: 0; font-size: 12.5px; line-height: 1.6; border-left: 3px solid var(--gold); background: rgba(212, 175, 55, 0.05); padding: 12px 16px;">
+                        <strong style="color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.8px;">✦ Правила расчёта сделки:</strong><br>
+                        • <strong>Сумма сделки</strong> должна быть кратной <strong>35.000</strong> для малого, <strong>45.000</strong> для среднего, <strong>55.000</strong> для крупного бизнесов.<br>
+                        <em>Например: 175.000 (сумма сделки) : 35.000 (ежемесячный платеж) = 5 (месяцев).</em><br><br>
+                        • <strong>Ежемесячный платеж</strong> также можно раздробить, если вы хотите увеличить срок сделки, но не повышать сумму сделки. В таком случае 35.000, 45.000 или 55.000 должны <strong>делиться нацело</strong>.<br>
+                        <em>Например: 175.000 (сумма сделки) : 8.750 (это 1/4 часть от 35.000) = 20 (месяцев).</em>
+                    </div>
                 </div>
 
                 <!-- БЛОК КАЛЕНДАРЯ -->
@@ -1564,43 +1603,150 @@
         return { startAbs, endAbs, startStr: formatDualDateFromAbs(startAbs), endStr: endDateStr };
     }
 
-    // --- ИНТЕРАКТИВНЫЙ ВЫБОР МАСШТАБА И АВТОРАСЧЕТ СУММЫ СДЕЛКИ ---
-    let currentScaleRate = 35000; // по умолчанию малый бизнес
+                // --- ЛОГИКА РАСЧЁТА СДЕЛКИ (КРАТНОСТЬ И ДРОБЛЕНИЕ ПЛАТЕЖА) ---
+    let currentBaseRate = 35000; // базовая ставка: 35 000 / 45 000 / 55 000
 
-    function selectScaleChip(rate, btn) {
-        currentScaleRate = rate;
+    function selectScale(rate, btn) {
+        currentBaseRate = rate;
         document.querySelectorAll('.scale-chip').forEach(c => c.classList.remove('active'));
         if (btn) btn.classList.add('active');
-        recalcDealTotalFromScale();
+
+        const dealAmountInput = document.getElementById('dealAmount');
+        dealAmountInput.step = rate;
+
+        // Если текущая сумма не кратна новому масштабу — приводим к ближайшей кратной сумме
+        let currentAmount = Number(dealAmountInput.value) || 0;
+        let quotas = Math.max(1, Math.round(currentAmount / rate));
+        dealAmountInput.value = quotas * rate;
+
+        // По умолчанию выставляем полный базовый платёж нового масштаба
+        const paymentInput = document.getElementById('dealMonthlyPayment');
+        paymentInput.value = rate;
+
+        const months = Math.max(1, Math.round(Number(dealAmountInput.value) / rate));
+        document.getElementById('dealMonths').value = months;
+
+        updateDealCalcUI();
     }
 
-    function onDealMonthsChange() {
-        updateDealEndDate();
-        recalcDealTotalFromScale();
+    function stepDealAmount(dir) {
+        const input = document.getElementById('dealAmount');
+        let val = Number(input.value) || 0;
+        val += dir * currentBaseRate;
+        if (val < currentBaseRate) val = currentBaseRate;
+        input.value = val;
+        onDealAmountChange();
     }
 
-    function recalcDealTotalFromScale() {
+    function onDealAmountChange() {
+        const amount = Math.max(0, Number(document.getElementById('dealAmount').value) || 0);
+        const payment = Math.max(1, Number(document.getElementById('dealMonthlyPayment').value) || currentBaseRate);
+
+        const months = Math.max(1, Math.round(amount / payment));
+        document.getElementById('dealMonths').value = months;
+
+        updateDealCalcUI();
+    }
+
+    function onMonthlyPaymentChange() {
+        const amount = Math.max(0, Number(document.getElementById('dealAmount').value) || 0);
+        const payment = Math.max(1, Number(document.getElementById('dealMonthlyPayment').value) || currentBaseRate);
+
+        const months = Math.max(1, Math.round(amount / payment));
+        document.getElementById('dealMonths').value = months;
+
+        updateDealCalcUI();
+    }
+
+    function onDealMonthsDirectChange() {
+        const amount = Math.max(0, Number(document.getElementById('dealAmount').value) || 0);
         const months = Math.max(1, parseInt(document.getElementById('dealMonths').value, 10) || 1);
-        if (currentScaleRate > 0) {
-            const total = currentScaleRate * months;
-            document.getElementById('dealAmount').value = total;
-            const fmt = (n) => new Intl.NumberFormat('ru-RU').format(n);
-            const formulaNote = document.getElementById('dealCalcFormulaNote');
-            if (formulaNote) {
-                formulaNote.textContent = `Расчёт: ${fmt(currentScaleRate)} × ${months} мес. = ${fmt(total)} аббаси`;
+
+        const payment = Math.round(amount / months);
+        document.getElementById('dealMonthlyPayment').value = payment;
+
+        updateDealCalcUI();
+    }
+
+    function onDealTypeSelect(type) {
+        selectCustomOption2('dealTypeWrap', type, type);
+        const monthsInput = document.getElementById('dealMonths');
+        if (type === 'Единоразовая') {
+            document.getElementById('dealAmount').value = currentBaseRate;
+            document.getElementById('dealMonthlyPayment').value = currentBaseRate;
+            monthsInput.value = 1;
+            monthsInput.min = 1;
+            monthsInput.max = 1;
+        } else {
+            monthsInput.removeAttribute('max');
+            if (parseInt(monthsInput.value, 10) < 1) monthsInput.value = 1;
+        }
+        updateDealCalcUI();
+    }
+
+    function updateDealCalcUI() {
+        const amount = Math.max(0, Number(document.getElementById('dealAmount').value) || 0);
+        const payment = Math.max(1, Number(document.getElementById('dealMonthlyPayment').value) || currentBaseRate);
+        const months = Math.max(1, parseInt(document.getElementById('dealMonths').value, 10) || 1);
+
+        const fmt = (n) => new Intl.NumberFormat('ru-RU').format(n);
+
+        // 1. Проверка кратности общей суммы сделки базовой ставке (35k / 45k / 55k)
+        const isAmountMultiple = (amount > 0 && amount % currentBaseRate === 0);
+        const quotas = (amount / currentBaseRate).toFixed(1).replace('.0', '');
+        const quotaNote = document.getElementById('dealAmountQuotaNote');
+        if (quotaNote) {
+            if (isAmountMultiple) {
+                quotaNote.innerHTML = `Кратность: <strong>${quotas}</strong> базовых квот по ${fmt(currentBaseRate)} аббаси`;
+                quotaNote.style.color = 'var(--gold-soft)';
+            } else {
+                const nearest = Math.max(currentBaseRate, Math.round(amount / currentBaseRate) * currentBaseRate);
+                quotaNote.innerHTML = `⚠ Не кратно ставке! Должно делиться на ${fmt(currentBaseRate)} (ближайшая: ${fmt(nearest)})`;
+                quotaNote.style.color = 'var(--danger)';
             }
         }
-    }
 
-    function onDealAmountManualInput() {
-        const formulaNote = document.getElementById('dealCalcFormulaNote');
-        const months = Math.max(1, parseInt(document.getElementById('dealMonths').value, 10) || 1);
-        const total = Number(document.getElementById('dealAmount').value) || 0;
-        const perMonth = Math.round(total / months);
-        const fmt = (n) => new Intl.NumberFormat('ru-RU').format(n);
-        if (formulaNote) {
-            formulaNote.textContent = `Вручную: ${fmt(total)} (~${fmt(perMonth)} / мес. на ${months} мес.)`;
+        // 2. Проверка: делится ли базовая ставка нацело на ежемесячный платёж
+        const isDivisible = (currentBaseRate % payment === 0);
+        const splitFraction = (currentBaseRate / payment).toFixed(1).replace('.0', '');
+        const splitNote = document.getElementById('dealSplitFractionNote');
+        if (splitNote) {
+            if (payment === currentBaseRate) {
+                splitNote.innerHTML = `Доля: полная базовая ставка (1/1)`;
+                splitNote.style.color = 'var(--gold-soft)';
+            } else if (isDivisible) {
+                splitNote.innerHTML = `✔ Дробление: <strong>1/${splitFraction}</strong> часть от ${fmt(currentBaseRate)} аббаси`;
+                splitNote.style.color = 'var(--success)';
+            } else {
+                splitNote.innerHTML = `⚠ Базовая ставка (${fmt(currentBaseRate)}) не делится нацело на ${fmt(payment)} аббаси!`;
+                splitNote.style.color = 'var(--danger)';
+            }
         }
+
+        // 3. Формула срока сделки
+        const formulaNote = document.getElementById('dealMonthsFormulaNote');
+        if (formulaNote) {
+            formulaNote.textContent = `${fmt(amount)} : ${fmt(payment)} = ${months} мес.`;
+        }
+
+        // 4. Главный статус-баннер расчёта
+        const bannerText = document.getElementById('calcStatusText');
+        const bannerPerMonth = document.getElementById('calcStatusPerMonth');
+        if (bannerText && bannerPerMonth) {
+            if (!isAmountMultiple) {
+                bannerText.innerHTML = `⚠ Сумма сделки (${fmt(amount)}) должна быть кратной базовой ставке (${fmt(currentBaseRate)})!`;
+                bannerText.style.color = 'var(--danger)';
+            } else if (!isDivisible) {
+                bannerText.innerHTML = `⚠ Базовая ставка (${fmt(currentBaseRate)}) должна делиться нацело на ежемесячный платёж (${fmt(payment)})!`;
+                bannerText.style.color = 'var(--danger)';
+            } else {
+                bannerText.innerHTML = `✔ Расчёт: ${fmt(amount)} (сумма сделки) : ${fmt(payment)} (ежемесячный платёж) = ${months} месяцев`;
+                bannerText.style.color = 'var(--success)';
+            }
+            bannerPerMonth.textContent = `Ежемесячно: ${fmt(payment)} аббаси / мес.`;
+        }
+
+        updateDealEndDate();
     }
 
     // ИНИЦИАЛИЗАЦИЯ СПИСКОВ МЕСЯЦЕВ
@@ -1645,7 +1791,7 @@
         
         const totalAmount = Number(document.getElementById('dealAmount').value) || 0; 
         const months = Number(document.getElementById('dealMonths').value) || 1;
-        const monthlyAmount = Math.round(totalAmount / months);
+        const monthlyAmount = Number(document.getElementById('dealMonthlyPayment').value) || Math.round(totalAmount / months);
         
         if (!buyer || !seller || totalAmount <= 0) {
             statusMsg.style.display = 'block';
@@ -1675,32 +1821,41 @@
         }
         statusMsg.style.display = 'none';
 
-        try {
+                try {
+            // Отправляем как text/plain, чтобы избежать префлайт-блокировки CORS браузером
             const res = await fetch(BIZ_WEBHOOK_URL, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: JSON.stringify(payload) 
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
             });
-            
-            const data = await res.json();
-            
-            if (data.status === 'success' || !data.status) {
+
+            let data = null;
+            try {
+                data = await res.json();
+            } catch (jsonErr) {
+                // Если Google перенаправил ответ или вернул текст
+                data = { status: 'success' };
+            }
+
+            if (!data || data.status === 'success' || data.status !== 'error') {
                 statusMsg.style.display = 'block';
                 statusMsg.style.color = 'var(--success)';
                 statusMsg.textContent = '✅ Заявка успешно отправлена в торговую палату!';
-                
+
                 document.getElementById('dealBuyer').value = '';
                 document.getElementById('dealSeller').value = '';
+                document.getElementById('dealAmount').value = currentBaseRate;
+                document.getElementById('dealMonthlyPayment').value = currentBaseRate;
                 document.getElementById('dealMonths').value = '1';
-                recalcDealTotalFromScale();
+                                updateDealCalcUI();
             } else {
-                throw new Error(data.message || 'Ошибка сервера');
+                throw new Error(data.message || 'Ошибка скрипта таблицы');
             }
         } catch (err) {
-            console.error(err);
+            console.error('Ошибка отправки сделки:', err);
             statusMsg.style.display = 'block';
             statusMsg.style.color = 'var(--danger)';
-            statusMsg.textContent = '❌ Ошибка отправки. Проверьте соединение или настройки скрипта.';
+            statusMsg.textContent = '❌ Ошибка отправки: ' + (err.message || 'Проверьте настройки скрипта.');
         } finally {
             if (btn) {
                 btn.disabled = false;
@@ -1714,8 +1869,7 @@
         loadEnterpriseRegistry();
         calculateProfit();
         initDealMonthDropdowns();
-        updateDealEndDate();
-        recalcDealTotalFromScale();
+                updateDealCalcUI();
     });
 
     // Эффект «пуньк» при клике
