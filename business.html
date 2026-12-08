@@ -184,6 +184,7 @@
     font-weight: bold;
     transition: all 0.3s ease;
     box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    cursor: pointer;
   }
 
   .back-btn:hover {
@@ -240,10 +241,10 @@
     line-height: 1.65;
   }
 
-  /* ТРИПТИХ ПЕРЕКЛЮЧАТЕЛЕЙ */
+  /* ПЕРЕКЛЮЧАТЕЛИ */
   .biz-mode-tabs {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 12px;
     margin-bottom: 26px;
   }
@@ -441,7 +442,7 @@
   .biz-table tr:last-child td { border-bottom: none; }
   .biz-table tr:hover td { background: rgba(212, 175, 55, 0.05); }
 
-  /* КАЛЬКУЛЯТОР */
+  /* КАЛЬКУЛЯТОР И ФОРМА */
   .calc-card-container {
     width: 100%;
     background: linear-gradient(150deg, rgba(24, 24, 28, 0.98), rgba(13, 13, 16, 0.99));
@@ -630,6 +631,64 @@
     padding-left: 10px;
   }
 
+  /* ЧИПЫ ВЫБОРА МАСШТАБА В ЗАЯВКЕ НА СДЕЛКУ */
+  .scale-chips-wrap {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .scale-chip {
+    flex: 1;
+    min-width: 140px;
+    padding: 10px 14px;
+    background: var(--panel-dark);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: var(--muted);
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    outline: none;
+  }
+
+  .scale-chip span {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text);
+  }
+
+  .scale-chip strong {
+    font-size: 12.5px;
+    color: var(--gold-soft);
+  }
+
+  .scale-chip:hover {
+    border-color: var(--gold);
+    color: var(--gold-light);
+    background: rgba(212, 175, 55, 0.12);
+    transform: translateY(-1px);
+  }
+
+  .scale-chip.active {
+    background: linear-gradient(180deg, #dfbc4c 0%, #caa030 100%) !important;
+    border: 1px solid #fbe8a6 !important;
+    color: #171108 !important;
+    box-shadow: 0 4px 18px rgba(212, 175, 55, 0.35) !important;
+  }
+
+  .scale-chip.active span,
+  .scale-chip.active strong {
+    color: #171108 !important;
+    font-weight: bold;
+  }
+
   /* РЕЕСТР ПРЕДПРИЯТИЙ (3 В РЯД) */
   .registry-container {
     display: grid;
@@ -768,15 +827,79 @@
   .deal-date { font-weight: normal; color: var(--muted); font-size: 11px; margin-left: 4px; display: inline-block; }
   .deal-empty { font-size: 12px; color: var(--muted); font-style: italic; padding: 4px 0; }
 
+  /* КАЛЕНДАРЬ */
+  .cal-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .cal-tab {
+    flex: 1;
+    background: var(--panel-dark);
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .cal-tab.active {
+    background: linear-gradient(90deg, #b89947, #d4af37, #b89947);
+    color: #121008;
+    border-color: var(--gold-light);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+  }
+
+  .date-grid {
+    display: grid;
+    grid-template-columns: 1fr 160px;
+    gap: 14px;
+  }
+
+  /* Ссылка на таблицу */
+  .sheet-link-btn {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 15px auto 0;
+    padding: 12px;
+    text-align: center;
+    text-decoration: none;
+    background: var(--panel-dark);
+    color: var(--gold-light);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  }
+
+  .sheet-link-btn:hover {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.15);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    color: #fff;
+  }
+
   @media (max-width: 1050px) { .registry-container { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 800px) {
     .biz-mode-tabs { grid-template-columns: 1fr; gap: 10px; }
     .registry-container { grid-template-columns: 1fr; }
     .calc-grid { grid-template-columns: 1fr; }
     .calc-card-container { padding: 24px 18px; }
+    .date-grid { grid-template-columns: 1fr; }
   }
 
-  /* ====== МОБИЛЬНАЯ АДАПТАЦИЯ ШАПКИ (ИЗ ПЕРВОГО ФАЙЛА) ====== */
+  /* ====== МОБИЛЬНАЯ АДАПТАЦИЯ ШАПКИ ====== */
   @media (max-width: 768px) {
     .site-header {
       padding: 12px 10px;
@@ -838,7 +961,7 @@
             </p>
         </header>
 
-        <!-- ТРИПТИХ ПЕРЕКЛЮЧАТЕЛЕЙ -->
+        <!-- ПЕРЕКЛЮЧАТЕЛИ -->
         <div class="biz-mode-tabs">
             <button type="button" class="biz-tab-btn active" onclick="switchBizSection('rules', this)">
                 <span>1. Правила торговли</span>
@@ -848,6 +971,9 @@
             </button>
             <button type="button" class="biz-tab-btn" onclick="switchBizSection('registry', this)">
                 <span>3. Действующий бизнес</span>
+            </button>
+            <button type="button" class="biz-tab-btn" onclick="switchBizSection('deal', this)">
+                <span>4. Заявка на сделку</span>
             </button>
         </div>
 
@@ -861,7 +987,7 @@
                     <p>1.2. Сделки подразделяются на два типа:</p>
                     <ul class="biz-list">
                         <li><strong>Единоразовая сделка</strong> — разовая поставка товаров сроком на 1 месяц или менее, но не дольше. Полученная прибыль вносится в казну <strong>отдельной графой</strong> и расходуется по мере использования средств. Единоразовые сделки с нпс персонажами/племенами/кланами и т.д. нельзя заключать чаще 1 раза в один игровой год (12 месяцев) с теми, с кем уже была заключена сделка. С игровыми персонажами/племенами/кланами и т.д. срок сделок неограничен.</li>
-                        <li><strong>Постоянная сделка</strong> — сделка на регулярные поставки. Доход от такой сделки <strong>навсегда прибавляется к казне</strong> семьи, племени или владельца, пока сделка не будет официально расторгнута. Спустя один игровой год (12 месяцев) от заключения сделки состоится дайс 50/50 на расторжение сделки. Если дайс на расторжение положительный, то из казны вычитаются 20% от чистой прибыли этой сделки.</li>
+                        <li><strong>Долгосрочная сделка</strong> — сделка на регулярные поставки. Доход от такой сделки <strong>навсегда прибавляется к казне</strong> семьи, племени или владельца, пока сделка не будет официально расторгнута. Спустя один игровой год (12 месяцев) от заключения сделки состоится дайс 50/50 на расторжение сделки. Если дайс на расторжение положительный, то из казны вычитаются 20% от чистой прибыли этой сделки.</li>
                     </ul>
 
                     <div style="margin: 16px 0;">
@@ -870,20 +996,88 @@
                         </p>
                         <ul class="biz-list">
                             <li>Постоянной сделкой считается сделка, заключенная сроком более чем на 1 месяц (без перерывов).</li>
-                            <li>В таком случае сумма единоразовой сделки умножается на количество месяцев сделки.</li>
+                            <li>В таком случае сумма единоразовой сделки (35.000 для малого, 45.000 для среднего, 55.000 для крупного) умножается на количество месяцев сделки.</li>
                             <li>Чистая прибыль высчитывается согласно пункту 3.</li>
-                            <li>При завершении сделки из казны обеих сторон навсегда вычитается 20% от чистой прибыли этой сделки.</li>
+                            <li>Несмотря на то, что сделка может быть долгосрочной, все расчеты производятся сразу и добавляются или вычитаются из казны продавца и покупателя в месяц заключения сделки. В игре срок сделки продолжает действовать на установленный сторонами срок и заключить повторную сделку до окончания действующей нельзя</li>
+                            <li>Поскольку ранее при завершении сделки из казны продавца навсегда вычиталось 20% от чистой прибыли этой сделки, а покупателю возвращалось 80% от суммы сделки, теперь это все расчеты производятся моментально в месяц заключения сделки.</li>
                         </ul>
+
+                        <!-- ПРИМЕР РАСЧЕТА СДЕЛКИ -->
+                        <h3>Пример моментального расчёта долгосрочной сделки</h3>
+                        <p>Сделка заключена на <strong>4 месяца</strong> с общей суммой <strong>180 000 аббаси</strong> (45 000 в месяц). Покупатель — Фарид, Продавец — Туре.</p>
+
+                        <div class="table-box">
+                            <table class="biz-table">
+                                <thead>
+                                    <tr>
+                                        <th>Персонаж / Статья</th>
+                                        <th>Было в казне</th>
+                                        <th>Расчёт за всю сделку (4 мес.)</th>
+                                        <th>Итог за 1 раз</th>
+                                        <th>Стало в казне</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Фарид (Покупатель)</strong></td>
+                                        <td>200 000</td>
+                                        <td>−180 000 (оплата) + 144 000 (возврат 80%)</td>
+                                        <td><span style="color:var(--danger);">-36 000</span></td>
+                                        <td>144 000</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Туре (Продавец)</strong></td>
+                                        <td>600 000</td>
+                                        <td>90 000 (чистая прибыль) × 80%</td>
+                                        <td><span style="color:var(--success);">+72 000</span></td>
+                                        <td>672 000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Казна Сефевидов</td>
+                                        <td>—</td>
+                                        <td>180 000 × 20%</td>
+                                        <td><span style="color:var(--success);">+36 000</span></td>
+                                        <td>—</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Расходы (вывод из игры)</td>
+                                        <td>—</td>
+                                        <td>180 000 × 20%</td>
+                                        <td>36 000 (сгорает)</td>
+                                        <td>—</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Казна племени</td>
+                                        <td>—</td>
+                                        <td>160 000 × 10%</td>
+                                        <td><span style="color:var(--success);">+18 000</span></td>
+                                        <td>—</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="box-note">
+                            <strong>Пояснение к таблице:</strong><br>
+                            • <strong>Фарид</strong> платит 180 000 и сразу получает возврат 80% (144 000). Итоговая потеря для его казны — 36 000.<br>
+                            • <strong>Туре</strong> получает чистыми 90 000, но сразу выплачивает 20% от этой суммы (18 000) в качестве завершающего налога. Итоговая прибавка к его казне — 72 000.<br>
+                            • Все транзакции (налоги, возвраты, выплаты) производятся <strong>единоразово в момент заключения сделки</strong>.
+                        </div>
                     </div>
 
-                    <div class="box-note">
-                        <strong>Важно: открытие и размещение бизнеса</strong><br><br>
-                        • Открыть свой бизнес можно с <strong>18 лет</strong>, получив официальное позволение на выкуп земли и строительство на ней производства, торгового помещения или иной необходимой инфраструктуры.<br><br>
-                        • <strong>Покупка земли обязательна для любого бизнеса.</strong> Бизнес не может существовать без приобретённого земельного участка — вне зависимости от его масштаба, вида товара, способа торговли или места производства.<br><br>
-                        • Это правило распространяется в том числе на торговлю товарами, привезёнными из-за границы. Даже если владелец не производит товар самостоятельно, а занимается исключительно перевозкой и перепродажей, он обязан иметь землю для размещения построенных складов, караван-сарая, торгового двора, лавки, конюшен, мастерской или иных помещений.<br><br>
-                        • Привезённые товары должны иметь место для временного хранения, проверки, охраны, сортировки и дальнейшей отправки покупателю. Земля и расположенные на ней помещения считаются материальной основой любого предприятия.<br><br>
-                        • <strong>Первоначальный взнос.</strong> Для официального запуска и регистрации дела необходимо разово внести <strong>30.000 аббаси</strong>. Эта сумма уходит в казну дивана (канцелярии) в качестве торговой пошлины за выдачу фирмана на право ведения промысла, а также покрывает начальные расходы на закупку оборудования, сырья, наём первых работников и обеспечение охраны. Взнос является безвозвратным и оплачивается единовременно при открытии каждого нового предприятия.<br><br>
-                        • <strong>Без приобретённой земли и оформленного места ведения торговли, а также внесенного первоначального взноса сделки от имени бизнеса не заключаются.</strong>
+                    <div class="box-note" style="background: rgba(22, 22, 26, 0.8); border-left: 3px solid var(--gold); padding: 18px 22px;">
+                        <strong style="display: block; margin-bottom: 12px; font-size: 15px; color: var(--gold-light); text-transform: uppercase; letter-spacing: 1px;">Важно: открытие и размещение бизнеса</strong>
+                        
+                        <p style="margin-bottom: 12px;"><strong>1. Возраст и позволение.</strong> Открыть свой бизнес можно с <strong>18 лет</strong>, получив официальное позволение на выкуп земли и строительство на ней производства, торгового помещения или иной необходимой инфраструктуры.</p>
+                        
+                        <p style="margin-bottom: 12px;"><strong>2. Обязательный выкуп земли.</strong> Покупка земли обязательна для любого бизнеса. Бизнес не может существовать без приобретённого земельного участка — вне зависимости от его масштаба, вида товара, способа торговли или места производства.</p>
+                        
+                        <p style="margin-bottom: 12px;"><strong>3. Импорт и перепродажа.</strong> Это правило распространяется в том числе на торговлю товарами, привезёнными из-за границы. Даже если владелец не производит товар самостоятельно, а занимается исключительно перевозкой и перепродажей, он обязан иметь землю для размещения складов, караван-сарая, торгового двора, лавки или иных помещений. Привезённые товары должны иметь место для временного хранения, проверки, охраны и сортировки.</p>
+                        
+                        <p style="margin-bottom: 12px;"><strong>4. Первоначальный взнос.</strong> Для официального запуска и регистрации дела необходимо разово внести <strong>30.000 аббаси</strong>. Эта сумма уходит в казну дивана в качестве торговой пошлины за выдачу фирмана, а также покрывает начальные расходы на оборудование, сырьё, работников и охрану. Взнос является безвозвратным и оплачивается единовременно при открытии каждого нового предприятия.</p>
+
+                        <div class="box-succ" style="margin-top: 16px; margin-bottom: 0; font-weight: bold; text-align: center;">
+                            Без приобретённой земли и оформленного места ведения торговли, а также внесенного первоначального взноса — сделки от имени бизнеса не заключаются.
+                        </div>
                     </div>
 
                     <p>1.3. Все бизнесы на старте считаются малыми.</p>
@@ -911,7 +1105,7 @@
                     <h3>Этап 1. Бросок на заключение сделки — d100</h3>
                     <ul class="biz-list">
                         <li><strong>Единоразовая сделка (шанс 50%):</strong> <span style="color:var(--success); font-weight:bold;">1–50 — успех</span> | <span style="color:var(--danger); font-weight:bold;">51–100 — отказ</span>.</li>
-                        <li><strong>Постоянная сделка (шанс 35%):</strong> <span style="color:var(--success); font-weight:bold;">1–35 — успех</span> | <span style="color:var(--danger); font-weight:bold;">36–100 — отказ</span>.</li>
+                        <li><strong>Долгосрочная сделка (шанс 35%):</strong> <span style="color:var(--success); font-weight:bold;">1–35 — успех</span> | <span style="color:var(--danger); font-weight:bold;">36–100 — отказ</span>.</li>
                     </ul>
 
                     <h3>Этап 2. Бросок на согласование итоговой суммы S — d10</h3>
@@ -965,7 +1159,7 @@
                 <div class="biz-statute-body">
                     <h3>Шаг 1. Действия игрока</h3>
                     <ul class="biz-list">
-                        <li>Выбирает тип сделки: единоразовая или постоянная.</li>
+                        <li>Выбирает тип сделки: единоразовая или долгосрочная.</li>
                         <li>Указывает контрагента: NPC-остан или NPC-персонажа.</li>
                         <li>Указывает желаемую сумму X.</li>
                     </ul>
@@ -994,7 +1188,7 @@
                         <li>Сумма записывается в казну <em>отдельной разовой графой</em> и списывается по мере трат.</li>
                     </ul>
 
-                    <h3>Вариант Б. Постоянная сделка — X = 100 000 аббаси</h3>
+                    <h3>Вариант Б. Долгосрочная сделка — X = 100 000 аббаси</h3>
                     <ul class="biz-list">
                         <li>d100 = 14 — успех; d10 = 4 — 80%.</li>
                         <li>S = 80 000 аббаси.</li>
@@ -1129,6 +1323,12 @@
                         <span class="calc-value-text" id="valNetProfit">20 000 аббаси</span>
                     </div>
                 </div>
+
+                <div style="text-align: center; margin-top: 20px;">
+                    <button type="button" onclick="copyCalcResult(event)" class="back-btn" style="justify-content: center; width: 100%; max-width: 300px; margin: 0 auto; border-color: var(--gold);">
+                        Скопировать результат
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -1143,12 +1343,525 @@
             </div>
         </div>
 
+        <!-- =========================================================
+             ВКЛАДКА 4: ЗАЯВКА НА СДЕЛКУ
+             ========================================================= -->
+        <div class="biz-view-section" id="sec-deal">
+            <div class="calc-card-container">
+                <header class="calc-header">
+                    <p class="calc-kicker">✦ Торговая Палата ✦</p>
+                    <h2 class="calc-title">Заявка на сделку</h2>
+                    <p class="calc-desc">Заполните данные для регистрации сделки в государственной таблице</p>
+                </header>
+
+                <div class="calc-grid">
+                    <!-- Блок Покупателя -->
+                    <div class="form-group" style="border-right: 1px solid var(--line-soft); padding-right: 15px;">
+                        <label style="color: var(--gold-light); font-size: 14px; margin-bottom: 8px;">ПОКУПАТЕЛЬ (Кто платит)</label>
+                        <label style="margin-top: 10px;">Имя персонажа-покупателя</label>
+                        <input type="text" id="dealBuyer" class="calc-input" placeholder="Например: Фарид">
+                    </div>
+
+                    <!-- Блок Продавца -->
+                    <div class="form-group">
+                        <label style="color: var(--gold-light); font-size: 14px; margin-bottom: 8px;">ПРОДАВЕЦ (Владелец бизнеса)</label>
+                        <label style="margin-top: 10px;">Имя персонажа-продавца</label>
+                        <input type="text" id="dealSeller" class="calc-input" placeholder="Например: Туре">
+                    </div>
+                </div>
+
+                <div class="calc-grid" style="margin-top: 10px;">
+                    <div class="form-group">
+                        <label>Тип сделки</label>
+                        <div class="custom-select-wrap" id="dealTypeWrap">
+                            <div class="custom-select-box" onclick="toggleCustomSelect('dealTypeWrap')">
+                                <span id="dealTypeVal" data-value="Долгосрочная">Долгосрочная</span>
+                                <span style="font-size:10px; color:var(--gold);">▼</span>
+                            </div>
+                            <div class="custom-select-dropdown">
+                                <div class="custom-select-option" onclick="selectCustomOption2('dealTypeWrap', 'Единоразовая', 'Единоразовая')">Единоразовая</div>
+                                <div class="custom-select-option" onclick="selectCustomOption2('dealTypeWrap', 'Долгосрочная', 'Долгосрочная')">Долгосрочная</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Срок действия (в месяцах)</label>
+                        <input type="number" id="dealMonths" class="calc-input" value="1" min="1" oninput="onDealMonthsChange()">
+                    </div>
+                </div>
+
+                <!-- БЛОК ВЫБОРА МАСШТАБА И АВТОРАСЧЕТА СУММЫ СДЕЛКИ -->
+                <div style="background: var(--panel-soft); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 6px; padding: 16px 20px; margin-top: 14px; margin-bottom: 14px;">
+                    <label style="color: var(--gold-light); font-size: 11.5px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 8px;">
+                        Масштаб предприятия (базовая ставка за 1 месяц)
+                    </label>
+                    <div class="scale-chips-wrap" style="margin-bottom: 14px;">
+                        <button type="button" class="scale-chip active" id="chip-small" onclick="selectScaleChip(35000, this)">
+                            <span>Малый</span> <strong>35 000 / мес</strong>
+                        </button>
+                        <button type="button" class="scale-chip" id="chip-medium" onclick="selectScaleChip(45000, this)">
+                            <span>Средний</span> <strong>45 000 / мес</strong>
+                        </button>
+                        <button type="button" class="scale-chip" id="chip-large" onclick="selectScaleChip(55000, this)">
+                            <span>Крупный</span> <strong>55 000 / мес</strong>
+                        </button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dealAmount" style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px;">
+                            <span>Общая сумма сделки (за весь срок), аббаси</span>
+                            <span id="dealCalcFormulaNote" style="font-size: 12px; color: var(--gold-light); font-weight: normal; font-style: italic;">
+                                Расчёт: 35 000 × 1 мес. = 35 000 аббаси
+                            </span>
+                        </label>
+                        <input type="number" id="dealAmount" class="calc-input" value="35000" step="1000" oninput="onDealAmountManualInput()">
+                    </div>
+
+                    <p style="margin: 8px 0 0; font-size: 12px; color: var(--muted); line-height: 1.5; font-style: italic;">
+                        ℹ Сумма определяется базовой разовой ставкой масштаба (35k / 45k / 55k), умноженной на число месяцев. Кликните на масштаб для автоматического расчёта или введите скорректированную сумму вручную.
+                    </p>
+                </div>
+
+                <!-- БЛОК КАЛЕНДАРЯ -->
+                <div style="background: var(--panel-soft); border: 1px solid var(--line); border-radius: 4px; padding: 18px 22px; margin-top: 20px; margin-bottom: 20px;">
+                    <label class="field-label" style="color: var(--gold-light); font-size: 12.5px; font-weight: bold; margin-bottom: 6px; letter-spacing: 1px; text-transform: uppercase; display: block;">Дата начала сделки (месяц, год)</label>
+                    
+                    <div class="cal-tabs">
+                        <button type="button" class="cal-tab active" id="tabGreg" onclick="setDealCalMode('greg')">Григорианский календарь</button>
+                        <button type="button" class="cal-tab" id="tabIran" onclick="setDealCalMode('iran')">Иранский календарь</button>
+                    </div>
+
+                    <!-- Григорианский -->
+                    <div class="date-grid" id="gregInputs">
+                        <div class="custom-select-wrap" id="monthGregWrap">
+                            <div class="custom-select-box" onclick="toggleCustomSelect('monthGregWrap')">
+                                <span id="monthGregVal" data-value="2">Март</span>
+                                <span style="font-size:10px; color:var(--gold);">▼</span>
+                            </div>
+                            <div class="custom-select-dropdown" id="monthGregDropdown"></div>
+                        </div>
+                        <input type="number" id="yearGreg" class="calc-input" value="1645" min="1500" max="1900" oninput="updateDealEndDate()" style="padding: 12px 16px;">
+                    </div>
+
+                    <!-- Иранский -->
+                    <div class="date-grid" id="iranInputs" style="display: none;">
+                        <div class="custom-select-wrap" id="monthIranWrap">
+                            <div class="custom-select-box" onclick="toggleCustomSelect('monthIranWrap')">
+                                <span id="monthIranVal" data-value="0">Фарвардин</span>
+                                <span style="font-size:10px; color:var(--gold);">▼</span>
+                            </div>
+                            <div class="custom-select-dropdown" id="monthIranDropdown"></div>
+                        </div>
+                        <input type="number" id="yearIran" class="calc-input" value="1024" min="900" max="1300" oninput="updateDealEndDate()" style="padding: 12px 16px;">
+                    </div>
+
+                    <div class="date-preview" id="startPreview" style="margin-top: 10px; font-size: 13px; color: var(--gold-light); font-style: italic;"></div>
+                    
+                    <!-- ИТОГОВАЯ ДАТА ОКОНЧАНИЯ -->
+                    <div id="endPreview" style="margin-top: 12px; font-size: 14px; color: var(--gold-light); font-weight: bold; border-top: 1px dashed var(--gold); padding-top: 10px; display: none;">
+                        Дата окончания: <span id="endDateText" style="color: var(--success);"></span>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 25px;">
+                    <button type="button" onclick="submitDealRequest(event)" class="back-btn" style="justify-content: center; width: 100%; max-width: 400px; margin: 0 auto; background: var(--gold); color: #171108; border-color: var(--gold-light); font-size: 14px; padding: 12px;">
+                        Отправить заявку в Диван
+                    </button>
+                    <p id="dealStatusMsg" style="margin-top: 15px; font-weight: bold; font-size: 14px; display: none;"></p>
+                </div>
+
+                <!-- Кнопка перехода к реестру -->
+                <a href="https://docs.google.com/spreadsheets/d/1uaCgVVpWwJtPelY6Hl1JE173kGJ7K_OLsRM3heP88I4/edit?gid=705843258#gid=705843258" target="_blank" rel="noopener noreferrer" class="sheet-link-btn">
+                    Смотреть реестр дивана
+                </a>
+            </div>
+        </div>
+
     </div>
 
 <script>
     // URL вашего Google Apps Script вебхука
     const BIZ_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwSANxVmfK1H4oVuk8OMLbSG15mirpbmXc4Wxl9pbn3Pq0PdTwLUyIcFwDCijkN9ICw8g/exec";
 
+    // --- ПЕРЕМЕННЫЕ КАЛЕНДАРЯ ---
+    const GREG_MONTHS = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+    const IRAN_MONTHS = ["Фарвардин", "Ордибехешт", "Хордад", "Тир", "Мордад", "Шахривар", "Мехр", "Абан", "Азар", "Дей", "Бахман", "Эсфанд"];
+    const MONTH_OFFSET = 7454;
+    let dealCalMode = 'greg';
+
+    function gregToAbsMonths(gYear, gMonth) { return gYear * 12 + gMonth; }
+    function iranToAbsMonths(iYear, iMonth) { return iYear * 12 + iMonth + MONTH_OFFSET; }
+
+    function formatDualDateFromAbs(absMonths) {
+        const gYear = Math.floor(absMonths / 12);
+        const gMonth = ((absMonths % 12) + 12) % 12;
+        const iranTotal = absMonths - MONTH_OFFSET;
+        const iYear = Math.floor(iranTotal / 12);
+        const iMonth = ((iranTotal % 12) + 12) % 12;
+        return `${GREG_MONTHS[gMonth]} ${gYear} года (${IRAN_MONTHS[iMonth]} ${iYear} года)`;
+    }
+
+    function getSelectedMonth(wrapId) {
+        return parseInt(document.getElementById(wrapId).querySelector('span').getAttribute('data-value'), 10) || 0;
+    }
+
+    function getCurrentStartAbsMonths() {
+        if (dealCalMode === 'greg') {
+            const m = getSelectedMonth('monthGregWrap');
+            const y = parseInt(document.getElementById('yearGreg').value, 10) || 1645;
+            return gregToAbsMonths(y, m);
+        } else {
+            const m = getSelectedMonth('monthIranWrap');
+            const y = parseInt(document.getElementById('yearIran').value, 10) || 1024;
+            return iranToAbsMonths(y, m);
+        }
+    }
+
+    function setDealCalMode(mode) {
+        const currentAbs = getCurrentStartAbsMonths();
+        dealCalMode = mode;
+        document.getElementById('tabGreg').classList.toggle('active', mode === 'greg');
+        document.getElementById('tabIran').classList.toggle('active', mode === 'iran');
+        document.getElementById('gregInputs').style.display = mode === 'greg' ? 'grid' : 'none';
+        document.getElementById('iranInputs').style.display = mode === 'iran' ? 'grid' : 'none';
+
+        const gYear = Math.floor(currentAbs / 12);
+        const gMonth = ((currentAbs % 12) + 12) % 12;
+        const iranTotal = currentAbs - MONTH_OFFSET;
+        const iYear = Math.floor(iranTotal / 12);
+        const iMonth = ((iranTotal % 12) + 12) % 12;
+
+        setSelectedMonthUI('monthGregWrap', gMonth, GREG_MONTHS[gMonth]);
+        document.getElementById('yearGreg').value = gYear;
+
+        setSelectedMonthUI('monthIranWrap', iMonth, IRAN_MONTHS[iMonth]);
+        document.getElementById('yearIran').value = iYear;
+
+        updateDealEndDate();
+    }
+
+    function setSelectedMonthUI(wrapId, val, text) {
+        const wrap = document.getElementById(wrapId);
+        const span = wrap.querySelector('span');
+        span.textContent = text;
+        span.setAttribute('data-value', val);
+    }
+
+    // ОБНОВЛЕНИЕ ДАТЫ ОКОНЧАНИЯ
+    function updateDealEndDate() {
+        const startAbs = getCurrentStartAbsMonths();
+        const months = parseInt(document.getElementById('dealMonths').value, 10) || 1;
+        
+        document.getElementById('startPreview').textContent = "Начало: " + formatDualDateFromAbs(startAbs);
+        
+        const endAbs = startAbs + months - 1;
+        const endDateStr = formatDualDateFromAbs(endAbs);
+        
+        document.getElementById('endDateText').textContent = endDateStr;
+        document.getElementById('endPreview').style.display = 'block';
+        
+        return { startAbs, endAbs, startStr: formatDualDateFromAbs(startAbs), endStr: endDateStr };
+    }
+
+    // --- ИНТЕРАКТИВНЫЙ ВЫБОР МАСШТАБА И АВТОРАСЧЕТ СУММЫ СДЕЛКИ ---
+    let currentScaleRate = 35000; // по умолчанию малый бизнес
+
+    function selectScaleChip(rate, btn) {
+        currentScaleRate = rate;
+        document.querySelectorAll('.scale-chip').forEach(c => c.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        recalcDealTotalFromScale();
+    }
+
+    function onDealMonthsChange() {
+        updateDealEndDate();
+        recalcDealTotalFromScale();
+    }
+
+    function recalcDealTotalFromScale() {
+        const months = Math.max(1, parseInt(document.getElementById('dealMonths').value, 10) || 1);
+        if (currentScaleRate > 0) {
+            const total = currentScaleRate * months;
+            document.getElementById('dealAmount').value = total;
+            const fmt = (n) => new Intl.NumberFormat('ru-RU').format(n);
+            const formulaNote = document.getElementById('dealCalcFormulaNote');
+            if (formulaNote) {
+                formulaNote.textContent = `Расчёт: ${fmt(currentScaleRate)} × ${months} мес. = ${fmt(total)} аббаси`;
+            }
+        }
+    }
+
+    function onDealAmountManualInput() {
+        const formulaNote = document.getElementById('dealCalcFormulaNote');
+        const months = Math.max(1, parseInt(document.getElementById('dealMonths').value, 10) || 1);
+        const total = Number(document.getElementById('dealAmount').value) || 0;
+        const perMonth = Math.round(total / months);
+        const fmt = (n) => new Intl.NumberFormat('ru-RU').format(n);
+        if (formulaNote) {
+            formulaNote.textContent = `Вручную: ${fmt(total)} (~${fmt(perMonth)} / мес. на ${months} мес.)`;
+        }
+    }
+
+    // ИНИЦИАЛИЗАЦИЯ СПИСКОВ МЕСЯЦЕВ
+    function initDealMonthDropdowns() {
+        const gregDropdown = document.getElementById('monthGregDropdown');
+        gregDropdown.innerHTML = '';
+        GREG_MONTHS.forEach((name, idx) => {
+            const opt = document.createElement('div');
+            opt.className = 'custom-select-option';
+            opt.textContent = name;
+            opt.onclick = () => {
+                setSelectedMonthUI('monthGregWrap', idx, name);
+                document.getElementById('monthGregWrap').classList.remove('open');
+                updateDealEndDate();
+            };
+            gregDropdown.appendChild(opt);
+        });
+
+        const iranDropdown = document.getElementById('monthIranDropdown');
+        iranDropdown.innerHTML = '';
+        IRAN_MONTHS.forEach((name, idx) => {
+            const opt = document.createElement('div');
+            opt.className = 'custom-select-option';
+            opt.textContent = name;
+            opt.onclick = () => {
+                setSelectedMonthUI('monthIranWrap', idx, name);
+                document.getElementById('monthIranWrap').classList.remove('open');
+                updateDealEndDate();
+            };
+            iranDropdown.appendChild(opt);
+        });
+    }
+
+    // --- ОТПРАВКА ЗАЯВКИ ---
+    async function submitDealRequest(e) {
+        const btn = (e && e.target) ? e.target.closest('button') : document.querySelector('#sec-deal button[onclick*="submitDealRequest"]');
+        const statusMsg = document.getElementById('dealStatusMsg');
+        
+        const buyer = document.getElementById('dealBuyer').value.trim();
+        const seller = document.getElementById('dealSeller').value.trim();
+        const dealType = document.getElementById('dealTypeVal').textContent;
+        
+        const totalAmount = Number(document.getElementById('dealAmount').value) || 0; 
+        const months = Number(document.getElementById('dealMonths').value) || 1;
+        const monthlyAmount = Math.round(totalAmount / months);
+        
+        if (!buyer || !seller || totalAmount <= 0) {
+            statusMsg.style.display = 'block';
+            statusMsg.style.color = 'var(--danger)';
+            statusMsg.textContent = 'Пожалуйста, заполните имена покупателя, продавца и сумму.';
+            return;
+        }
+
+        const dates = updateDealEndDate();
+        
+        const payload = {
+            category: "Сделка",
+            buyer: buyer,
+            seller: seller,
+            date: new Date().toLocaleString("ru-RU"),
+            dealType: dealType,
+            totalAmount: totalAmount,
+            monthlyAmount: monthlyAmount,
+            months: months,
+            startDate: dates.startStr,
+            endDate: dates.endStr
+        };
+
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '⏳ Отправка...';
+        }
+        statusMsg.style.display = 'none';
+
+        try {
+            const res = await fetch(BIZ_WEBHOOK_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: JSON.stringify(payload) 
+            });
+            
+            const data = await res.json();
+            
+            if (data.status === 'success' || !data.status) {
+                statusMsg.style.display = 'block';
+                statusMsg.style.color = 'var(--success)';
+                statusMsg.textContent = '✅ Заявка успешно отправлена в торговую палату!';
+                
+                document.getElementById('dealBuyer').value = '';
+                document.getElementById('dealSeller').value = '';
+                document.getElementById('dealMonths').value = '1';
+                recalcDealTotalFromScale();
+            } else {
+                throw new Error(data.message || 'Ошибка сервера');
+            }
+        } catch (err) {
+            console.error(err);
+            statusMsg.style.display = 'block';
+            statusMsg.style.color = 'var(--danger)';
+            statusMsg.textContent = '❌ Ошибка отправки. Проверьте соединение или настройки скрипта.';
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = 'Отправить заявку в Диван';
+            }
+        }
+    }
+
+    // --- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ---
+    document.addEventListener('DOMContentLoaded', () => {
+        loadEnterpriseRegistry();
+        calculateProfit();
+        initDealMonthDropdowns();
+        updateDealEndDate();
+        recalcDealTotalFromScale();
+    });
+
+    // Эффект «пуньк» при клике
+    window.addEventListener('click', (e) => {
+        if (e.target.closest('a') || e.target.closest('button')) return;
+        const echo = document.createElement('div');
+        echo.className = 'click-echo';
+        echo.style.left = `${e.clientX}px`;
+        echo.style.top = `${e.clientY}px`;
+        document.body.appendChild(echo);
+        setTimeout(() => { echo.remove(); }, 550);
+    });
+
+    function switchBizSection(secId, btn) {
+      document.querySelectorAll(".biz-tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".biz-view-section").forEach(s => s.classList.remove("active"));
+
+      btn.classList.add("active");
+      const target = document.getElementById("sec-" + secId);
+      if (target) target.classList.add("active");
+
+      if (secId === 'calc') {
+        calculateProfit();
+      }
+    }
+
+    function toggleCustomSelect(wrapId) {
+      const wrap = document.getElementById(wrapId);
+      const isOpen = wrap.classList.contains('open');
+      document.querySelectorAll('.custom-select-wrap').forEach(w => w.classList.remove('open'));
+      if (!isOpen) wrap.classList.add('open');
+    }
+
+    function selectCustomOption(wrapId, val, text) {
+      const wrap = document.getElementById(wrapId);
+      const valSpan = document.getElementById('statusSelectVal');
+      valSpan.textContent = text;
+      valSpan.setAttribute('data-value', val);
+      wrap.classList.remove('open');
+      calculateProfit();
+    }
+
+    function selectCustomOption2(wrapId, val, text) {
+        const wrap = document.getElementById(wrapId);
+        const valSpan = wrap.querySelector('.custom-select-box span:first-child');
+        valSpan.textContent = text;
+        valSpan.setAttribute('data-value', val);
+        wrap.classList.remove('open');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.custom-select-wrap')) {
+        document.querySelectorAll('.custom-select-wrap').forEach(w => w.classList.remove('open'));
+      }
+    });
+
+    function calculateProfit() {
+      const amountInput = document.getElementById("dealAmountInput");
+      const S = Math.max(0, Number(amountInput.value) || 0);
+      const status = document.getElementById("statusSelectVal").getAttribute("data-value") || "tribe";
+
+      const govTax = Math.round(S * 0.20);
+      const costs = Math.round(S * 0.20);
+      let tribeTax = 0;
+      let agentComm = 0;
+      let netProfit = 0;
+
+      const rowTribe = document.getElementById("rowTribeTax");
+      const rowAgent = document.getElementById("rowAgentCommission");
+
+      if (status === "tribe") {
+        tribeTax = Math.round(S * 0.10);
+        netProfit = Math.round(S * 0.50);
+        rowTribe.style.display = "flex";
+        rowAgent.style.display = "none";
+      } else if (status === "free") {
+        tribeTax = 0;
+        netProfit = Math.round(S * 0.60);
+        rowTribe.style.display = "none";
+        rowAgent.style.display = "none";
+      } else if (status === "slave") {
+        tribeTax = 0;
+        const baseProfit = Math.round(S * 0.60);
+        agentComm = Math.round(baseProfit * 0.20);
+        netProfit = baseProfit - agentComm;
+        rowTribe.style.display = "none";
+        rowAgent.style.display = "flex";
+      }
+
+      const fmt = (n) => new Intl.NumberFormat('ru-RU').format(n) + " аббаси";
+
+      document.getElementById("valTax").textContent = fmt(govTax);
+      document.getElementById("valCosts").textContent = fmt(costs);
+      document.getElementById("valTribe").textContent = fmt(tribeTax);
+      document.getElementById("valAgent").textContent = fmt(agentComm);
+      document.getElementById("valNetProfit").textContent = fmt(netProfit);
+    }
+
+    // --- КОПИРОВАНИЕ РЕЗУЛЬТАТА КАЛЬКУЛЯТОРА ---
+    function copyCalcResult(e) {
+        const S = Number(document.getElementById('dealAmountInput').value) || 0;
+        const status = document.getElementById("statusSelectVal").getAttribute("data-value");
+        
+        const govTax = Math.round(S * 0.20);
+        const costs = Math.round(S * 0.20);
+        let tribeTax = 0;
+        let agentComm = 0;
+        let netProfit = 0;
+        
+        if (status === "tribe") {
+            tribeTax = Math.round(S * 0.10);
+            netProfit = Math.round(S * 0.50);
+        } else if (status === "free") {
+            netProfit = Math.round(S * 0.60);
+        } else if (status === "slave") {
+            const baseProfit = Math.round(S * 0.60);
+            agentComm = Math.round(baseProfit * 0.20);
+            netProfit = baseProfit - agentComm;
+        }
+
+        const fmt = (n) => new Intl.NumberFormat('ru-RU').format(n) + " аббаси";
+        
+        let text = `📊 РЕЗУЛЬТАТ РАСЧЁТА СДЕЛКИ\n`;
+        text += `Сумма сделки (S): ${fmt(S)}\n`;
+        text += `---------------------------\n`;
+        text += `Гос. пошлина (20%): ${fmt(govTax)}\n`;
+        text += `Сопутствующие затраты (20%): ${fmt(costs)}\n`;
+        if (status === 'tribe') text += `Налог племени (10%): ${fmt(tribeTax)}\n`;
+        if (status === 'slave') text += `Комиссия посредника (20% от чистой): ${fmt(agentComm)}\n`;
+        text += `---------------------------\n`;
+        text += `💰 ЧИСТАЯ ПРИБЫЛЬ: ${fmt(netProfit)}\n`;
+        
+        const btn = (e && e.target) ? e.target.closest('button') : document.querySelector('#sec-calc button[onclick*="copyCalcResult"]');
+
+        navigator.clipboard.writeText(text).then(() => {
+            if (btn) {
+                const oldText = btn.innerHTML;
+                btn.innerHTML = '✅ Скопировано!';
+                setTimeout(() => btn.innerHTML = oldText, 2000);
+            }
+        }).catch(err => {
+            alert('Ошибка копирования: ' + err);
+        });
+    }
+
+    // --- ЗАГРУЗКА РЕЕСТРА ---
     async function loadEnterpriseRegistry() {
         const container = document.getElementById('registryContainer');
         try {
@@ -1223,99 +1936,6 @@
             console.error("Ошибка загрузки реестра предприятий:", err);
             container.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; color: var(--danger); padding: 40px;">Не удалось загрузить реестр предприятий из таблицы.</div>`;
         }
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-        loadEnterpriseRegistry();
-        calculateProfit();
-    });
-
-    // Эффект «пуньк» при клике
-    window.addEventListener('click', (e) => {
-        if (e.target.closest('a') || e.target.closest('button')) return;
-        const echo = document.createElement('div');
-        echo.className = 'click-echo';
-        echo.style.left = `${e.clientX}px`;
-        echo.style.top = `${e.clientY}px`;
-        document.body.appendChild(echo);
-        setTimeout(() => { echo.remove(); }, 550);
-    });
-
-    function switchBizSection(secId, btn) {
-      document.querySelectorAll(".biz-tab-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".biz-view-section").forEach(s => s.classList.remove("active"));
-
-      btn.classList.add("active");
-      const target = document.getElementById("sec-" + secId);
-      if (target) target.classList.add("active");
-
-      if (secId === 'calc') {
-        calculateProfit();
-      }
-    }
-
-    function toggleCustomSelect(wrapId) {
-      const wrap = document.getElementById(wrapId);
-      const isOpen = wrap.classList.contains('open');
-      document.querySelectorAll('.custom-select-wrap').forEach(w => w.classList.remove('open'));
-      if (!isOpen) wrap.classList.add('open');
-    }
-
-    function selectCustomOption(wrapId, val, text) {
-      const wrap = document.getElementById(wrapId);
-      const valSpan = document.getElementById('statusSelectVal');
-      valSpan.textContent = text;
-      valSpan.setAttribute('data-value', val);
-      wrap.classList.remove('open');
-      calculateProfit();
-    }
-
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('.custom-select-wrap')) {
-        document.querySelectorAll('.custom-select-wrap').forEach(w => w.classList.remove('open'));
-      }
-    });
-
-    function calculateProfit() {
-      const amountInput = document.getElementById("dealAmountInput");
-      const S = Math.max(0, Number(amountInput.value) || 0);
-      const status = document.getElementById("statusSelectVal").getAttribute("data-value") || "tribe";
-
-      const govTax = Math.round(S * 0.20);
-      const costs = Math.round(S * 0.20);
-      let tribeTax = 0;
-      let agentComm = 0;
-      let netProfit = 0;
-
-      const rowTribe = document.getElementById("rowTribeTax");
-      const rowAgent = document.getElementById("rowAgentCommission");
-
-      if (status === "tribe") {
-        tribeTax = Math.round(S * 0.10);
-        netProfit = Math.round(S * 0.50);
-        rowTribe.style.display = "flex";
-        rowAgent.style.display = "none";
-      } else if (status === "free") {
-        tribeTax = 0;
-        netProfit = Math.round(S * 0.60);
-        rowTribe.style.display = "none";
-        rowAgent.style.display = "none";
-      } else if (status === "slave") {
-        tribeTax = 0;
-        const baseProfit = Math.round(S * 0.60);
-        agentComm = Math.round(baseProfit * 0.20);
-        netProfit = baseProfit - agentComm;
-        rowTribe.style.display = "none";
-        rowAgent.style.display = "flex";
-      }
-
-      const fmt = (n) => new Intl.NumberFormat('ru-RU').format(n) + " аббаси";
-
-      document.getElementById("valTax").textContent = fmt(govTax);
-      document.getElementById("valCosts").textContent = fmt(costs);
-      document.getElementById("valTribe").textContent = fmt(tribeTax);
-      document.getElementById("valAgent").textContent = fmt(agentComm);
-      document.getElementById("valNetProfit").textContent = fmt(netProfit);
     }
 </script>
 
