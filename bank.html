@@ -397,6 +397,44 @@
             letter-spacing: 0.8px;
         }
 
+        /* НАЛОГ ПЛЕМЕНИ ПОД КАЗНОЙ */
+        .t-btn-tax {
+            margin-top: 7px;
+            padding-top: 7px;
+            border-top: 1px dashed rgba(212, 175, 55, 0.35);
+            font-size: 12px;
+            color: #b9d8a6;
+            letter-spacing: 0.5px;
+            width: 100%;
+        }
+
+        .t-btn-tax b {
+            color: #dcecc9;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .t-btn-tax .t-tax-coef {
+            display: block;
+            margin-top: 2px;
+            font-size: 10.5px;
+            color: var(--muted);
+            letter-spacing: 0.4px;
+        }
+
+        .tax-note {
+            margin: -2px 0 14px;
+            font-size: 12px;
+            color: var(--muted);
+            font-style: italic;
+            letter-spacing: 0.3px;
+        }
+
+        .tax-note.warn {
+            color: #d8b06a;
+            font-style: normal;
+        }
+
         .treasury-loading {
             grid-column: 1 / -1;
             text-align: center;
@@ -638,6 +676,8 @@
         </div>
 
         <h2 class="subsection-title">Родовая Казна</h2>
+        <p class="tax-note" id="taxNote">Налог племени начисляется в последний день игрового месяца.</p>
+        <p class="tax-note warn" id="taxUnknown" hidden></p>
 
         <!-- СЕТКА РОДОВОЙ КАЗНЫ -->
         <div class="treasury-grid" id="treasuryGrid">
@@ -677,46 +717,144 @@
     </div>
 
     <script>
+        const TREASURY_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzJskJHFQ3RapkcWn4C_c8tK1MVxSU9bLfPSHFmyiBen4EJivMi0nfUG3XHU5IrDt6HCw/exec';
+
+        const TAX_MONTHS = {
+            'ЯНВАРЬ': { name: 'январь', gen: 'января', days: 31 },
+            'ФЕВРАЛЬ': { name: 'февраль', gen: 'февраля', days: 28 },
+            'МАРТ': { name: 'март', gen: 'марта', days: 31 },
+            'АПРЕЛЬ': { name: 'апрель', gen: 'апреля', days: 30 },
+            'МАЙ': { name: 'май', gen: 'мая', days: 31 },
+            'ИЮНЬ': { name: 'июнь', gen: 'июня', days: 30 },
+            'ИЮЛЬ': { name: 'июль', gen: 'июля', days: 31 },
+            'АВГУСТ': { name: 'август', gen: 'августа', days: 31 },
+            'СЕНТЯБРЬ': { name: 'сентябрь', gen: 'сентября', days: 30 },
+            'ОКТЯБРЬ': { name: 'октябрь', gen: 'октября', days: 31 },
+            'НОЯБРЬ': { name: 'ноябрь', gen: 'ноября', days: 30 },
+            'ДЕКАБРЬ': { name: 'декабрь', gen: 'декабря', days: 31 }
+        };
+
         let globalTreasuryData = {};
+        let globalTaxData = null;
+
+        function taxKey(name) {
+            return String(name || '').toUpperCase().replace(/:\s*$/, '').replace(/\s+/g, ' ').trim();
+        }
+
+        function getTax(name) {
+            if (!globalTaxData || !globalTaxData.treasuries) return null;
+            return globalTaxData.treasuries[taxKey(name)] || null;
+        }
+
+        function num(value, digits) {
+            const n = Number(value);
+            if (isNaN(n)) return '0';
+            return digits === undefined ? n.toFixed(3) : n.toFixed(digits);
+        }
+
+        function money(value) {
+            const n = Number(value);
+            return isNaN(n) ? String(value) : n.toLocaleString('ru-RU');
+        }
+
+        function amountToNumber(value) {
+            if (value === null || value === undefined || value === '') return null;
+            if (typeof value === 'number') return value;
+            const s = String(value).replace(/\s|\u00a0/g, '').replace(',', '.');
+            const n = Number(s);
+            return isNaN(n) ? null : n;
+        }
+
+        function renderTreasuryGrid() {
+            const grid = document.getElementById('treasuryGrid');
+            if (!Object.keys(globalTreasuryData).length) return;
+
+            grid.innerHTML = '';
+
+            for (const [name, obj] of Object.entries(globalTreasuryData)) {
+                const totalVal = obj.total;
+                const totalNum = amountToNumber(totalVal);
+                const formattedAmount = totalNum === null
+                    ? totalVal
+                    : totalNum.toLocaleString('ru-RU') + ' аббаси';
+
+                const tax = getTax(name);
+                const taxHtml = tax ? `
+                    <div class="t-btn-tax" title="Базовый коэф. ${num(tax.parts.base)} · Постройки +${num(tax.parts.buildings)} · Население +${num(tax.parts.population)} · Ресурсы +${num(tax.parts.resources)}">
+                        Налог племени: <b>${money(tax.tax)}</b> аббаси
+                        <span class="t-tax-coef">коэф. ${num(tax.coef)}</span>
+                    </div>` : '';
+
+                const btn = document.createElement('div');
+                btn.className = 'treasury-btn';
+                btn.dataset.name = name;
+                btn.onclick = () => openTreasuryModal(name);
+                btn.innerHTML = `
+                    <div class="t-btn-title">${name}</div>
+                    <div class="t-btn-amount">${formattedAmount}</div>
+                    ${taxHtml}
+                `;
+                grid.appendChild(btn);
+            }
+
+            if (grid.children.length === 0) {
+                grid.innerHTML = `<div class="treasury-loading">Сведения о казне в текущем свитке не обнаружены.</div>`;
+            }
+        }
 
         async function loadTreasuryData() {
             const grid = document.getElementById('treasuryGrid');
-            const scriptUrl = 'https://script.google.com/macros/s/AKfycbzJskJHFQ3RapkcWn4C_c8tK1MVxSU9bLfPSHFmyiBen4EJivMi0nfUG3XHU5IrDt6HCw/exec';
 
             try {
-                const response = await fetch(scriptUrl);
+                const response = await fetch(TREASURY_SCRIPT_URL);
                 if (!response.ok) throw new Error('HTTP ' + response.status);
                 const json = await response.json();
 
                 if (json.status === 'success' && json.data) {
                     globalTreasuryData = json.data;
-                    grid.innerHTML = '';
-                    
-                    for (const [name, obj] of Object.entries(globalTreasuryData)) {
-                        let totalVal = obj.total;
-                        let formattedAmount = totalVal;
-                        if (!isNaN(totalVal) && totalVal !== '' && totalVal !== null) {
-                            formattedAmount = Number(totalVal).toLocaleString('ru-RU') + ' аббаси';
-                        }
-
-                        const btn = document.createElement('div');
-                        btn.className = 'treasury-btn';
-                        btn.onclick = () => openTreasuryModal(name);
-                        btn.innerHTML = `
-                            <div class="t-btn-title">${name}</div>
-                            <div class="t-btn-amount">${formattedAmount}</div>
-                        `;
-                        grid.appendChild(btn);
-                    }
-
-                    if (grid.children.length === 0) {
-                        grid.innerHTML = `<div class="treasury-loading">Сведения о казне в текущем свитке не обнаружены.</div>`;
-                    }
+                    globalTaxData = (json.tax && json.tax.ok !== false) ? json.tax : null;
+                    renderTreasuryGrid();
+                    updateTaxStatus(json.tax);
                 } else {
                     grid.innerHTML = `<div class="treasury-loading">Не удалось расшифровать данные казны. Проверьте структуру таблицы.</div>`;
                 }
             } catch (err) {
                 grid.innerHTML = `<div class="treasury-loading" style="color: #ff9e9e;">Ошибка доступа к таблице (CORS). Убедитесь, что ваш Google Скрипт опубликован заново с доступом "Для всех (Anyone)".</div>`;
+            }
+        }
+
+        function updateTaxStatus(tax) {
+            const note = document.getElementById('taxNote');
+            const unknown = document.getElementById('taxUnknown');
+
+            if (!tax) {
+                note.textContent = 'Налог племени начисляется в последний день игрового месяца.';
+                note.classList.remove('warn');
+                unknown.hidden = true;
+                return;
+            }
+
+            if (tax.ok === false) {
+                note.textContent = 'Налог племён сейчас недоступен: ' + (tax.error || 'ошибка расчёта');
+                note.classList.add('warn');
+                unknown.hidden = true;
+                return;
+            }
+
+            note.classList.remove('warn');
+            const month = TAX_MONTHS[String(tax.month || '').toUpperCase()];
+            if (month) {
+                note.textContent = `Налог за ${month.name} начисляется ${month.days} ${month.gen} — в последний день месяца.`;
+            }
+
+            if (tax.unknown && tax.unknown.length) {
+                unknown.hidden = false;
+                unknown.title = tax.unknown.join('\n');
+                unknown.textContent = tax.unknown.length === 1
+                    ? `Не вошло в расчёт: ${tax.unknown[0].split(' — ')[0]}.`
+                    : `Не вошло в расчёт объектов: ${tax.unknown.length} (наведите курсор, чтобы увидеть список).`;
+            } else {
+                unknown.hidden = true;
             }
         }
 
@@ -727,8 +865,9 @@
             document.getElementById('modalTreasuryTitle').textContent = treasuryName;
             
             let formattedTotal = dataObj.total;
-            if (!isNaN(dataObj.total) && dataObj.total !== '' && dataObj.total !== null) {
-                formattedTotal = Number(dataObj.total).toLocaleString('ru-RU') + ' аббаси';
+            const modalTotalNum = amountToNumber(dataObj.total);
+            if (modalTotalNum !== null) {
+                formattedTotal = modalTotalNum.toLocaleString('ru-RU') + ' аббаси';
             }
             document.getElementById('modalTreasuryTotal').textContent = 'Остаток казны: ' + formattedTotal;
 
