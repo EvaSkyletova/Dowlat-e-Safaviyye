@@ -90,7 +90,7 @@
         ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 
-        /* ИДЕАЛЬНО НЕПРИКОСНОВЕННАЯ ШАПКА САЙТА (ВАШ ОРИГИНАЛЬНЫЙ КОД) */
+        /* ШАПКА САЙТА */
         .site-header {
             display: flex;
             justify-content: center;
@@ -113,7 +113,6 @@
             flex-wrap: wrap;
         }
 
-        /* ЛОГОТИП В МЕНЮ */
         .nav-logo {
             height: 50px;
             width: auto;
@@ -158,13 +157,15 @@
             text-shadow: 0 0 10px rgba(251, 232, 166, 0.4);
         }
 
-        /* КНОПКА С КАРТИНКОЙ-ЛУПОЙ ПОД ШАПКОЙ СБОКУ (СПРАВА В КОНТЕЙНЕРЕ КОНТЕНТА) */
+        /* КНОПКА С КАРТИНКОЙ-ЛУПОЙ ПОД ШАПКОЙ СБОКУ */
         .page-action-bar {
             max-width: 1100px;
             margin: 20px auto 0 auto;
             padding: 0 20px;
             display: flex;
-            justify-content: flex-end; /* Выравнивание по правому краю */
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10px;
             position: relative;
         }
 
@@ -204,7 +205,89 @@
             transform: scale(1.1);
         }
 
-        /* ВЫПЛЫВАЮЩАЯ СТРОКА ПОИСКА ПОД КНОПКОЙ */
+        /* ЗАМОЧНАЯ СКВАЖИНА — ВХОД В ТАЙНУЮ КОМНАТУ */
+        .secret-key-btn {
+            background: linear-gradient(145deg, rgba(26, 26, 32, 0.95), rgba(14, 14, 17, 0.98));
+            color: var(--gold-soft);
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            padding: 0;
+            position: relative;
+        }
+
+        .secret-key-btn svg {
+            width: 19px;
+            height: 19px;
+            display: block;
+            filter: drop-shadow(0 0 4px rgba(212, 175, 55, 0.28));
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .secret-key-btn:hover,
+        .secret-key-btn:focus-visible {
+            border-color: var(--gold);
+            color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.15);
+            box-shadow: 0 0 16px rgba(212, 175, 55, 0.4);
+            transform: scale(1.05);
+            outline: none;
+        }
+
+        .secret-key-btn:hover svg,
+        .secret-key-btn:focus-visible svg {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 7px rgba(251, 232, 166, 0.65));
+        }
+
+        .secret-key-tooltip {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            padding: 6px 11px;
+            background: var(--panel-dark);
+            border: 1px solid var(--line-strong);
+            border-radius: 4px;
+            color: var(--gold-light);
+            font-size: 10.5px;
+            font-weight: bold;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.8), 0 0 14px rgba(212, 175, 55, 0.15);
+            opacity: 0;
+            transform: translateY(-4px);
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+            z-index: 60;
+        }
+
+        .secret-key-tooltip::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            right: 14px;
+            width: 8px;
+            height: 8px;
+            background: var(--panel-dark);
+            border-left: 1px solid var(--line-strong);
+            border-top: 1px solid var(--line-strong);
+            transform: rotate(45deg);
+        }
+
+        .secret-key-btn:hover .secret-key-tooltip,
+        .secret-key-btn:focus-visible .secret-key-tooltip {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         .floating-search-box {
             position: absolute;
             right: 20px;
@@ -356,9 +439,7 @@
             font-weight: bold;
         }
 
-        /* ========================================= */
-        /* БЛОКИ (КЛИПЫ, ВИДЕО, СТАТЬИ, ASK) И СВАЙП */
-        /* ========================================= */
+        /* БЛОКИ (КЛИПЫ, ВИДЕО, СТАТЬИ, ASK) */
         .media-buttons-section {
             max-width: 1100px;
             margin: 0 auto 50px auto;
@@ -368,7 +449,7 @@
 
         .media-buttons-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr); /* 4 колонки: Статьи, Видео, Клипы, Ask */
+            grid-template-columns: repeat(4, 1fr);
             gap: 20px;
         }
 
@@ -486,9 +567,7 @@
             }
         }
 
-        /* ========================================= */
-        /* БЛОК АДМИНИСТРАЦИИ                        */
-        /* ========================================= */
+        /* БЛОК АДМИНИСТРАЦИИ */
         .safavid-grand-hall {
             background: transparent;
             color: #cccccc;
@@ -600,9 +679,48 @@
             text-align: center;
         }
 
-        /* ========================================= */
-        /* МОДАЛЬНОЕ ОКНО (ВСПЛЫВАЮЩЕЕ ОКНО)         */
-        /* ========================================= */
+        /* ПОЛЕ ВВОДА ПАРОЛЯ В МОДАЛКЕ */
+        .secret-input-box {
+            width: 100%;
+            padding: 11px 14px;
+            background: var(--panel-dark);
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            color: var(--text);
+            font-size: 14px;
+            margin: 15px 0 10px 0;
+            outline: none;
+            text-align: center;
+            letter-spacing: 3px;
+            transition: all 0.2s;
+        }
+
+        .secret-input-box:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+        }
+
+        .secret-input-box.error {
+            border-color: #d98888;
+            box-shadow: 0 0 12px rgba(217, 136, 136, 0.5);
+            animation: shake 0.3s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        .secret-err-text {
+            color: #d98888;
+            font-size: 11.5px;
+            min-height: 18px;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        /* МОДАЛЬНЫЕ ОКНА */
         .admin-modal-overlay {
             position: fixed;
             top: 0; left: 0; width: 100vw; height: 100vh;
@@ -645,7 +763,7 @@
             transform: translateY(-1px);
         }
 
-        /* АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ */
+        /* АДАПТАЦИЯ */
         @media (max-width: 920px) {
             .hall-grid {
                 flex-wrap: wrap; 
@@ -714,7 +832,7 @@
             .palace-window {
                 height: 190px;
             }
-            .name-plaxe {
+            .name-plaque {
                 padding: 10px 5px;
                 min-height: 70px;
             }
@@ -726,9 +844,7 @@
             }
         }
 
-        /* ========================================= */
-        /* ХАОТИЧНЫЕ СНЕЖИНКИ (ПАДАЮТ СВЕРХУ ВНИЗ)      */
-        /* ========================================= */
+        /* ХОЛСТ СНЕЖИНОК */
         #snow-canvas {
             position: fixed;
             top: 0;
@@ -736,7 +852,7 @@
             width: 100vw;
             height: 100vh;
             pointer-events: none;
-            z-index: 99; /* поверх фона и контента, но под модалками (z-index 9999) */
+            z-index: 99;
         }
     </style>
 </head>
@@ -758,7 +874,7 @@
         });
     </script>
 
-    <!-- ШАПКА САЙТА ОСТАЕТСЯ АБСОЛЮТНО НЕПРИКОСНОВЕННОЙ -->
+    <!-- ШАПКА САЙТА -->
     <header class="site-header">
         <nav class="site-nav">
             <img src="logo.png" alt="Логотип" class="nav-logo">
@@ -777,7 +893,7 @@
         </nav>
     </header>
 
-    <!-- КНОПКА С PNG КАРТИНКОЙ-ЛУПОЙ СБОКУ ПОД ШАПКОЙ (ШАПКА НЕ ТРОНУТА) -->
+    <!-- КНОПКА С PNG КАРТИНКОЙ-ЛУПОЙ СБОКУ ПОД ШАПКОЙ -->
     <div class="page-action-bar">
         <div style="position: relative;">
             <button class="search-toggle-btn" onclick="toggleSearchBox(event)" title="Поиск по сайту">
@@ -788,6 +904,13 @@
                 <div class="floating-search-results" id="searchResultsBox"></div>
             </div>
         </div>
+        <button type="button" class="secret-key-btn" onclick="openSecretRoomModal()" aria-label="Тайная комната">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="8.6" r="4.1" fill="currentColor"/>
+                <path d="M10.2 11.8 L8.9 19.4 H15.1 L13.8 11.8 Z" fill="currentColor"/>
+            </svg>
+            <span class="secret-key-tooltip">Тайная комната</span>
+        </button>
     </div>
 
     <!-- НАЗВАНИЕ И БОЛЬШАЯ КАРТИНКА -->
@@ -805,7 +928,7 @@
         </section>
     </div>
 
-    <!-- БЛОКИ (КЛИПЫ, ВИДЕО, ASK, СТАТЬИ) — С ДОБАВЛЕНИЕМ ASK -->
+    <!-- БЛОКИ (КЛИПЫ, ВИДЕО, ASK, СТАТЬИ) -->
     <section class="media-buttons-section">
         <div class="media-buttons-grid">
             <a href="ask.html" rel="noopener noreferrer" class="media-card">
@@ -886,8 +1009,96 @@
         </div>
     </div>
 
+    <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ВХОДА В ТАЙНУЮ КОМНАТУ -->
+    <div class="admin-modal-overlay" id="secretRoomModal" onclick="closeSecretModal(event)">
+        <div class="admin-modal-box">
+            <div class="modal-kicker">✦ Врата сокрытого ✦</div>
+            <div class="modal-text" style="font-size: 16px; margin-bottom: 10px;">Введите тайный шифр для доступа:</div>
+            
+            <input type="password" id="secretPassInput" class="secret-input-box" placeholder="••••••••" autocomplete="off" onkeydown="handleSecretKey(event)">
+            <div class="secret-err-text" id="secretErrText"></div>
+            
+            <div style="display: flex; justify-content: center; gap: 12px;">
+                <button type="button" class="modal-close-btn" onclick="checkSecretPassword()">Войти</button>
+                <button type="button" class="modal-close-btn" style="background: rgba(255,255,255,0.08); color: var(--gold-light); border: 1px solid var(--line);" onclick="closeSecretModalBtn()">Назад</button>
+            </div>
+        </div>
+    </div>
+
     <!-- СКРИПТЫ -->
     <script>
+        // =========================================
+        // КРИПТОГРАФИЧЕСКИЙ ХЭШ SHA-256
+        // =========================================
+        const SECRET_PASS_HASH = "46d81fcafa960d26ea693c569809b7458f319b7fc1eccb9378d90eacfc366d20";
+
+        // Функция хеширования SHA-256 (встроена в современные браузеры)
+        async function sha256(message) {
+            const msgBuffer = new TextEncoder().encode(message);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function openSecretRoomModal() {
+            const modal = document.getElementById('secretRoomModal');
+            const input = document.getElementById('secretPassInput');
+            const err = document.getElementById('secretErrText');
+            
+            input.value = '';
+            input.classList.remove('error');
+            err.textContent = '';
+            modal.classList.add('active');
+            setTimeout(() => input.focus(), 150);
+        }
+
+        function closeSecretModal(event) {
+            if (event.target.id === 'secretRoomModal') {
+                closeSecretModalBtn();
+            }
+        }
+
+        function closeSecretModalBtn() {
+            document.getElementById('secretRoomModal').classList.remove('active');
+        }
+
+        function handleSecretKey(e) {
+            if (e.key === 'Enter') {
+                checkSecretPassword();
+            }
+        }
+
+        async function checkSecretPassword() {
+            const input = document.getElementById('secretPassInput');
+            const err = document.getElementById('secretErrText');
+            const val = input.value.trim();
+
+            if (!val) return;
+
+            // Вычисляем SHA-256 хэш введенного пароля
+            const hashedInput = await sha256(val);
+
+            if (hashedInput === SECRET_PASS_HASH) {
+                err.style.color = '#88cb8b';
+                err.textContent = 'Печать сломлена. Вход разрешён...';
+                
+                // Выдаем сессионный ключ доступа (действует пока открыта вкладка)
+                sessionStorage.setItem('secret_room_token', 'granted_' + Date.now());
+
+                setTimeout(() => {
+                    window.location.href = 'secretroom.html';
+                }, 400);
+            } else {
+                input.classList.remove('error');
+                void input.offsetWidth; // перезапуск анимации
+                input.classList.add('error');
+                err.style.color = '#d98888';
+                err.textContent = 'Неверный шифр. Врата остаются запечатанными.';
+                input.value = '';
+                input.focus();
+            }
+        }
+
         const sitePagesContent = [
             { title: "География и Звезды", url: "guide.html", keywords: "география звезды карты небесные сферы карта" },
             { title: "Календарь", url: "guide.html", keywords: "календарь счет дней месяцев время года" },
@@ -977,7 +1188,6 @@
             "«Какая любопытная...»"
         ];
         function showAdminQuote(cardElement) {
-            TheModal = document.getElementById('adminModal');
             const modal = document.getElementById('adminModal');
             const quoteTextElem = document.getElementById('modalQuoteText');
             
@@ -995,7 +1205,7 @@
         }
 
         // =========================================
-        // ХАОТИЧНЫЕ СНЕЖИНКИ (ПАДАЮТ СВЕРХУ ВНИЗ)
+        // ХАОТИЧНЫЕ СНЕЖИНКИ
         // =========================================
         (function() {
             const canvas = document.getElementById('snow-canvas');
@@ -1010,40 +1220,21 @@
                 height = canvas.height = window.innerHeight;
             });
 
-            // На мобильных устройствах чуть меньше для гладкого fps
             const flakeCount = window.innerWidth < 600 ? 42 : 75;
             const flakes = [];
 
-            // Типы снежинок:
-            // 0 - 6-лучевая кристальная снежинка с засечками
-            // 1 - 6-лучевая звёздчатая снежинка
-            // 2 - 8-лучевая нежная снежинка
-            // 3 - мягкая круглая снежинка-хлопья
             function createFlake(startRandomY = false) {
-                // Размер снежинки: от 3px до 8.5px (не громоздкие, аккуратные)
                 const size = Math.random() * 5.5 + 3.2;
                 const type = Math.floor(Math.random() * 4);
-
-                // Начальная позиция: сверху (или случайно при первой загрузке)
                 const y = startRandomY ? Math.random() * height : -Math.random() * 30 - 10;
                 const x = Math.random() * width;
-
-                // Падают ВНИЗ: скорость от 0.6 до 1.8 px/кадр
                 const speedY = Math.random() * 1.1 + 0.6;
-                // Легкий дрейф по горизонтали
                 const speedX = (Math.random() - 0.5) * 0.4;
                 const swingSpeed = Math.random() * 0.02 + 0.01;
                 const swingRange = Math.random() * 1.4 + 0.5;
-
-                // Медленное вращение самой формы снежинки
                 const rotation = Math.random() * Math.PI * 2;
                 const rotSpeed = (Math.random() - 0.5) * 0.035;
-
                 const baseOpacity = Math.random() * 0.45 + 0.45;
-
-                // Хаотичная судьба снежинки:
-                // ~40% растворяются примерно на середине экрана (0.35 - 0.65 от высоты)
-                // остальные долетают до самого низа (высота экрана + 15px)
                 const dieAtY = Math.random() < 0.40 
                     ? height * (Math.random() * 0.28 + 0.38)
                     : height + 20;
@@ -1064,7 +1255,6 @@
                 flakes.push(createFlake(true));
             }
 
-            // Функция отрисовки резной формы снежинки
             function drawSnowflakeShape(ctx, f) {
                 const r = f.size;
                 ctx.save();
@@ -1079,7 +1269,6 @@
                 ctx.shadowBlur = 3;
 
                 if (f.type === 0) {
-                    // Классическая 6-лучевая резная снежинка с лучиками-веточками
                     const rays = 6;
                     for (let j = 0; j < rays; j++) {
                         ctx.beginPath();
@@ -1087,7 +1276,6 @@
                         ctx.lineTo(0, -r);
                         ctx.stroke();
 
-                        // Боковые лучики
                         const branchY = -r * 0.55;
                         const branchLen = r * 0.35;
                         ctx.beginPath();
@@ -1099,13 +1287,11 @@
 
                         ctx.rotate((Math.PI * 2) / rays);
                     }
-                    // Центр снежинки
                     ctx.beginPath();
                     ctx.arc(0, 0, r * 0.18, 0, Math.PI * 2);
                     ctx.fill();
 
                 } else if (f.type === 1) {
-                    // 6-лучевая звёздная снежинка
                     const rays = 6;
                     for (let j = 0; j < rays; j++) {
                         ctx.beginPath();
@@ -1126,7 +1312,6 @@
                     }
 
                 } else if (f.type === 2) {
-                    // Изящная 8-лучевая снежинка (крест + диагонали покороче)
                     const rays = 8;
                     for (let j = 0; j < rays; j++) {
                         const len = (j % 2 === 0) ? r : r * 0.62;
@@ -1141,7 +1326,6 @@
                     ctx.fill();
 
                 } else {
-                    // Нежная круглая снежинка-хлопья с пушистым мягким свечением
                     ctx.beginPath();
                     ctx.arc(0, 0, r * 0.45, 0, Math.PI * 2);
                     ctx.fill();
@@ -1156,16 +1340,13 @@
                 for (let i = 0; i < flakes.length; i++) {
                     const f = flakes[i];
 
-                    // Движение ВНИЗ
                     f.y += f.speedY;
                     f.angle += f.swingSpeed;
                     f.x += Math.sin(f.angle) * f.swingRange + f.speedX;
                     f.rotation += f.rotSpeed;
 
-                    // Плавное появление сверху
                     const fadeIn = Math.min(1, (f.y + 20) / 45);
 
-                    // Плавное растворение (если снежинка долетает до своей точки dieAtY)
                     let fadeOut = 1;
                     if (f.y > f.dieAtY - f.fadeZone) {
                         fadeOut = Math.max(0, (f.dieAtY - f.y) / f.fadeZone);
@@ -1173,7 +1354,6 @@
 
                     f.opacity = f.baseOpacity * fadeIn * fadeOut;
 
-                    // Если долетела до своей границы или полностью растворилась
                     if (f.y >= f.dieAtY || f.opacity <= 0.01 || f.x < -20 || f.x > width + 20) {
                         flakes[i] = createFlake(false);
                         continue;
