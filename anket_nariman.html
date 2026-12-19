@@ -2102,7 +2102,44 @@
 
     document.addEventListener('DOMContentLoaded', loadReputation);
 </script>
-    
+
+    <script>
+window.openGalleryDrawer = function () {
+    const drawer = document.getElementById('galleryDrawer');
+    const backdrop = document.getElementById('galleryBackdrop');
+    if (backdrop) {
+        backdrop.hidden = false;
+        backdrop.classList.add('open', 'is-open');
+    }
+    if (drawer) {
+        drawer.hidden = false;
+        drawer.setAttribute('aria-hidden', 'false');
+        drawer.classList.add('open', 'is-open');
+    }
+    document.body.style.overflow = 'hidden';
+};
+
+window.closeGalleryDrawer = function () {
+    const drawer = document.getElementById('galleryDrawer');
+    const backdrop = document.getElementById('galleryBackdrop');
+    if (backdrop) {
+        backdrop.hidden = true;
+        backdrop.classList.remove('open', 'is-open');
+    }
+    if (drawer) {
+        drawer.setAttribute('aria-hidden', 'true');
+        drawer.classList.remove('open', 'is-open');
+    }
+    document.body.style.overflow = '';
+};
+
+document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+        window.closeGalleryDrawer();
+    }
+});
+</script>
+
 <script type="module" src="gallery.js" data-character="nariman"></script>
 </body>
 </html>
