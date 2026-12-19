@@ -56,7 +56,6 @@
                 radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
                 linear-gradient(to bottom, #161618, #0b0b0d);
             overflow-x: hidden;
-            /* ИСПРАВЛЕНИЕ: убрали жесткий overflow-y: scroll, чтобы не было второго колесика */
             overflow-y: auto;
         }
 
@@ -157,6 +156,7 @@
 
         /* ОСНОВНОЙ КОНТЕЙНЕР АНКЕТЫ */
         .sheet-wrapper { 
+            position: relative;
             width: 100%; 
             max-width: 1200px; 
             margin: 20px auto 60px; 
@@ -255,11 +255,6 @@
             gap: 10px;
         }
 
-        .music-label {
-            color: var(--muted);
-            font-style: italic;
-        }
-
         .music-time {
             color: var(--gold-soft);
             font-size: 10px;
@@ -291,6 +286,7 @@
         }
 
         .sheet-container { 
+            position: relative;
             width: 100%; 
             background: linear-gradient(145deg, rgba(22, 22, 25, 0.96), rgba(14, 14, 16, 0.99)); 
             border: 1px solid var(--line); 
@@ -305,7 +301,9 @@
         .sheet-grid { display: grid; grid-template-columns: 320px minmax(0, 1fr); width: 100%; }
 
         .sheet-sidebar { 
-            background: rgba(14, 14, 16, 0.6); 
+            position: relative;
+            z-index: 25;
+            background: rgba(14, 14, 16, 0.92); 
             border-right: 1px solid var(--line); 
             padding: 30px 24px; 
             display: flex; 
@@ -389,7 +387,7 @@
             cursor: pointer;
             outline: none;
             padding: 0;
-            margin-top: 4px;
+            margin-top: 10px;
         }
 
         .treasury-card img {
@@ -518,10 +516,10 @@
             color: var(--gold-light);
         }
 
-        .sheet-content { padding: 30px 40px; display: flex; flex-direction: column; min-width: 0; box-sizing: border-box; }
+        .sheet-content { position: relative; padding: 30px 44px 30px 40px; display: flex; flex-direction: column; min-width: 0; box-sizing: border-box; }
         
         .tabs-header { display: flex; gap: 10px; padding-bottom: 15px; margin-bottom: 22px; border-bottom: 1px solid var(--line); width: 100%; flex-wrap: wrap; }
-        .tab-btn { flex: 1; min-width: 110px; background: var(--panel-dark); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 11px 12px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; text-align: center; transition: all 0.3s ease; white-space: nowrap; font-weight: bold; }
+        .tab-btn { flex: 1 1 auto; min-width: 110px; background: var(--panel-dark); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 11px 14px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; text-align: center; transition: all 0.3s ease; white-space: nowrap; font-weight: bold; }
         .tab-btn:hover { border-color: var(--gold); color: var(--gold-light); background: rgba(212, 175, 55, 0.1); }
         .tab-btn.active { background: linear-gradient(90deg, #b89947, #d4af37, #b89947); color: #121008; border-color: var(--gold-light); box-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
 
@@ -531,10 +529,8 @@
         p { margin: 0 0 16px 0; text-align: justify; white-space: pre-line; }
         p:last-child { margin-bottom: 0; }
 
-        .family-key { color: var(--gold-soft); text-transform: uppercase; font-size: 11px; letter-spacing: 1px; font-weight: bold; }
-
         /* ========================================= */
-        /* ШКАЛЫ РЕПУТАЦИИ (КАК У НАРИМАНА)          */
+        /* ШКАЛЫ РЕПУТАЦИИ                           */
         /* ========================================= */
         .reputation-stack {
             display: flex;
@@ -553,7 +549,6 @@
             gap: 8px;
         }
 
-        /* Главная плашка общей репутации выделена золотой рамкой */
         .rep-card.main-banner {
             background: rgba(22, 22, 25, 0.95);
             border: 1px solid var(--gold);
@@ -612,13 +607,652 @@
             transition: width 0.6s ease;
         }
 
-        /* Цвета шкал по уровням */
         .fill-red { background: linear-gradient(90deg, #b33939, #eb4d4b); box-shadow: 0 0 10px rgba(235, 77, 75, 0.4); }
         .fill-yellow { background: linear-gradient(90deg, #d4af37, #fbe8a6); box-shadow: 0 0 10px rgba(212, 175, 55, 0.4); }
         .fill-green { background: linear-gradient(90deg, #27ae60, #2ecc71); box-shadow: 0 0 10px rgba(46, 204, 113, 0.4); }
 
+        /* ========================================================= */
+        /* ШИРОКАЯ ШКАТУЛКА ГАЛЕРЕИ: МУРАКАА / ДИПТИХ                 */
+        /* ========================================================= */
+        .gallery-drawer-tab {
+            position: fixed;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            z-index: 90;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 18px 10px;
+            background: linear-gradient(180deg, #2b2111, #121114);
+            color: var(--gold-light);
+            border: 1px solid var(--line-strong);
+            border-right: none;
+            border-radius: 10px 0 0 10px;
+            font-size: 11px;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            box-shadow: -8px 0 28px rgba(0, 0, 0, 0.72);
+            transition: right 0.36s cubic-bezier(0.22, 1, 0.36, 1), padding-right 0.25s ease, border-color 0.25s ease, background 0.25s ease, opacity 0.25s ease;
+        }
+        .gallery-drawer-tab:hover:not(:disabled) {
+            padding-right: 16px;
+            border-color: var(--gold-light);
+            background: linear-gradient(180deg, #3a2c15, #171519);
+        }
+        .gallery-drawer-tab:disabled {
+            opacity: 0.45;
+        }
+        .gallery-drawer-count {
+            writing-mode: horizontal-tb;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            background: rgba(212, 175, 55, 0.18);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--gold-light);
+        }
+        .gallery-drawer-tab.is-open {
+            right: min(900px, 84vw);
+        }
+
+        .gallery-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 120;
+            background: rgba(0, 0, 0, 0.68);
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .gallery-backdrop.visible {
+            opacity: 1;
+        }
+
+        .gallery-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: min(900px, 84vw);
+            height: 100vh;
+            z-index: 130;
+            display: flex;
+            flex-direction: column;
+            background:
+                radial-gradient(ellipse 80% 45% at 32% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 65%),
+                linear-gradient(160deg, rgba(22, 19, 17, 0.99), rgba(9, 9, 11, 0.995));
+            border-left: 2px solid var(--gold);
+            box-shadow: -28px 0 80px rgba(0, 0, 0, 0.94);
+            transform: translateX(100%);
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .gallery-drawer.open {
+            transform: translateX(0);
+        }
+
+        .gallery-drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 20px 28px 16px;
+            border-bottom: 1px solid var(--line);
+            background: rgba(12, 11, 13, 0.85);
+        }
+        .gallery-kicker {
+            display: block;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 9.5px;
+            margin-bottom: 4px;
+        }
+        .gallery-drawer-title {
+            margin: 0;
+            color: var(--gold-light);
+            font-size: 21px;
+            font-weight: normal;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .gallery-drawer-close {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            border-radius: 5px;
+            background: var(--panel-dark);
+            border: 1px solid var(--line-strong);
+            color: var(--gold-light);
+            font-size: 22px;
+            line-height: 1;
+            transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+        }
+        .gallery-drawer-close:hover {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.16);
+            transform: rotate(90deg);
+        }
+
+        .gallery-drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 28px 32px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Диптих: слева арка-портрет, справа свиток подписи и стопка закладок */
+        .muraqqa-diptych {
+            display: grid;
+            grid-template-columns: minmax(0, 1.18fr) minmax(240px, 0.82fr);
+            gap: 26px;
+            align-items: start;
+        }
+
+        .muraqqa-arch-frame {
+            position: relative;
+            padding: 12px;
+            border-radius: 170px 170px 8px 8px;
+            background: linear-gradient(160deg, rgba(251, 232, 166, 0.48), rgba(212, 175, 55, 0.14) 48%, rgba(140, 106, 8, 0.52));
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.82), 0 0 36px rgba(212, 175, 55, 0.12);
+        }
+        .muraqqa-arch-inner {
+            position: relative;
+            padding: 10px;
+            border-radius: 160px 160px 4px 4px;
+            background: #08080a;
+            border: 1px solid rgba(251, 232, 166, 0.32);
+            overflow: hidden;
+        }
+        .muraqqa-media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            min-height: 360px;
+            max-height: 68vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 150px 150px 2px 2px;
+            background: #050507;
+        }
+        .muraqqa-media img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
+            object-fit: cover;
+            object-position: 50% 18%;
+            cursor: zoom-in;
+            transition: transform 0.4s ease;
+        }
+        .muraqqa-media.is-landscape img {
+            object-position: center center;
+        }
+        .muraqqa-media:hover img {
+            transform: scale(1.03);
+        }
+        .muraqqa-zoom-btn {
+            position: absolute;
+            right: 14px;
+            bottom: 14px;
+            z-index: 3;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(11, 11, 13, 0.86);
+            border: 1px solid var(--line-strong);
+            color: var(--gold-light);
+            font-size: 10px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+        .muraqqa-zoom-btn:hover {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.22);
+        }
+
+        /* Правая колонка: музейная табличка и стопка миниатюр */
+        .muraqqa-side {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .muraqqa-folio {
+            padding: 20px;
+            border-radius: 6px;
+            background: linear-gradient(165deg, rgba(24, 21, 18, 0.94), rgba(12, 12, 14, 0.97));
+            border: 1px solid var(--line-strong);
+            border-top: 2px solid var(--gold);
+            box-shadow: inset 0 0 26px rgba(212, 175, 55, 0.05);
+        }
+        .muraqqa-folio-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+            border-bottom: 1px dashed rgba(212, 175, 55, 0.3);
+        }
+        .muraqqa-roman {
+            color: var(--gold-light);
+            font-size: 11px;
+            letter-spacing: 2.4px;
+            text-transform: uppercase;
+        }
+        .muraqqa-arrows {
+            display: flex;
+            gap: 6px;
+        }
+        .muraqqa-arrow {
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            background: rgba(14, 14, 16, 0.92);
+            border: 1px solid var(--line);
+            color: var(--gold-light);
+            font-size: 14px;
+            line-height: 1;
+        }
+        .muraqqa-arrow:hover:not(:disabled) {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.18);
+        }
+        .muraqqa-arrow:disabled {
+            opacity: 0.25;
+        }
+        .muraqqa-caption {
+            margin: 0;
+            color: var(--text);
+            font-size: 13.5px;
+            line-height: 1.72;
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
+        .muraqqa-caption.is-empty {
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        /* Редактирование подписи владельцем */
+        .muraqqa-edit-caption-btn {
+            width: 100%;
+            margin-top: 12px;
+            padding: 7px 10px;
+            border-radius: 3px;
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid var(--line);
+            color: var(--gold-light);
+            font-size: 10px;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        .muraqqa-edit-caption-btn:hover {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.18);
+        }
+        .muraqqa-caption-editor {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .muraqqa-caption-textarea {
+            width: 100%;
+            min-height: 76px;
+            padding: 9px 11px;
+            background: var(--panel-dark);
+            border: 1px solid var(--line-strong);
+            border-radius: 4px;
+            color: var(--text);
+            font-size: 13px;
+            line-height: 1.55;
+            resize: vertical;
+            outline: none;
+        }
+        .muraqqa-caption-textarea:focus {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.22);
+        }
+        .muraqqa-caption-editor-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .muraqqa-caption-save {
+            flex: 1.3;
+            padding: 7px 10px;
+            border-radius: 3px;
+            background: linear-gradient(90deg, #b89947, #d4af37, #b89947);
+            border: 1px solid var(--gold-light);
+            color: #121008;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+        }
+        .muraqqa-caption-save:hover:not(:disabled) {
+            background: linear-gradient(90deg, #d4af37, #fbe8a6, #d4af37);
+        }
+        .muraqqa-caption-cancel {
+            flex: 1;
+            padding: 7px 10px;
+            border-radius: 3px;
+            background: var(--panel-dark);
+            border: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+        }
+        .muraqqa-caption-cancel:hover:not(:disabled) {
+            border-color: var(--gold-soft);
+            color: var(--gold-light);
+        }
+
+        .muraqqa-owner-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .muraqqa-order-btn {
+            flex: 1;
+            padding: 7px 8px;
+            border-radius: 3px;
+            background: rgba(212, 175, 55, 0.09);
+            border: 1px solid var(--line);
+            color: var(--gold-light);
+            font-size: 10px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+        .muraqqa-order-btn:hover:not(:disabled) {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.2);
+        }
+        .muraqqa-order-btn:disabled {
+            opacity: 0.3;
+        }
+
+        .muraqqa-stack-label {
+            color: var(--gold-soft);
+            font-size: 10px;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .muraqqa-stack {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            max-height: 320px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+        .muraqqa-thumb {
+            position: relative;
+            aspect-ratio: 3 / 4;
+            padding: 3px;
+            border-radius: 4px;
+            background: rgba(13, 13, 15, 0.95);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            overflow: hidden;
+            opacity: 0.62;
+            transition: opacity 0.22s ease, border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .muraqqa-thumb:hover,
+        .muraqqa-thumb.active {
+            opacity: 1;
+            border-color: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 0 14px rgba(212, 175, 55, 0.34);
+        }
+        .muraqqa-thumb.is-dragging {
+            opacity: 0.35;
+        }
+        .muraqqa-thumb.drag-over {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 16px rgba(251, 232, 166, 0.65);
+            transform: scale(1.04);
+        }
+        .muraqqa-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 18%;
+            border-radius: 2px;
+            display: block;
+        }
+
+        .gallery-empty {
+            padding: 52px 20px;
+            text-align: center;
+            color: var(--muted);
+            border: 1px dashed var(--line);
+            border-radius: 6px;
+            background: rgba(10, 10, 12, 0.5);
+            font-size: 13px;
+            font-style: italic;
+        }
+
+        .gallery-delete {
+            width: 100%;
+            margin-top: 10px;
+            padding: 8px 10px;
+            border-radius: 3px;
+            color: #d7a29a;
+            background: rgba(70, 20, 20, 0.28);
+            border: 1px solid rgba(180, 90, 80, 0.35);
+            font-size: 10px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+        .gallery-delete:hover {
+            border-color: #c77b70;
+            background: rgba(120, 35, 30, 0.35);
+        }
+
+        .gallery-login-panel,
+        .gallery-editor-panel {
+            margin-top: 22px;
+            padding: 18px 20px;
+            background: rgba(10, 10, 12, 0.82);
+            border: 1px solid var(--line);
+            border-top: 2px solid var(--gold);
+            border-radius: 6px;
+            text-align: center;
+            max-width: 560px;
+            width: 100%;
+            align-self: center;
+        }
+        .gallery-panel-title {
+            color: var(--gold-light);
+            font-size: 13px;
+            font-weight: normal;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            margin: 0 0 12px;
+        }
+        .gallery-field {
+            display: block;
+            width: 100%;
+            margin: 8px 0;
+            padding: 10px 12px;
+            color: var(--text);
+            background: var(--panel-dark);
+            border: 1px solid var(--line);
+            border-radius: 3px;
+            outline: none;
+            font-size: 12.5px;
+        }
+        .gallery-field:focus {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Кастомная кнопка выбора файлов */
+        .gallery-file-picker {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            width: 100%;
+            margin: 8px 0;
+            padding: 7px 9px 7px 12px;
+            background: var(--panel-dark);
+            border: 1px dashed var(--line-strong);
+            border-radius: 4px;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+        .gallery-file-picker:hover {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.08);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.16);
+        }
+        .gallery-file-input {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 2;
+        }
+        .gallery-file-picker-name {
+            color: var(--muted);
+            font-size: 11.5px;
+            text-align: left;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            flex: 1;
+        }
+        .gallery-file-picker-name.has-files {
+            color: var(--gold-light);
+        }
+        .gallery-file-picker-btn {
+            flex-shrink: 0;
+            padding: 7px 12px;
+            background: linear-gradient(145deg, #262014, #141214);
+            border: 1px solid var(--gold-soft);
+            border-radius: 3px;
+            color: var(--gold-light);
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            pointer-events: none;
+        }
+
+        .gallery-action {
+            width: 100%;
+            margin-top: 6px;
+            padding: 10px 14px;
+            background: linear-gradient(145deg, #211b10, #111012);
+            border: 1px solid var(--line-strong);
+            border-radius: 4px;
+            color: var(--gold-light);
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: 0.25s ease;
+        }
+        .gallery-action:hover:not(:disabled) {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.16);
+        }
+
+        .gallery-hint,
+        .gallery-status {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.55;
+            text-align: center;
+            margin: 8px 0 0;
+        }
+        .gallery-status.error { color: #e18b82; }
+        .gallery-status.success { color: #9bc99b; }
+
+        .gallery-drawer-footer {
+            margin-top: auto;
+            padding-top: 22px;
+        }
+        .gallery-drawer-footer-inner {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            padding-top: 12px;
+            border-top: 1px dashed rgba(212, 175, 55, 0.2);
+        }
+        .gallery-owner-trigger {
+            background: none;
+            border: none;
+            padding: 4px 6px;
+            color: var(--muted);
+            font-size: 10.5px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: rgba(212, 175, 55, 0.35);
+        }
+        .gallery-owner-trigger:hover {
+            color: var(--gold-light);
+            text-decoration-color: var(--gold);
+        }
+
+        .gallery-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 12px;
+            padding: 45px 20px 25px;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(7px);
+        }
+        .gallery-lightbox[hidden],
+        .gallery-backdrop[hidden],
+        .gallery-login-panel[hidden],
+        .gallery-editor-panel[hidden],
+        .gallery-drawer-footer-inner [hidden] {
+            display: none !important;
+        }
+        .gallery-lightbox img {
+            display: block;
+            max-width: min(92vw, 1020px);
+            max-height: 80vh;
+            object-fit: contain;
+            border: 1px solid var(--gold);
+            box-shadow: 0 0 35px rgba(0, 0, 0, 0.85);
+        }
+        .gallery-lightbox-caption {
+            color: var(--gold-light);
+            font-size: 13.5px;
+            text-align: center;
+            max-width: 90%;
+        }
+        .gallery-lightbox-close {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            width: 42px;
+            height: 42px;
+            color: var(--gold-light);
+            background: rgba(15, 15, 15, 0.8);
+            border: 1px solid var(--line);
+            font-size: 27px;
+            line-height: 1;
+        }
+
         /* ========================================= */
-        /* МОДАЛЬНОЕ ОКНО                            */
+        /* МОДАЛЬНЫЕ ОКНА                            */
         /* ========================================= */
         .modal-overlay { 
             position: fixed; 
@@ -678,7 +1312,6 @@
         
         .modal-actions { display: flex; gap: 12px; margin-top: 20px; }
         
-        /* УЛУЧШЕННАЯ ИНТЕРАКТИВНАЯ КНОПКА ОТПРАВКИ В МОДАЛЬНОМ ОКНЕ */
         .modal-submit-btn { 
             flex: 2; 
             padding: 12px; 
@@ -784,6 +1417,28 @@
             .tab-btn { font-size: 11px; padding: 9px 6px; min-width: 45%; flex-grow: 1; }
             .tab-content { padding: 16px 14px; font-size: 13.5px; }
             p { text-align: left; }
+            .gallery-drawer,
+            .gallery-drawer.open {
+                width: 100vw;
+            }
+            .muraqqa-diptych {
+                grid-template-columns: 100%;
+            }
+            .gallery-drawer-tab {
+                top: auto;
+                bottom: 18px;
+                right: 16px;
+                transform: none;
+                writing-mode: horizontal-tb;
+                border: 1px solid var(--line-strong);
+                border-radius: 999px;
+                padding: 10px 16px;
+            }
+            .gallery-drawer-tab.is-open {
+                right: 16px;
+                opacity: 0;
+                pointer-events: none;
+            }
         }
 
         @media (max-width: 480px) {
@@ -794,7 +1449,6 @@
             .sheet-content { padding: 15px 10px; }
             .tab-content { padding: 12px 10px; }
 
-            /* Идеальная компоновка репутации на узких экранах */
             .rep-card-top {
                 flex-direction: column;
                 align-items: flex-start;
@@ -944,7 +1598,86 @@
     </div>
 </div>
 
-<!-- МОДАЛЬНОЕ ОКНО -->
+<!-- ========================================================= -->
+<!-- ШИРОКАЯ ШКАТУЛКА ГАЛЕРЕИ: МУРАКАА / ДИПТИХ                 -->
+<!-- ========================================================= -->
+<button type="button" class="gallery-drawer-tab" id="galleryDrawerTab" aria-expanded="false" aria-controls="galleryDrawer">
+    <span>✦ Галерея</span>
+    <span class="gallery-drawer-count" id="galleryCountBadge">0</span>
+</button>
+
+<div class="gallery-backdrop" id="galleryBackdrop" hidden></div>
+
+<aside class="gallery-drawer" id="galleryDrawer" aria-hidden="true" aria-label="Галерея персонажа">
+    <div class="gallery-drawer-header">
+        <div>
+            <span class="gallery-kicker">✦ Муракаа • Портретный архив ✦</span>
+            <h2 class="gallery-drawer-title">Галерея</h2>
+        </div>
+        <button type="button" class="gallery-drawer-close" id="galleryDrawerClose" aria-label="Закрыть галерею">×</button>
+    </div>
+
+    <div class="gallery-drawer-body">
+        <div id="galleryShowcaseHost">
+            <div class="gallery-empty">Галерея открывает свои двери...</div>
+        </div>
+
+        <div class="gallery-login-panel" id="galleryLoginPanel" hidden>
+            <h3 class="gallery-panel-title">Доступ владельца</h3>
+            <input
+                type="password"
+                class="gallery-field"
+                id="galleryPassword"
+                placeholder="Индивидуальный пароль персонажа"
+                autocomplete="current-password"
+            >
+            <button type="button" class="gallery-action" id="galleryEnterButton">
+                Открыть управление
+            </button>
+            <p class="gallery-status" id="galleryLoginStatus" aria-live="polite"></p>
+        </div>
+
+        <div class="gallery-editor-panel" id="galleryEditorPanel" hidden>
+            <h3 class="gallery-panel-title">Управление фотографиями</h3>
+            <label class="gallery-file-picker" for="galleryFiles">
+                <input
+                    type="file"
+                    class="gallery-file-input"
+                    id="galleryFiles"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                    multiple
+                >
+                <span class="gallery-file-picker-name" id="galleryFilesLabel">Файлы не выбраны</span>
+                <span class="gallery-file-picker-btn">Выбрать файлы</span>
+            </label>
+            <input
+                type="text"
+                class="gallery-field"
+                id="galleryCaption"
+                maxlength="150"
+                placeholder="Общая подпись к выбранным фото (необязательно)"
+            >
+            <button type="button" class="gallery-action" id="galleryUploadButton">
+                ↑ Загрузить фотографии
+            </button>
+            <p class="gallery-hint">JPEG, PNG, WEBP или GIF. До 15 МБ на файл. Публикация сразу. Перетаскивайте миниатюры в «Все образы», чтобы менять порядок.</p>
+            <p class="gallery-status" id="galleryUploadStatus" aria-live="polite"></p>
+        </div>
+
+        <div class="gallery-drawer-footer">
+            <div class="gallery-drawer-footer-inner">
+                <button type="button" class="gallery-owner-trigger" id="galleryLoginButton">
+                    ⚿ управление галереей
+                </button>
+                <button type="button" class="gallery-owner-trigger" id="galleryLogoutButton" hidden>
+                    выйти из редактора
+                </button>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- МОДАЛЬНОЕ ОКНО ЛЕТОПИСИ -->
 <div class="modal-overlay" id="infoModal">
     <div class="modal-card treasury-modal-card">
         <div class="modal-header">
@@ -1078,7 +1811,6 @@
         audio.currentTime = percent * audio.duration;
     }
 
-    // Эффект «пуньк» при клике (исправлен, чтобы не блокировать ссылки)
     window.addEventListener('click', (e) => {
         if (e.target.closest('a') || e.target.closest('.tab-btn') || e.target.closest('button')) return;
 
@@ -1111,8 +1843,60 @@
     function closeModal() { document.getElementById('infoModal').style.display = 'none'; }
     document.getElementById('infoModal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
 
+    function closeGalleryDrawer() {
+        const drawer = document.getElementById('galleryDrawer');
+        const backdrop = document.getElementById('galleryBackdrop');
+        const tab = document.getElementById('galleryDrawerTab');
+        if (!drawer || !drawer.classList.contains('open')) return;
+        drawer.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+        if (tab) {
+            tab.classList.remove('is-open');
+            tab.setAttribute('aria-expanded', 'false');
+        }
+        if (backdrop) {
+            backdrop.classList.remove('visible');
+            setTimeout(() => {
+                if (!drawer.classList.contains('open')) backdrop.hidden = true;
+            }, 300);
+        }
+    }
+
+    function openGalleryDrawer() {
+        const drawer = document.getElementById('galleryDrawer');
+        const backdrop = document.getElementById('galleryBackdrop');
+        const tab = document.getElementById('galleryDrawerTab');
+        if (!drawer) return;
+        if (backdrop) {
+            backdrop.hidden = false;
+            requestAnimationFrame(() => backdrop.classList.add('visible'));
+        }
+        drawer.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+        if (tab) {
+            tab.classList.add('is-open');
+            tab.setAttribute('aria-expanded', 'true');
+        }
+    }
+
     document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') { closeModal(); closeTreasuryModal(); }
+        if (e.key === 'Escape') {
+            const lightbox = document.getElementById('galleryLightbox');
+            if (lightbox && !lightbox.hidden) {
+                lightbox.hidden = true;
+                return;
+            }
+            if (document.activeElement && document.activeElement.classList.contains('muraqqa-caption-textarea')) {
+                return;
+            }
+            closeModal();
+            closeTreasuryModal();
+            closeGalleryDrawer();
+        } else if (document.getElementById('galleryDrawer')?.classList.contains('open')) {
+            if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+            if (e.key === 'ArrowLeft') window.stepGallerySlide?.(-1);
+            if (e.key === 'ArrowRight') window.stepGallerySlide?.(1);
+        }
     });
 
     function toggleCustomSelect(e) {
@@ -1335,7 +2119,6 @@
             const avg = Math.round(totalPoints / count);
             const avgLvlInfo = getReputationLevel(avg);
 
-            // Собираем общую репутацию со шкалой + все остальные категории
             stackContainer.innerHTML = `
                 <div class="rep-card main-banner">
                     <div class="rep-card-top">
@@ -1356,6 +2139,928 @@
 
     document.addEventListener('DOMContentLoaded', loadReputation);
 </script>
+
+<script type="module">
+import { createClient } from
+    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+/* ============================================================
+   НАСТРОЙКИ SUPABASE
+   ============================================================ */
+const SUPABASE_URL = 'https://cgvgnvtocyohlkgddcax.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_L7zGwqHzd0bNObLUa1VkVw_YLsjh1mQ';
+
+/* === НАСТРОЙКА ДЛЯ КАЖДОГО ПЕРСОНАЖА === */
+const CHARACTER_ID = 'hur-an-nisa';
+const CHARACTER_LOGIN_EMAIL = 'character-hur-an-nisa@characters.invalid';
+
+/* === НАСТРОЙКИ CLOUDINARY (25 ГБ) === */
+const CLOUDINARY_CLOUD_NAME = 'yggrqvef';
+const CLOUDINARY_UPLOAD_PRESET = 'safaviyye_gallery';
+
+const BUCKET = 'character-gallery';
+const MAX_FILE_SIZE = 15 * 1024 * 1024;
+const ORDER_STORAGE_KEY = `gallery_order_${CHARACTER_ID}`;
+
+/* ============================================================
+   DOM-ЭЛЕМЕНТЫ
+   ============================================================ */
+const galleryElements = {
+    drawer:         document.getElementById('galleryDrawer'),
+    drawerTab:      document.getElementById('galleryDrawerTab'),
+    drawerClose:    document.getElementById('galleryDrawerClose'),
+    backdrop:       document.getElementById('galleryBackdrop'),
+    countBadge:     document.getElementById('galleryCountBadge'),
+    showcaseHost:   document.getElementById('galleryShowcaseHost'),
+    loginButton:    document.getElementById('galleryLoginButton'),
+    logoutButton:   document.getElementById('galleryLogoutButton'),
+    loginPanel:     document.getElementById('galleryLoginPanel'),
+    editorPanel:    document.getElementById('galleryEditorPanel'),
+    password:       document.getElementById('galleryPassword'),
+    enterButton:    document.getElementById('galleryEnterButton'),
+    loginStatus:    document.getElementById('galleryLoginStatus'),
+    files:          document.getElementById('galleryFiles'),
+    filesLabel:     document.getElementById('galleryFilesLabel'),
+    caption:        document.getElementById('galleryCaption'),
+    uploadButton:   document.getElementById('galleryUploadButton'),
+    uploadStatus:   document.getElementById('galleryUploadStatus')
+};
+
+/* ============================================================
+   СОСТОЯНИЕ
+   ============================================================ */
+let supabase = null;
+let isOwner = false;
+let galleryPhotos = [];
+let activeSlideIndex = 0;
+let editingCaptionPhotoId = null;
+let draggedPhotoId = null;
+let supportsSortOrderColumn = true;
+
+/* ============================================================
+   УТИЛИТЫ
+   ============================================================ */
+function toRoman(num) {
+    const map = [
+        [1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'],
+        [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'],
+        [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']
+    ];
+    let n = Math.max(1, num);
+    let out = '';
+    for (const [val, sym] of map) {
+        while (n >= val) { out += sym; n -= val; }
+    }
+    return out;
+}
+
+function setStatus(element, text, type = '') {
+    if (!element) return;
+    element.textContent = text;
+    element.className = 'gallery-status' + (type ? ' ' + type : '');
+}
+
+function readLocalOrder() {
+    try {
+        const raw = localStorage.getItem(ORDER_STORAGE_KEY);
+        const parsed = JSON.parse(raw || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+    } catch {
+        return [];
+    }
+}
+
+function saveLocalOrder(photos) {
+    try {
+        localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(photos.map(p => p.id)));
+    } catch {
+        /* ignore storage quota errors */
+    }
+}
+
+function applySavedOrder(rows) {
+    const localIds = readLocalOrder();
+    const indexMap = new Map(localIds.map((id, idx) => [id, idx]));
+
+    return [...rows].sort((a, b) => {
+        const aOrder = typeof a.sort_order === 'number' ? a.sort_order : 0;
+        const bOrder = typeof b.sort_order === 'number' ? b.sort_order : 0;
+        if (aOrder !== bOrder) return aOrder - bOrder;
+
+        const aLocal = indexMap.has(a.id) ? indexMap.get(a.id) : Number.MAX_SAFE_INTEGER;
+        const bLocal = indexMap.has(b.id) ? indexMap.get(b.id) : Number.MAX_SAFE_INTEGER;
+        if (aLocal !== bLocal) return aLocal - bLocal;
+
+        return String(b.created_at || '').localeCompare(String(a.created_at || ''));
+    });
+}
+
+function updateSelectedFilesLabel() {
+    if (!galleryElements.files || !galleryElements.filesLabel) return;
+    const files = Array.from(galleryElements.files.files || []);
+
+    if (!files.length) {
+        galleryElements.filesLabel.textContent = 'Файлы не выбраны';
+        galleryElements.filesLabel.classList.remove('has-files');
+        return;
+    }
+
+    galleryElements.filesLabel.textContent = files.length === 1
+        ? files[0].name
+        : `Выбрано файлов: ${files.length}`;
+    galleryElements.filesLabel.classList.add('has-files');
+}
+
+/* ============================================================
+   URL КАРТИНКИ
+   ============================================================ */
+function publicImageUrl(storagePath) {
+    if (!storagePath) return '';
+    if (storagePath.startsWith('http://') || storagePath.startsWith('https://')) {
+        return storagePath;
+    }
+    return supabase.storage.from(BUCKET).getPublicUrl(storagePath).data.publicUrl;
+}
+
+/* ============================================================
+   ПОКАЗ СОСТОЯНИЯ ГАЛЕРЕИ (кнопки входа/редактора)
+   ============================================================ */
+function showGalleryState() {
+    if (!isOwner) editingCaptionPhotoId = null;
+    if (galleryElements.loginButton)   galleryElements.loginButton.hidden = isOwner;
+    if (galleryElements.logoutButton)  galleryElements.logoutButton.hidden = !isOwner;
+    if (galleryElements.loginPanel)    galleryElements.loginPanel.hidden = true;
+    if (galleryElements.editorPanel)   galleryElements.editorPanel.hidden = !isOwner;
+    renderGallery();
+}
+
+/* ============================================================
+   ПЕРЕКЛЮЧЕНИЕ СЛАЙДОВ
+   ============================================================ */
+function stepGallerySlide(delta) {
+    if (!galleryPhotos.length) return;
+    editingCaptionPhotoId = null;
+    activeSlideIndex = (activeSlideIndex + delta + galleryPhotos.length) % galleryPhotos.length;
+    renderGallery();
+}
+window.stepGallerySlide = stepGallerySlide;
+
+/* ============================================================
+   СОХРАНЕНИЕ ПОДПИСИ И ПОРЯДКА
+   ============================================================ */
+async function updatePhotoCaption(photo, nextCaption, saveButton) {
+    if (!isOwner || !supabase) return;
+
+    const cleanCaption = nextCaption.trim().slice(0, 150);
+    if (saveButton) saveButton.disabled = true;
+
+    const { error } = await supabase
+        .from('character_gallery_photos')
+        .update({ caption: cleanCaption })
+        .eq('id', photo.id)
+        .eq('character_id', CHARACTER_ID);
+
+    if (error) {
+        console.error('Caption update error:', error);
+        if (saveButton) saveButton.disabled = false;
+        setStatus(
+            galleryElements.uploadStatus,
+            'Не удалось сохранить описание: ' + error.message,
+            'error'
+        );
+        return;
+    }
+
+    galleryPhotos = galleryPhotos.map(item =>
+        String(item.id) === String(photo.id)
+            ? { ...item, caption: cleanCaption }
+            : item
+    );
+    editingCaptionPhotoId = null;
+    setStatus(galleryElements.uploadStatus, '✓ Описание кадра обновлено.', 'success');
+    renderGallery();
+}
+
+async function persistGalleryOrder(nextPhotos) {
+    galleryPhotos = nextPhotos.map((photo, idx) => ({
+        ...photo,
+        sort_order: idx + 1
+    }));
+    saveLocalOrder(galleryPhotos);
+    renderGallery();
+
+    if (!supportsSortOrderColumn || !supabase) return;
+
+    const updates = galleryPhotos.map(photo =>
+        supabase
+            .from('character_gallery_photos')
+            .update({ sort_order: photo.sort_order })
+            .eq('id', photo.id)
+            .eq('character_id', CHARACTER_ID)
+    );
+
+    const results = await Promise.all(updates);
+    const failed = results.find(r => r.error);
+
+    if (failed) {
+        console.warn('Order DB update fallback:', failed.error);
+        if (String(failed.error.message || '').toLowerCase().includes('sort_order')) {
+            supportsSortOrderColumn = false;
+        }
+        setStatus(
+            galleryElements.uploadStatus,
+            'Порядок сохранён локально. Чтобы он синхронизировался у всех, добавьте колонку sort_order в Supabase.',
+            ''
+        );
+    } else {
+        setStatus(galleryElements.uploadStatus, '✓ Порядок кадров сохранён.', 'success');
+    }
+}
+
+async function moveGalleryPhoto(fromIndex, toIndex) {
+    if (!isOwner) return;
+    if (toIndex < 0 || toIndex >= galleryPhotos.length || fromIndex === toIndex) return;
+
+    editingCaptionPhotoId = null;
+    const copy = [...galleryPhotos];
+    const [moved] = copy.splice(fromIndex, 1);
+    copy.splice(toIndex, 0, moved);
+    activeSlideIndex = toIndex;
+    await persistGalleryOrder(copy);
+}
+
+/* ============================================================
+   РЕНДЕР ГАЛЕРЕИ (МУРАККАА)
+   ============================================================ */
+function renderGallery() {
+    const host = galleryElements.showcaseHost;
+    const total = galleryPhotos.length;
+
+    if (galleryElements.countBadge) {
+        galleryElements.countBadge.textContent = String(total);
+    }
+    if (!host) return;
+
+    host.replaceChildren();
+
+    if (!total) {
+        const empty = document.createElement('div');
+        empty.className = 'gallery-empty';
+        empty.textContent = 'В шкатулке пока нет кадров. Здесь появятся портреты и сцены персонажа.';
+        host.appendChild(empty);
+        return;
+    }
+
+    if (activeSlideIndex >= total) activeSlideIndex = 0;
+
+    const current = galleryPhotos[activeSlideIndex];
+    const currentUrl = publicImageUrl(current.storage_path);
+    const isEditingCaption = isOwner && String(editingCaptionPhotoId) === String(current.id);
+
+    const diptych = document.createElement('div');
+    diptych.className = 'muraqqa-diptych';
+
+    /* ---- Левая створка: арка с изображением ---- */
+    const archFrame = document.createElement('div');
+    archFrame.className = 'muraqqa-arch-frame';
+
+    const archInner = document.createElement('div');
+    archInner.className = 'muraqqa-arch-inner';
+
+    const media = document.createElement('div');
+    media.className = 'muraqqa-media';
+
+    const image = document.createElement('img');
+    image.src = currentUrl;
+    image.alt = current.caption || 'Фотография персонажа';
+    image.addEventListener('load', () => {
+        if (image.naturalWidth && image.naturalHeight) {
+            media.classList.toggle('is-landscape', image.naturalWidth > image.naturalHeight * 1.35);
+        }
+    });
+    image.addEventListener('click', () => openGalleryLightbox(currentUrl, current.caption || ''));
+
+    const zoomBtn = document.createElement('button');
+    zoomBtn.type = 'button';
+    zoomBtn.className = 'muraqqa-zoom-btn';
+    zoomBtn.textContent = 'Во весь экран';
+    zoomBtn.addEventListener('click', () => openGalleryLightbox(currentUrl, current.caption || ''));
+
+    media.append(image, zoomBtn);
+    archInner.appendChild(media);
+    archFrame.appendChild(archInner);
+
+    /* ---- Правая створка: описание и миниатюры ---- */
+    const side = document.createElement('div');
+    side.className = 'muraqqa-side';
+
+    const folio = document.createElement('div');
+    folio.className = 'muraqqa-folio';
+
+    const folioHead = document.createElement('div');
+    folioHead.className = 'muraqqa-folio-head';
+
+    const roman = document.createElement('span');
+    roman.className = 'muraqqa-roman';
+    roman.textContent = `Лист ${toRoman(activeSlideIndex + 1)} / ${toRoman(total)}`;
+
+    const arrows = document.createElement('div');
+    arrows.className = 'muraqqa-arrows';
+
+    const prevBtn = document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.className = 'muraqqa-arrow';
+    prevBtn.textContent = '←';
+    prevBtn.disabled = total <= 1;
+    prevBtn.setAttribute('aria-label', 'Предыдущий кадр');
+    prevBtn.addEventListener('click', () => stepGallerySlide(-1));
+
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'muraqqa-arrow';
+    nextBtn.textContent = '→';
+    nextBtn.disabled = total <= 1;
+    nextBtn.setAttribute('aria-label', 'Следующий кадр');
+    nextBtn.addEventListener('click', () => stepGallerySlide(1));
+
+    arrows.append(prevBtn, nextBtn);
+    folioHead.append(roman, arrows);
+    folio.appendChild(folioHead);
+
+    if (isEditingCaption) {
+        const editorWrap = document.createElement('div');
+        editorWrap.className = 'muraqqa-caption-editor';
+
+        const textarea = document.createElement('textarea');
+        textarea.className = 'muraqqa-caption-textarea';
+        textarea.maxLength = 150;
+        textarea.placeholder = 'Введите описание кадра (оставьте пустым, чтобы убрать подпись)...';
+        textarea.value = current.caption || '';
+
+        const editorActions = document.createElement('div');
+        editorActions.className = 'muraqqa-caption-editor-actions';
+
+        const saveBtn = document.createElement('button');
+        saveBtn.type = 'button';
+        saveBtn.className = 'muraqqa-caption-save';
+        saveBtn.textContent = 'Сохранить';
+        saveBtn.addEventListener('click', () =>
+            updatePhotoCaption(current, textarea.value, saveBtn)
+        );
+
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'muraqqa-caption-cancel';
+        cancelBtn.textContent = 'Отмена';
+        cancelBtn.addEventListener('click', () => {
+            editingCaptionPhotoId = null;
+            renderGallery();
+        });
+
+        textarea.addEventListener('keydown', event => {
+            if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+                event.preventDefault();
+                updatePhotoCaption(current, textarea.value, saveBtn);
+            } else if (event.key === 'Escape') {
+                event.preventDefault();
+                event.stopPropagation();
+                editingCaptionPhotoId = null;
+                renderGallery();
+            }
+        });
+
+        editorActions.append(saveBtn, cancelBtn);
+        editorWrap.append(textarea, editorActions);
+        folio.appendChild(editorWrap);
+
+        requestAnimationFrame(() => {
+            textarea.focus();
+            textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+        });
+    } else {
+        const captionEl = document.createElement('p');
+        captionEl.className = 'muraqqa-caption' + (current.caption ? '' : ' is-empty');
+        captionEl.textContent = current.caption || 'Без подписи';
+        folio.appendChild(captionEl);
+    }
+
+    if (isOwner) {
+        if (!isEditingCaption) {
+            const editCaptionBtn = document.createElement('button');
+            editCaptionBtn.type = 'button';
+            editCaptionBtn.className = 'muraqqa-edit-caption-btn';
+            editCaptionBtn.textContent = '✎ Изменить описание';
+            editCaptionBtn.addEventListener('click', () => {
+                editingCaptionPhotoId = current.id;
+                renderGallery();
+            });
+            folio.appendChild(editCaptionBtn);
+        }
+
+        if (total > 1) {
+            const ownerActions = document.createElement('div');
+            ownerActions.className = 'muraqqa-owner-actions';
+
+            const earlierBtn = document.createElement('button');
+            earlierBtn.type = 'button';
+            earlierBtn.className = 'muraqqa-order-btn';
+            earlierBtn.textContent = '← Раньше';
+            earlierBtn.disabled = activeSlideIndex === 0;
+            earlierBtn.addEventListener('click', () =>
+                moveGalleryPhoto(activeSlideIndex, activeSlideIndex - 1)
+            );
+
+            const laterBtn = document.createElement('button');
+            laterBtn.type = 'button';
+            laterBtn.className = 'muraqqa-order-btn';
+            laterBtn.textContent = 'Позже →';
+            laterBtn.disabled = activeSlideIndex === total - 1;
+            laterBtn.addEventListener('click', () =>
+                moveGalleryPhoto(activeSlideIndex, activeSlideIndex + 1)
+            );
+
+            ownerActions.append(earlierBtn, laterBtn);
+            folio.appendChild(ownerActions);
+        }
+
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.className = 'gallery-delete';
+        deleteButton.textContent = 'Удалить этот кадр';
+        deleteButton.addEventListener('click', () => deleteGalleryPhoto(current, deleteButton));
+        folio.appendChild(deleteButton);
+    }
+
+    side.appendChild(folio);
+
+    /* ---- Миниатюры ---- */
+    if (total > 1) {
+        const stackBlock = document.createElement('div');
+
+        const stackLabel = document.createElement('div');
+        stackLabel.className = 'muraqqa-stack-label';
+        stackLabel.textContent = isOwner
+            ? 'Все образы (перетащите для порядка)'
+            : 'Все образы';
+
+        const stack = document.createElement('div');
+        stack.className = 'muraqqa-stack';
+
+        galleryPhotos.forEach((photo, idx) => {
+            const thumbBtn = document.createElement('button');
+            thumbBtn.type = 'button';
+            thumbBtn.className = 'muraqqa-thumb' + (idx === activeSlideIndex ? ' active' : '');
+            thumbBtn.title = photo.caption || `Кадр ${idx + 1}`;
+            thumbBtn.draggable = isOwner;
+
+            const thumbImg = document.createElement('img');
+            thumbImg.src = publicImageUrl(photo.storage_path);
+            thumbImg.alt = photo.caption || `Кадр ${idx + 1}`;
+            thumbImg.loading = 'lazy';
+            thumbBtn.appendChild(thumbImg);
+
+            thumbBtn.addEventListener('click', () => {
+                editingCaptionPhotoId = null;
+                activeSlideIndex = idx;
+                renderGallery();
+            });
+
+            if (isOwner) {
+                thumbBtn.addEventListener('dragstart', event => {
+                    draggedPhotoId = photo.id;
+                    thumbBtn.classList.add('is-dragging');
+                    if (event.dataTransfer) {
+                        event.dataTransfer.effectAllowed = 'move';
+                        event.dataTransfer.setData('text/plain', String(photo.id));
+                    }
+                });
+
+                thumbBtn.addEventListener('dragover', event => {
+                    event.preventDefault();
+                    if (draggedPhotoId && draggedPhotoId !== photo.id) {
+                        thumbBtn.classList.add('drag-over');
+                    }
+                });
+
+                thumbBtn.addEventListener('dragleave', () => {
+                    thumbBtn.classList.remove('drag-over');
+                });
+
+                thumbBtn.addEventListener('drop', async event => {
+                    event.preventDefault();
+                    thumbBtn.classList.remove('drag-over');
+                    const sourceId = draggedPhotoId || event.dataTransfer?.getData('text/plain');
+                    if (!sourceId || sourceId === photo.id) return;
+
+                    const fromIndex = galleryPhotos.findIndex(
+                        item => String(item.id) === String(sourceId)
+                    );
+                    if (fromIndex !== -1 && fromIndex !== idx) {
+                        await moveGalleryPhoto(fromIndex, idx);
+                    }
+                });
+
+                thumbBtn.addEventListener('dragend', () => {
+                    draggedPhotoId = null;
+                    stack.querySelectorAll('.muraqqa-thumb').forEach(el => {
+                        el.classList.remove('is-dragging', 'drag-over');
+                    });
+                });
+            }
+
+            stack.appendChild(thumbBtn);
+        });
+
+        stackBlock.append(stackLabel, stack);
+        side.appendChild(stackBlock);
+    }
+
+    diptych.append(archFrame, side);
+    host.appendChild(diptych);
+}
+
+/* ============================================================
+   ЛАЙТБОКС
+   ============================================================ */
+function openGalleryLightbox(src, caption) {
+    let lightbox = document.getElementById('galleryLightbox');
+
+    if (!lightbox) {
+        lightbox = document.createElement('div');
+        lightbox.id = 'galleryLightbox';
+        lightbox.className = 'gallery-lightbox';
+        lightbox.hidden = true;
+
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'gallery-lightbox-close';
+        close.textContent = '×';
+        close.setAttribute('aria-label', 'Закрыть фотографию');
+        close.addEventListener('click', () => { lightbox.hidden = true; });
+
+        const image = document.createElement('img');
+        image.id = 'galleryLargeImage';
+        image.alt = '';
+
+        const text = document.createElement('p');
+        text.id = 'galleryLargeCaption';
+        text.className = 'gallery-lightbox-caption';
+
+        lightbox.append(close, image, text);
+        lightbox.addEventListener('click', event => {
+            if (event.target === lightbox) lightbox.hidden = true;
+        });
+
+        document.body.appendChild(lightbox);
+    }
+
+    document.getElementById('galleryLargeImage').src = src;
+    document.getElementById('galleryLargeCaption').textContent = caption || '';
+    lightbox.hidden = false;
+}
+
+/* ============================================================
+   ЗАГРУЗКА СПИСКА ФОТО ИЗ SUPABASE
+   ============================================================ */
+async function loadGallery() {
+    if (!supabase) return;
+
+    let query = supabase
+        .from('character_gallery_photos')
+        .select('*')
+        .eq('character_id', CHARACTER_ID);
+
+    if (supportsSortOrderColumn) {
+        query = query
+            .order('sort_order', { ascending: true })
+            .order('created_at', { ascending: false });
+    } else {
+        query = query.order('created_at', { ascending: false });
+    }
+
+    let { data, error } = await query;
+
+    if (error && supportsSortOrderColumn) {
+        supportsSortOrderColumn = false;
+        ({ data, error } = await supabase
+            .from('character_gallery_photos')
+            .select('id, character_id, storage_path, caption, created_at')
+            .eq('character_id', CHARACTER_ID)
+            .order('created_at', { ascending: false }));
+    }
+
+    if (error) {
+        console.error('Gallery load error:', error);
+        if (galleryElements.showcaseHost) {
+            galleryElements.showcaseHost.innerHTML = '';
+            const empty = document.createElement('div');
+            empty.className = 'gallery-empty';
+            empty.textContent = 'Не удалось загрузить галерею. Проверьте настройки Supabase.';
+            galleryElements.showcaseHost.appendChild(empty);
+        }
+        return;
+    }
+
+    galleryPhotos = applySavedOrder(data || []);
+    activeSlideIndex = 0;
+    editingCaptionPhotoId = null;
+    renderGallery();
+}
+
+/* ============================================================
+   ПРОВЕРКА ВЛАДЕЛЬЦА
+   ============================================================ */
+async function checkCurrentOwner() {
+    if (!supabase) return false;
+
+    const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+    if (sessionError || !sessionData.session) return false;
+
+    const { data: userData, error: userError } = await supabase.auth.getUser();
+    if (userError || !userData.user) return false;
+
+    const { data: accessRow, error: accessError } = await supabase
+        .from('character_gallery_access')
+        .select('character_id')
+        .eq('character_id', CHARACTER_ID)
+        .eq('user_id', userData.user.id)
+        .maybeSingle();
+
+    if (accessError) {
+        console.error('Owner check error:', accessError);
+        return false;
+    }
+
+    return !!accessRow;
+}
+
+/* ============================================================
+   ВХОД / ВЫХОД
+   ============================================================ */
+async function loginToGallery() {
+    if (!supabase) return;
+
+    const password = galleryElements.password?.value || '';
+
+    if (!password) {
+        setStatus(galleryElements.loginStatus, 'Введите пароль персонажа.', 'error');
+        return;
+    }
+
+    if (galleryElements.enterButton) galleryElements.enterButton.disabled = true;
+    setStatus(galleryElements.loginStatus, 'Проверяем пароль...');
+
+    try {
+        await supabase.auth.signOut();
+
+        const { error } = await supabase.auth.signInWithPassword({
+            email: CHARACTER_LOGIN_EMAIL,
+            password
+        });
+
+        if (error) throw error;
+
+        const ownershipConfirmed = await checkCurrentOwner();
+        if (!ownershipConfirmed) {
+            await supabase.auth.signOut();
+            throw new Error('Эта учётная запись не привязана к данной анкете.');
+        }
+
+        isOwner = true;
+        if (galleryElements.password) galleryElements.password.value = '';
+        setStatus(galleryElements.loginStatus, 'Доступ подтверждён.', 'success');
+        showGalleryState();
+        await loadGallery();
+    } catch (error) {
+        console.error('Gallery login error:', error);
+        setStatus(
+            galleryElements.loginStatus,
+            error.message === 'Invalid login credentials'
+                ? 'Неверный пароль.'
+                : (error.message || 'Не удалось войти. Проверьте настройки.'),
+            'error'
+        );
+    } finally {
+        if (galleryElements.enterButton) galleryElements.enterButton.disabled = false;
+    }
+}
+
+async function logoutFromGallery() {
+    if (supabase) await supabase.auth.signOut();
+    isOwner = false;
+    editingCaptionPhotoId = null;
+    showGalleryState();
+}
+
+/* ============================================================
+   ЗАГРУЗКА ФОТО В CLOUDINARY + ЗАПИСЬ В SUPABASE
+   ============================================================ */
+async function uploadGalleryPhotos() {
+    if (!isOwner || !supabase) return;
+
+    const files = Array.from(galleryElements.files?.files || []);
+
+    if (!files.length) {
+        setStatus(galleryElements.uploadStatus, 'Сначала выберите фотографии.', 'error');
+        return;
+    }
+
+    const invalid = files.find(file =>
+        !['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(file.type) ||
+        file.size > MAX_FILE_SIZE
+    );
+
+    if (invalid) {
+        setStatus(
+            galleryElements.uploadStatus,
+            invalid.size > MAX_FILE_SIZE
+                ? 'Файл «' + invalid.name + '» превышает 15 МБ.'
+                : 'Формат файла «' + invalid.name + '» не поддерживается.',
+            'error'
+        );
+        return;
+    }
+
+    const caption = galleryElements.caption?.value.trim() || '';
+    if (galleryElements.uploadButton) galleryElements.uploadButton.disabled = true;
+
+    let uploadedCount = 0;
+    const errors = [];
+
+    const cloudinaryUrl = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
+
+    for (const file of files) {
+        setStatus(
+            galleryElements.uploadStatus,
+            'Загрузка ' + (uploadedCount + 1) + ' из ' + files.length + '...'
+        );
+
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+        formData.append('folder', `safaviyye/${CHARACTER_ID}`);
+
+        try {
+            const cloudRes = await fetch(cloudinaryUrl, { method: 'POST', body: formData });
+            const cloudData = await cloudRes.json();
+
+            if (!cloudRes.ok || !cloudData.secure_url) {
+                errors.push(
+                    file.name + ': ' + (cloudData.error?.message || 'ошибка Cloudinary')
+                );
+                continue;
+            }
+
+            const { error: insertError } = await supabase
+                .from('character_gallery_photos')
+                .insert({
+                    character_id: CHARACTER_ID,
+                    storage_path: cloudData.secure_url,
+                    caption
+                });
+
+            if (insertError) {
+                errors.push(file.name + ': ' + insertError.message);
+                continue;
+            }
+
+            uploadedCount++;
+        } catch (err) {
+            console.error('Cloudinary upload error:', err);
+            errors.push(file.name + ': сбой сети');
+        }
+    }
+
+    if (galleryElements.files) galleryElements.files.value = '';
+    updateSelectedFilesLabel();
+    if (galleryElements.caption) galleryElements.caption.value = '';
+    if (galleryElements.uploadButton) galleryElements.uploadButton.disabled = false;
+
+    await loadGallery();
+
+    if (errors.length) {
+        setStatus(
+            galleryElements.uploadStatus,
+            'Опубликовано: ' + uploadedCount + '. Ошибки: ' + errors.join(' | '),
+            uploadedCount ? '' : 'error'
+        );
+    } else {
+        setStatus(
+            galleryElements.uploadStatus,
+            '✓ Опубликовано кадров: ' + uploadedCount + '. Они уже видны посетителям.',
+            'success'
+        );
+    }
+}
+
+/* ============================================================
+   УДАЛЕНИЕ ФОТО
+   ============================================================ */
+async function deleteGalleryPhoto(photo, button) {
+    if (!isOwner || !supabase) return;
+    if (!confirm('Удалить эту фотографию из галереи?')) return;
+
+    if (button) button.disabled = true;
+
+    const { error: rowError } = await supabase
+        .from('character_gallery_photos')
+        .delete()
+        .eq('id', photo.id)
+        .eq('character_id', CHARACTER_ID);
+
+    if (rowError) {
+        alert('Не удалось удалить запись: ' + rowError.message);
+        if (button) button.disabled = false;
+        return;
+    }
+
+    if (!photo.storage_path.startsWith('http')) {
+        await supabase.storage.from(BUCKET).remove([photo.storage_path]);
+    }
+
+    await loadGallery();
+}
+
+/* ============================================================
+   ИНИЦИАЛИЗАЦИЯ
+   ============================================================ */
+function initGallery() {
+    if (galleryElements.drawerClose) {
+        galleryElements.drawerClose.addEventListener('click', () =>
+            window.closeGalleryDrawer?.()
+        );
+    }
+    if (galleryElements.backdrop) {
+        galleryElements.backdrop.addEventListener('click', () =>
+            window.closeGalleryDrawer?.()
+        );
+    }
+    if (galleryElements.drawerTab) {
+        galleryElements.drawerTab.addEventListener('click', () => {
+            const drawer = document.getElementById('galleryDrawer');
+            if (drawer?.classList.contains('open')) {
+                window.closeGalleryDrawer?.();
+            } else {
+                window.openGalleryDrawer?.();
+            }
+        });
+    }
+
+    if (galleryElements.files) {
+        galleryElements.files.addEventListener('change', updateSelectedFilesLabel);
+    }
+
+    if (!galleryElements.showcaseHost) return;
+
+    if (!SUPABASE_URL.startsWith('https://') || SUPABASE_ANON_KEY.includes('ВСТАВЬТЕ')) {
+        galleryElements.showcaseHost.innerHTML = '';
+        const notice = document.createElement('div');
+        notice.className = 'gallery-empty';
+        notice.textContent = 'Галерея будет подключена после настройки Supabase.';
+        galleryElements.showcaseHost.appendChild(notice);
+        if (galleryElements.loginButton) galleryElements.loginButton.disabled = true;
+        return;
+    }
+
+    supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+        auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: true
+        }
+    });
+
+    if (galleryElements.loginButton) {
+        galleryElements.loginButton.addEventListener('click', () => {
+            if (galleryElements.loginPanel) galleryElements.loginPanel.hidden = false;
+            galleryElements.password?.focus();
+        });
+    }
+    if (galleryElements.enterButton) {
+        galleryElements.enterButton.addEventListener('click', loginToGallery);
+    }
+    if (galleryElements.password) {
+        galleryElements.password.addEventListener('keydown', event => {
+            if (event.key === 'Enter') loginToGallery();
+        });
+    }
+    if (galleryElements.logoutButton) {
+        galleryElements.logoutButton.addEventListener('click', logoutFromGallery);
+    }
+    if (galleryElements.uploadButton) {
+        galleryElements.uploadButton.addEventListener('click', uploadGalleryPhotos);
+    }
+
+    (async () => {
+        isOwner = await checkCurrentOwner();
+        showGalleryState();
+        await loadGallery();
+    })();
+}
+
+initGallery();
+</script>
+
 <script src="chat-widget.js"></script>
 </body>
 </html>
