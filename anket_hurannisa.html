@@ -1417,27 +1417,49 @@
             .tab-btn { font-size: 11px; padding: 9px 6px; min-width: 45%; flex-grow: 1; }
             .tab-content { padding: 16px 14px; font-size: 13.5px; }
             p { text-align: left; }
+
+            /* Кнопка галереи под «Сокровищницей» в мобильной версии */
+            .gallery-drawer-tab {
+                position: static;
+                top: auto;
+                right: auto;
+                bottom: auto;
+                transform: none;
+                writing-mode: horizontal-tb;
+                width: 100%;
+                margin-top: 10px;
+                padding: 12px 14px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                background: var(--panel-dark);
+                border: 1px solid var(--line);
+                border-radius: 4px;
+                font-size: 12px;
+                font-weight: bold;
+                letter-spacing: 1.2px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            }
+            .gallery-drawer-tab:hover:not(:disabled) {
+                padding-right: 14px;
+                border-color: var(--gold);
+                background: rgba(212, 175, 55, 0.15);
+                box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+                transform: translateY(-2px);
+            }
+            .gallery-drawer-tab.is-open {
+                right: auto;
+                opacity: 1;
+                pointer-events: auto;
+            }
+
             .gallery-drawer,
             .gallery-drawer.open {
                 width: 100vw;
             }
             .muraqqa-diptych {
                 grid-template-columns: 100%;
-            }
-            .gallery-drawer-tab {
-                top: auto;
-                bottom: 18px;
-                right: 16px;
-                transform: none;
-                writing-mode: horizontal-tb;
-                border: 1px solid var(--line-strong);
-                border-radius: 999px;
-                padding: 10px 16px;
-            }
-            .gallery-drawer-tab.is-open {
-                right: 16px;
-                opacity: 0;
-                pointer-events: none;
             }
         }
 
@@ -2271,6 +2293,20 @@ function updateSelectedFilesLabel() {
     galleryElements.filesLabel.classList.add('has-files');
 }
 
+function syncGalleryTabPlacement() {
+    const tab = galleryElements.drawerTab;
+    const treasuryCard = document.querySelector('.sheet-sidebar .treasury-card');
+    if (!tab || !treasuryCard) return;
+
+    if (window.matchMedia('(max-width: 900px)').matches) {
+        if (tab.previousElementSibling !== treasuryCard) {
+            treasuryCard.insertAdjacentElement('afterend', tab);
+        }
+    } else if (tab.parentElement !== document.body) {
+        document.body.insertBefore(tab, document.getElementById('galleryBackdrop'));
+    }
+}
+
 /* ============================================================
    URL КАРТИНКИ
    ============================================================ */
@@ -2985,6 +3021,9 @@ async function deleteGalleryPhoto(photo, button) {
    ИНИЦИАЛИЗАЦИЯ
    ============================================================ */
 function initGallery() {
+    syncGalleryTabPlacement();
+    window.matchMedia('(max-width: 900px)').addEventListener('change', syncGalleryTabPlacement);
+
     if (galleryElements.drawerClose) {
         galleryElements.drawerClose.addEventListener('click', () =>
             window.closeGalleryDrawer?.()
