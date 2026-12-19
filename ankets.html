@@ -371,6 +371,32 @@
             transform: translateY(-2px);
         }
 
+        /* ========================================= */
+        /* БЛОК «ДЕТИ» ВНУТРИ ФРАКЦИИ                */
+        /* ========================================= */
+        .children-block {
+            margin-top: 18px;
+            padding: 14px 16px;
+            background: rgba(212, 175, 55, 0.04);
+            border: 1px dashed var(--line);
+            border-radius: 4px;
+        }
+
+        .children-title {
+            margin: 0 0 10px 0;
+            color: var(--gold-soft);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .children-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 10px;
+        }
+
         /* АДАПТАЦИЯ */
         @media (max-width: 920px) {
             .site-nav { gap: 12px 16px; }
@@ -394,6 +420,9 @@
                 grid-template-columns: repeat(2, 1fr);
                 gap: 10px;
             }
+            .children-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
             .character-btn {
                 padding: 11px 10px;
                 font-size: 12px;
@@ -407,6 +436,9 @@
             .site-nav a { font-size: 10px; letter-spacing: 0.6px; }
             
             .characters-grid {
+                grid-template-columns: 1fr;
+            }
+            .children-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -488,6 +520,22 @@
         <a href="anket_ketevan.html" class="character-btn">Кетеван Ханым-бану</a>
         <a href="anket_shadi.html" class="character-btn">Шади Улья-бегим</a>
     </div>
+
+    <!-- ДЕТИ -->
+    <div class="children-block">
+        <p class="children-title">Дети</p>
+        <div class="children-grid">
+            <a href="anket_said.html" class="character-btn">Саид Джаханфар Баш-Мирза</a>
+            <a href="anket_hamza.html" class="character-btn">Шахмир Мирза</a>
+            <a href="anket_ramazan.html" class="character-btn">Рамазан Мирза</a>
+            <a href="anket_khaidar.html" class="character-btn">Хайдар Шах-заде</a>
+            <a href="anket_shahmeran.html" class="character-btn">Шахмеран Шах-бану</a>
+            <a href="anket_sultanum.html" class="character-btn">Султанум Шах-бану</a>
+            <a href="anket_aliya.html" class="character-btn">Алия Шах-бану</a>
+            <a href="anket_amal.html" class="character-btn">Амаль Шах-бану</a>
+            <a href="anket_hasnahan.html" class="character-btn">Хаснахан Шах-бану</a>
+        </div>
+    </div>
 </div>
 
 <!-- УСТАДЖЛЫ -->
@@ -503,6 +551,16 @@
         <a href="anket_teymur.html" class="character-btn">Теймур-Амин Амир-эфенди</a>
         <a href="anket_malahat.html" class="character-btn">Малахат Шах-бану</a>
         <a href="anket_inji.html" class="character-btn">Инджи Ханым</a>
+    </div>
+
+    <!-- ДЕТИ -->
+    <div class="children-block">
+        <p class="children-title">Дети</p>
+        <div class="children-grid">
+            <a href="anket_altan.html" class="character-btn">Альтан Амир-эфенди</a>
+            <a href="anket_maisarat.html" class="character-btn">Майсарат Ханум</a>
+            <a href="anket_mehrunisa.html" class="character-btn">Мехруниса Ханум</a>
+        </div>
     </div>
 </div>
 
@@ -522,6 +580,17 @@
         <a href="anket_ayana.html" class="character-btn">Аяна Ханум</a>
         <a href="anket_mavilale.html" class="character-btn">Мави-Лале Ханум</a>
     </div>
+
+    <!-- ДЕТИ -->
+    <div class="children-block">
+        <p class="children-title">Дети</p>
+        <div class="children-grid">
+        <a href="anket_mohammed.html" class="character-btn">Мохаммед Амир-эфенди</a>
+        <a href="anket_amrulla.html" class="character-btn">Амрулла Амир-эфенди</a>
+        <a href="anket_farangis.html" class="character-btn">Фарангис Ханум</a>
+        <a href="anket_rukie.html" class="character-btn">Рукие Ханум</a>
+        </div>
+    </div>
 </div>
 
 <!-- РУМЛУ -->
@@ -538,6 +607,14 @@
         <a href="anket_senieperver.html" class="character-btn">Сениепервер Ханум-бегим</a>
         <a href="anket_karakhan.html" class="character-btn">Карахан Ханум</a>
         <a href="anket_hanin.html" class="character-btn">Ханин Хатун</a>
+    </div>
+
+    <!-- ДЕТИ -->
+    <div class="children-block">
+        <p class="children-title">Дети</p>
+        <div class="children-grid">
+            <!-- <a href="anket_xxx.html" class="character-btn">Имя ребёнка</a> -->
+        </div>
     </div>
 </div>
 
@@ -556,6 +633,14 @@
         <a href="anket_inayat.html" class="character-btn">Инайат Ханум</a>
         <a href="anket_tovusur.html" class="character-btn">Товусур Ханум</a>
     </div>
+
+    <!-- ДЕТИ -->
+    <div class="children-block">
+        <p class="children-title">Дети</p>
+        <div class="children-grid">
+            <!-- <a href="anket_xxx.html" class="character-btn">Имя ребёнка</a> -->
+        </div>
+    </div>
 </div>
 
 <!-- ШАМЛУ -->
@@ -573,6 +658,14 @@
         <a href="anket_tomiris.html" class="character-btn">Томирис Ханум</a>
         <a href="anket_shirin.html" class="character-btn">Ширин Хатун</a>
     </div>
+
+    <!-- ДЕТИ -->
+    <div class="children-block">
+        <p class="children-title">Дети</p>
+        <div class="children-grid">
+            <!-- <a href="anket_xxx.html" class="character-btn">Имя ребёнка</a> -->
+        </div>
+    </div>
 </div>
 
 <!-- АФШАРЫ -->
@@ -587,6 +680,14 @@
         <a href="anket_makpal.html" class="character-btn">Макпал Шах-бану</a>
         <a href="anket_jessamin.html" class="character-btn">Джессамин Ханум-бегим</a>
         <a href="anket_garesah.html" class="character-btn">Гаресах Хатун</a>
+    </div>
+
+    <!-- ДЕТИ -->
+    <div class="children-block">
+        <p class="children-title">Дети</p>
+        <div class="children-grid">
+            <!-- <a href="anket_xxx.html" class="character-btn">Имя ребёнка</a> -->
+        </div>
     </div>
 </div>
 
@@ -605,6 +706,14 @@
         <a href="anket_asil.html" class="character-btn">Асиль-Муна Ханум</a>
         <a href="anket_belgi.html" class="character-btn">Белгюзар Ханум</a>
     </div>
+
+    <!-- ДЕТИ -->
+    <div class="children-block">
+        <p class="children-title">Дети</p>
+        <div class="children-grid">
+            <!-- <a href="anket_xxx.html" class="character-btn">Имя ребёнка</a> -->
+        </div>
+    </div>
 </div>
 
 <!-- ТЕКЕЛИ -->
@@ -619,6 +728,14 @@
         <a href="anket_sayna.html" class="character-btn">Сайна Ханум-бегим</a>
         <a href="anket_melek.html" class="character-btn">Мах-и-Мелек Шах-бану</a>
         <a href="anket_adila.html" class="character-btn">Адила Ханум</a>
+    </div>
+
+    <!-- ДЕТИ -->
+    <div class="children-block">
+        <p class="children-title">Дети</p>
+        <div class="children-grid">
+            <!-- <a href="anket_xxx.html" class="character-btn">Имя ребёнка</a> -->
+        </div>
     </div>
 </div>
 
@@ -638,6 +755,14 @@
         <a href="anket_ibrisam.html" class="character-btn">Ибрисам Ханум</a>
         <a href="anket_madiyan.html" class="character-btn">Мадиян Хатун</a>
     </div>
+
+    <!-- ДЕТИ -->
+    <div class="children-block">
+        <p class="children-title">Дети</p>
+        <div class="children-grid">
+            <!-- <a href="anket_xxx.html" class="character-btn">Имя ребёнка</a> -->
+        </div>
+    </div>
 </div>
     
 <!-- ПРОЧИЕ ЖИТЕЛИ -->
@@ -645,6 +770,14 @@
     <h2 class="faction-title">Прочие жители</h2>
     <div class="characters-grid">
         <a href="anket_rahile.html" class="character-btn">Рахиль Хатун</a>
+    </div>
+
+    <!-- ДЕТИ -->
+    <div class="children-block">
+        <p class="children-title">Дети</p>
+        <div class="children-grid">
+            <!-- <a href="anket_xxx.html" class="character-btn">Имя ребёнка</a> -->
+        </div>
     </div>
 </div>
 
@@ -700,6 +833,15 @@
                     sectionHasMatch = true;
                 }
             }
+
+            // Скрывать блок детей, если ни один ребёнок не подошёл
+            const childBlocks = section.querySelectorAll('.children-block');
+            childBlocks.forEach(block => {
+                const childBtns = block.querySelectorAll('.character-btn');
+                let anyVisible = false;
+                childBtns.forEach(b => { if (b.style.display !== 'none') anyVisible = true; });
+                block.style.display = (query === "" || anyVisible) ? "block" : "none";
+            });
 
             if (query === "" || sectionHasMatch) {
                 section.style.display = "block";
