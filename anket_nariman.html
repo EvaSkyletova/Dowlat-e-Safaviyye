@@ -30,7 +30,9 @@
             --panel-dark: rgba(14, 14, 16, 0.95);
         }
 
-        body, *, a, button, .tab-btn, input, select, textarea, option, optgroup, .custom-select-box, .custom-select-dropdown, .custom-select-option {
+        /* Золотая стрелочка */
+        body, *, a, button, .tab-btn, input, select, textarea, option, optgroup,
+        .custom-select-box, .custom-select-dropdown, .custom-select-option {
             cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2l18 10-8 3-4 7z' fill='%23d4af37' stroke='%238c6a08' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E"), auto !important;
         }
 
@@ -47,7 +49,7 @@
             background: var(--bg) !important;
             color: var(--text);
             min-height: 100vh;
-            background-image: 
+            background-image:
                 radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
                 linear-gradient(to bottom, #161618, #0b0b0d);
             overflow-x: hidden;
@@ -80,6 +82,7 @@
         ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 
+        /* ШАПКА */
         .site-header {
             display: flex;
             justify-content: center;
@@ -141,12 +144,13 @@
             text-shadow: 0 0 10px rgba(251, 232, 166, 0.4);
         }
 
-        .sheet-wrapper { 
-            width: 100%; 
-            max-width: 1200px; 
-            margin: 20px auto 60px; 
-            padding: 0 20px; 
-            box-sizing: border-box; 
+        .sheet-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            margin: 20px auto 60px;
+            padding: 0 20px;
+            box-sizing: border-box;
         }
 
         .top-nav-bar {
@@ -197,19 +201,20 @@
             background: rgba(14, 14, 16, 0.9);
             border: 1px solid var(--line);
             border-radius: 6px;
-            padding: 4px 12px; 
+            padding: 4px 12px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.5);
             font-size: 11px;
             color: var(--gold-light);
             letter-spacing: 0.8px;
             z-index: 10;
+            margin-left: auto;
         }
 
         .music-toggle-btn {
             background: none;
             border: 1px solid var(--gold-soft);
             color: var(--gold-light);
-            width: 22px; 
+            width: 22px;
             height: 22px;
             border-radius: 50%;
             display: flex;
@@ -230,7 +235,7 @@
             display: flex;
             flex-direction: column;
             gap: 2px;
-            min-width: 160px; 
+            min-width: 160px;
         }
 
         .music-meta {
@@ -270,53 +275,56 @@
             transition: width 0.1s linear;
         }
 
-        .sheet-container { 
-            width: 100%; 
-            background: linear-gradient(145deg, rgba(22, 22, 25, 0.96), rgba(14, 14, 16, 0.99)); 
-            border: 1px solid var(--line); 
-            border-top: 2px solid var(--gold); 
-            border-bottom: 2px solid var(--gold); 
-            border-radius: 6px; 
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9); 
-            overflow: hidden; 
-            box-sizing: border-box; 
+        .sheet-container {
+            position: relative;
+            width: 100%;
+            background: linear-gradient(145deg, rgba(22, 22, 25, 0.96), rgba(14, 14, 16, 0.99));
+            border: 1px solid var(--line);
+            border-top: 2px solid var(--gold);
+            border-bottom: 2px solid var(--gold);
+            border-radius: 6px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
+            overflow: hidden;
+            box-sizing: border-box;
         }
 
         .sheet-grid { display: grid; grid-template-columns: 320px minmax(0, 1fr); width: 100%; }
 
-        .sheet-sidebar { 
-            background: rgba(14, 14, 16, 0.6); 
-            border-right: 1px solid var(--line); 
-            padding: 30px 24px; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            box-sizing: border-box; 
+        .sheet-sidebar {
+            position: relative;
+            z-index: 25;
+            background: rgba(14, 14, 16, 0.92);
+            border-right: 1px solid var(--line);
+            padding: 30px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
         }
 
-        .avatar-frame { 
-            position: relative; 
-            width: 100%; 
-            max-width: 240px; 
-            aspect-ratio: 3 / 4; 
-            padding: 4px; 
-            border: 1px solid var(--line); 
-            border-top: 2px solid var(--gold); 
-            border-bottom: 2px solid var(--gold); 
-            border-radius: 4px; 
-            background: var(--panel-dark); 
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7); 
-            margin: 0 auto; 
+        .avatar-frame {
+            position: relative;
+            width: 100%;
+            max-width: 240px;
+            aspect-ratio: 3 / 4;
+            padding: 4px;
+            border: 1px solid var(--line);
+            border-top: 2px solid var(--gold);
+            border-bottom: 2px solid var(--gold);
+            border-radius: 4px;
+            background: var(--panel-dark);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+            margin: 0 auto;
         }
 
-        .avatar-frame img { 
-            width: 100%; 
-            height: 100%; 
-            object-fit: cover; 
-            border-radius: 2px; 
-            filter: grayscale(100%) contrast(1.1); 
-            object-position: center top; 
-            display: block; 
+        .avatar-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 2px;
+            filter: grayscale(100%) contrast(1.1);
+            object-position: center top;
+            display: block;
         }
 
         .char-title { text-align: center; margin: 18px 0; width: 100%; }
@@ -328,31 +336,31 @@
         .info-label { color: var(--gold-soft); text-transform: uppercase; font-size: 11px; letter-spacing: 1px; font-weight: bold; }
         .info-value { color: var(--text); font-weight: bold; text-align: right; word-break: break-word; }
 
-        .add-info-btn { 
-            width: 100%; 
-            padding: 13px 14px; 
-            background: var(--panel-dark); 
-            color: var(--gold-light); 
-            border: 1px solid var(--line); 
-            border-radius: 4px; 
-            font-size: 12px; 
-            font-weight: bold; 
-            letter-spacing: 1.2px; 
-            text-transform: uppercase; 
-            transition: all 0.3s ease; 
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
-            text-align: center; 
+        .add-info-btn {
+            width: 100%;
+            padding: 13px 14px;
+            background: var(--panel-dark);
+            color: var(--gold-light);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            text-align: center;
             margin-bottom: 10px;
         }
 
-        .add-info-btn:hover { 
-            border-color: var(--gold); 
-            background: rgba(212, 175, 55, 0.15); 
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3); 
-            transform: translateY(-2px); 
+        .add-info-btn:hover {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.15);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+            transform: translateY(-2px);
         }
 
-        /* КАРТОЧКА «СОКРОВИЩНИЦА» В СТИЛЕ MEDIA-CARD (КАК ASK) */
+        /* КАРТОЧКА «СОКРОВИЩНИЦА» */
         .treasury-card {
             position: relative;
             width: 100%;
@@ -421,10 +429,10 @@
             text-shadow: 0 0 12px rgba(251, 232, 166, 0.8);
         }
 
-        .sheet-content { padding: 30px 40px; display: flex; flex-direction: column; min-width: 0; box-sizing: border-box; }
+        .sheet-content { position: relative; padding: 30px 44px 30px 40px; display: flex; flex-direction: column; min-width: 0; box-sizing: border-box; }
 
         .tabs-header { display: flex; gap: 10px; padding-bottom: 15px; margin-bottom: 22px; border-bottom: 1px solid var(--line); width: 100%; flex-wrap: wrap; }
-        .tab-btn { flex: 1; min-width: 110px; background: var(--panel-dark); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 11px 12px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; text-align: center; transition: all 0.3s ease; white-space: nowrap; font-weight: bold; }
+        .tab-btn { flex: 1 1 auto; min-width: 110px; background: var(--panel-dark); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 11px 14px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; text-align: center; transition: all 0.3s ease; white-space: nowrap; font-weight: bold; }
         .tab-btn:hover { border-color: var(--gold); color: var(--gold-light); background: rgba(212, 175, 55, 0.1); }
         .tab-btn.active { background: linear-gradient(90deg, #b89947, #d4af37, #b89947); color: #121008; border-color: var(--gold-light); box-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
 
@@ -436,192 +444,655 @@
 
         .family-key { color: var(--gold-soft); text-transform: uppercase; font-size: 11px; letter-spacing: 1px; font-weight: bold; }
 
-        .custom-select-wrapper {
-            position: relative;
-            user-select: none;
-            width: 100%;
-        }
+        /* КАСТОМНЫЙ СЕЛЕКТ */
+        .custom-select-wrapper { position: relative; user-select: none; width: 100%; }
+        .custom-select-box { width: 100%; padding: 11px 14px; background: var(--panel-dark); border: 1px solid var(--line); border-radius: 4px; color: var(--text); font-size: 13.5px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.3s; }
+        .custom-select-box:hover, .custom-select-box.open { border-color: var(--gold-light); box-shadow: 0 0 12px rgba(212, 175, 55, 0.3); }
+        .custom-select-box::after { content: '▼'; font-size: 9px; color: var(--gold); transition: transform 0.3s ease; }
+        .custom-select-box.open::after { transform: rotate(180deg); }
+        .custom-select-dropdown { position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: var(--panel); border: 1px solid var(--gold); border-radius: 4px; box-shadow: 0 15px 35px rgba(0,0,0,0.9); display: none; z-index: 999; overflow: hidden; animation: fadeInDropdown 0.2s ease-out forwards; }
+        @keyframes fadeInDropdown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+        .custom-select-dropdown.active { display: block; }
+        .custom-select-option { padding: 10px 14px; font-size: 13px; color: var(--text); border-bottom: 1px solid var(--line-strong); transition: background 0.2s, color 0.2s; }
+        .custom-select-option:last-child { border-bottom: none; }
+        .custom-select-option:hover { background: rgba(212, 175, 55, 0.2); color: var(--gold-light); }
 
-        .custom-select-box {
-            width: 100%;
-            padding: 11px 14px;
-            background: var(--panel-dark);
-            border: 1px solid var(--line);
-            border-radius: 4px;
-            color: var(--text);
-            font-size: 13.5px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .custom-select-box:hover, .custom-select-box.open {
-            border-color: var(--gold-light);
-            box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
-        }
-
-        .custom-select-box::after {
-            content: '▼';
-            font-size: 9px;
-            color: var(--gold);
-            transition: transform 0.3s ease;
-        }
-
-        .custom-select-box.open::after {
-            transform: rotate(180deg);
-        }
-
-        .custom-select-dropdown {
-            position: absolute;
-            top: calc(100% + 4px);
-            left: 0;
-            width: 100%;
-            background: var(--panel);
-            border: 1px solid var(--gold);
-            border-radius: 4px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.9);
-            display: none;
-            z-index: 999;
-            overflow: hidden;
-            animation: fadeInDropdown 0.2s ease-out forwards;
-        }
-
-        @keyframes fadeInDropdown {
-            from { opacity: 0; transform: translateY(-6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .custom-select-dropdown.active {
-            display: block;
-        }
-
-        .custom-select-option {
-            padding: 10px 14px;
-            font-size: 13px;
-            color: var(--text);
-            border-bottom: 1px solid var(--line-strong);
-            transition: background 0.2s, color 0.2s;
-        }
-
-        .custom-select-option:last-child {
-            border-bottom: none;
-        }
-
-        .custom-select-option:hover {
-            background: rgba(212, 175, 55, 0.2);
-            color: var(--gold-light);
-        }
-
-        .reputation-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            width: 100%;
-        }
-
-        .rep-card {
-            background: rgba(14, 14, 16, 0.7);
-            border: 1px solid var(--line);
-            border-radius: 6px;
-            padding: 14px 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .rep-card.main-banner {
-            background: rgba(22, 22, 25, 0.95);
-            border: 1px solid var(--gold);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5), inset 0 0 15px rgba(212, 175, 55, 0.05);
-        }
-
-        .rep-card-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-
-        .rep-card-title {
-            color: var(--gold-soft);
-            text-transform: uppercase;
-            font-size: 12.5px;
-            letter-spacing: 1px;
-            font-weight: bold;
-        }
-
-        .rep-card.main-banner .rep-card-title {
-            color: var(--gold-light);
-            font-size: 13.5px;
-        }
-
-        .rep-card-value {
-            font-size: 14px;
-            color: var(--text);
-            font-weight: bold;
-            text-align: right;
-        }
-
-        .rep-card-value span {
-            font-size: 11px;
-            font-style: italic;
-            color: var(--muted);
-            margin-left: 6px;
-            font-weight: normal;
-        }
-
-        .rep-bar-wrap {
-            width: 100%;
-            height: 7px;
-            background: #222;
-            border-radius: 4px;
-            overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.06);
-        }
-
-        .rep-bar-fill {
-            height: 100%;
-            width: 0%;
-            border-radius: 3px;
-            transition: width 0.6s ease;
-        }
-
+        /* РЕПУТАЦИЯ */
+        .reputation-stack { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+        .rep-card { background: rgba(14, 14, 16, 0.7); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+        .rep-card.main-banner { background: rgba(22, 22, 25, 0.95); border: 1px solid var(--gold); box-shadow: 0 4px 15px rgba(0,0,0,0.5), inset 0 0 15px rgba(212, 175, 55, 0.05); }
+        .rep-card-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+        .rep-card-title { color: var(--gold-soft); text-transform: uppercase; font-size: 12.5px; letter-spacing: 1px; font-weight: bold; }
+        .rep-card.main-banner .rep-card-title { color: var(--gold-light); font-size: 13.5px; }
+        .rep-card-value { font-size: 14px; color: var(--text); font-weight: bold; text-align: right; }
+        .rep-card-value span { font-size: 11px; font-style: italic; color: var(--muted); margin-left: 6px; font-weight: normal; }
+        .rep-bar-wrap { width: 100%; height: 7px; background: #222; border-radius: 4px; overflow: hidden; border: 1px solid rgba(255,255,255,0.06); }
+        .rep-bar-fill { height: 100%; width: 0%; border-radius: 3px; transition: width 0.6s ease; }
         .fill-red { background: linear-gradient(90deg, #b33939, #eb4d4b); box-shadow: 0 0 10px rgba(235, 77, 75, 0.4); }
         .fill-yellow { background: linear-gradient(90deg, #d4af37, #fbe8a6); box-shadow: 0 0 10px rgba(212, 175, 55, 0.4); }
         .fill-green { background: linear-gradient(90deg, #27ae60, #2ecc71); box-shadow: 0 0 10px rgba(46, 204, 113, 0.4); }
 
-        .modal-overlay { 
-            position: fixed; 
-            top: 0; left: 0; width: 100%; height: 100%; 
-            background: rgba(0, 0, 0, 0.8); 
-            backdrop-filter: blur(6px); 
-            display: none; 
-            align-items: center; 
-            justify-content: center; 
-            z-index: 9999; 
-            padding: 15px; 
+        /* ========================================================= */
+        /* ШИРОКАЯ ШКАТУЛКА ГАЛЕРЕИ: МУРАККАА / ДИПТИХ              */
+        /* ========================================================= */
+        .gallery-drawer-tab {
+            position: fixed;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            z-index: 90;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 18px 10px;
+            background: linear-gradient(180deg, #2b2111, #121114);
+            color: var(--gold-light);
+            border: 1px solid var(--line-strong);
+            border-right: none;
+            border-radius: 10px 0 0 10px;
+            font-size: 11px;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            box-shadow: -8px 0 28px rgba(0, 0, 0, 0.72);
+            transition: right 0.36s cubic-bezier(0.22, 1, 0.36, 1), padding-right 0.25s ease, border-color 0.25s ease, background 0.25s ease, opacity 0.25s ease;
+        }
+        .gallery-drawer-tab:hover:not(:disabled) {
+            padding-right: 16px;
+            border-color: var(--gold-light);
+            background: linear-gradient(180deg, #3a2c15, #171519);
+        }
+        .gallery-drawer-tab:disabled { opacity: 0.45; }
+        .gallery-drawer-count {
+            writing-mode: horizontal-tb;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            background: rgba(212, 175, 55, 0.18);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--gold-light);
+        }
+        .gallery-drawer-tab.is-open { right: min(900px, 84vw); }
+
+        .gallery-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 120;
+            background: rgba(0, 0, 0, 0.68);
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .gallery-backdrop.visible { opacity: 1; }
+
+        .gallery-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: min(900px, 84vw);
+            height: 100vh;
+            z-index: 130;
+            display: flex;
+            flex-direction: column;
+            background:
+                radial-gradient(ellipse 80% 45% at 32% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 65%),
+                linear-gradient(160deg, rgba(22, 19, 17, 0.99), rgba(9, 9, 11, 0.995));
+            border-left: 2px solid var(--gold);
+            box-shadow: -28px 0 80px rgba(0, 0, 0, 0.94);
+            transform: translateX(100%);
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .gallery-drawer.open { transform: translateX(0); }
+
+        .gallery-drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 20px 28px 16px;
+            border-bottom: 1px solid var(--line);
+            background: rgba(12, 11, 13, 0.85);
+        }
+        .gallery-kicker {
+            display: block;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 9.5px;
+            margin-bottom: 4px;
+        }
+        .gallery-drawer-title {
+            margin: 0;
+            color: var(--gold-light);
+            font-size: 21px;
+            font-weight: normal;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .gallery-drawer-close {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            border-radius: 5px;
+            background: var(--panel-dark);
+            border: 1px solid var(--line-strong);
+            color: var(--gold-light);
+            font-size: 22px;
+            line-height: 1;
+            transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+        }
+        .gallery-drawer-close:hover {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.16);
+            transform: rotate(90deg);
         }
 
-        .modal-card { 
-            background: linear-gradient(145deg, rgba(22, 22, 25, 0.98), rgba(14, 14, 16, 0.99)); 
-            border: 1px solid var(--line); 
-            border-top: 2px solid var(--gold); 
-            border-bottom: 2px solid var(--gold); 
-            border-radius: 6px; 
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9); 
-            max-width: 520px; 
-            width: 100%; 
-            padding: 28px 24px; 
-            position: relative; 
+        .gallery-drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 28px 32px;
+            display: flex;
+            flex-direction: column;
         }
 
-        .treasury-modal-card {
-            max-width: 1000px;
-            width: 96%;
+        /* Диптих */
+        .muraqqa-diptych {
+            display: grid;
+            grid-template-columns: minmax(0, 1.18fr) minmax(240px, 0.82fr);
+            gap: 26px;
+            align-items: start;
         }
+
+        .muraqqa-arch-frame {
+            position: relative;
+            padding: 12px;
+            border-radius: 170px 170px 8px 8px;
+            background: linear-gradient(160deg, rgba(251, 232, 166, 0.48), rgba(212, 175, 55, 0.14) 48%, rgba(140, 106, 8, 0.52));
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.82), 0 0 36px rgba(212, 175, 55, 0.12);
+        }
+        .muraqqa-arch-inner {
+            position: relative;
+            padding: 10px;
+            border-radius: 160px 160px 4px 4px;
+            background: #08080a;
+            border: 1px solid rgba(251, 232, 166, 0.32);
+            overflow: hidden;
+        }
+        .muraqqa-media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            min-height: 360px;
+            max-height: 68vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 150px 150px 2px 2px;
+            background: #050507;
+        }
+        .muraqqa-media img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
+            object-fit: cover;
+            object-position: 50% 18%;
+            cursor: zoom-in;
+            transition: transform 0.4s ease;
+        }
+        .muraqqa-media.is-landscape img { object-position: center center; }
+        .muraqqa-media:hover img { transform: scale(1.03); }
+        .muraqqa-zoom-btn {
+            position: absolute;
+            right: 14px;
+            bottom: 14px;
+            z-index: 3;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(11, 11, 13, 0.86);
+            border: 1px solid var(--line-strong);
+            color: var(--gold-light);
+            font-size: 10px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+        .muraqqa-zoom-btn:hover {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.22);
+        }
+
+        .muraqqa-side { display: flex; flex-direction: column; gap: 16px; }
+        .muraqqa-folio {
+            padding: 20px;
+            border-radius: 6px;
+            background: linear-gradient(165deg, rgba(24, 21, 18, 0.94), rgba(12, 12, 14, 0.97));
+            border: 1px solid var(--line-strong);
+            border-top: 2px solid var(--gold);
+            box-shadow: inset 0 0 26px rgba(212, 175, 55, 0.05);
+        }
+        .muraqqa-folio-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+            border-bottom: 1px dashed rgba(212, 175, 55, 0.3);
+        }
+        .muraqqa-roman {
+            color: var(--gold-light);
+            font-size: 11px;
+            letter-spacing: 2.4px;
+            text-transform: uppercase;
+        }
+        .muraqqa-arrows { display: flex; gap: 6px; }
+        .muraqqa-arrow {
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            background: rgba(14, 14, 16, 0.92);
+            border: 1px solid var(--line);
+            color: var(--gold-light);
+            font-size: 14px;
+            line-height: 1;
+        }
+        .muraqqa-arrow:hover:not(:disabled) {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.18);
+        }
+        .muraqqa-arrow:disabled { opacity: 0.25; }
+        .muraqqa-caption {
+            margin: 0;
+            color: var(--text);
+            font-size: 13.5px;
+            line-height: 1.72;
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
+        .muraqqa-caption.is-empty { color: var(--muted); font-style: italic; }
+
+        .muraqqa-edit-caption-btn {
+            width: 100%;
+            margin-top: 12px;
+            padding: 7px 10px;
+            border-radius: 3px;
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid var(--line);
+            color: var(--gold-light);
+            font-size: 10px;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        .muraqqa-edit-caption-btn:hover {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.18);
+        }
+        .muraqqa-caption-editor { display: flex; flex-direction: column; gap: 8px; }
+        .muraqqa-caption-textarea {
+            width: 100%;
+            min-height: 76px;
+            padding: 9px 11px;
+            background: var(--panel-dark);
+            border: 1px solid var(--line-strong);
+            border-radius: 4px;
+            color: var(--text);
+            font-size: 13px;
+            line-height: 1.55;
+            resize: vertical;
+            outline: none;
+        }
+        .muraqqa-caption-textarea:focus {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.22);
+        }
+        .muraqqa-caption-editor-actions { display: flex; gap: 8px; }
+        .muraqqa-caption-save {
+            flex: 1.3;
+            padding: 7px 10px;
+            border-radius: 3px;
+            background: linear-gradient(90deg, #b89947, #d4af37, #b89947);
+            border: 1px solid var(--gold-light);
+            color: #121008;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+        }
+        .muraqqa-caption-save:hover:not(:disabled) {
+            background: linear-gradient(90deg, #d4af37, #fbe8a6, #d4af37);
+        }
+        .muraqqa-caption-cancel {
+            flex: 1;
+            padding: 7px 10px;
+            border-radius: 3px;
+            background: var(--panel-dark);
+            border: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+        }
+        .muraqqa-caption-cancel:hover:not(:disabled) {
+            border-color: var(--gold-soft);
+            color: var(--gold-light);
+        }
+
+        .muraqqa-owner-actions { display: flex; gap: 8px; margin-top: 10px; }
+        .muraqqa-order-btn {
+            flex: 1;
+            padding: 7px 8px;
+            border-radius: 3px;
+            background: rgba(212, 175, 55, 0.09);
+            border: 1px solid var(--line);
+            color: var(--gold-light);
+            font-size: 10px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+        .muraqqa-order-btn:hover:not(:disabled) {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.2);
+        }
+        .muraqqa-order-btn:disabled { opacity: 0.3; }
+
+        .muraqqa-stack-label {
+            color: var(--gold-soft);
+            font-size: 10px;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .muraqqa-stack {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            max-height: 320px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+        .muraqqa-thumb {
+            position: relative;
+            aspect-ratio: 3 / 4;
+            padding: 3px;
+            border-radius: 4px;
+            background: rgba(13, 13, 15, 0.95);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            overflow: hidden;
+            opacity: 0.62;
+            transition: opacity 0.22s ease, border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .muraqqa-thumb:hover,
+        .muraqqa-thumb.active {
+            opacity: 1;
+            border-color: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 0 14px rgba(212, 175, 55, 0.34);
+        }
+        .muraqqa-thumb.is-dragging { opacity: 0.35; }
+        .muraqqa-thumb.drag-over {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 16px rgba(251, 232, 166, 0.65);
+            transform: scale(1.04);
+        }
+        .muraqqa-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 18%;
+            border-radius: 2px;
+            display: block;
+        }
+
+        .gallery-empty {
+            padding: 52px 20px;
+            text-align: center;
+            color: var(--muted);
+            border: 1px dashed var(--line);
+            border-radius: 6px;
+            background: rgba(10, 10, 12, 0.5);
+            font-size: 13px;
+            font-style: italic;
+        }
+
+        .gallery-delete {
+            width: 100%;
+            margin-top: 10px;
+            padding: 8px 10px;
+            border-radius: 3px;
+            color: #d7a29a;
+            background: rgba(70, 20, 20, 0.28);
+            border: 1px solid rgba(180, 90, 80, 0.35);
+            font-size: 10px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+        .gallery-delete:hover {
+            border-color: #c77b70;
+            background: rgba(120, 35, 30, 0.35);
+        }
+
+        .gallery-login-panel,
+        .gallery-editor-panel {
+            margin-top: 22px;
+            padding: 18px 20px;
+            background: rgba(10, 10, 12, 0.82);
+            border: 1px solid var(--line);
+            border-top: 2px solid var(--gold);
+            border-radius: 6px;
+            text-align: center;
+            max-width: 560px;
+            width: 100%;
+            align-self: center;
+        }
+        .gallery-panel-title {
+            color: var(--gold-light);
+            font-size: 13px;
+            font-weight: normal;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            margin: 0 0 12px;
+        }
+        .gallery-field {
+            display: block;
+            width: 100%;
+            margin: 8px 0;
+            padding: 10px 12px;
+            color: var(--text);
+            background: var(--panel-dark);
+            border: 1px solid var(--line);
+            border-radius: 3px;
+            outline: none;
+            font-size: 12.5px;
+        }
+        .gallery-field:focus {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Кастомная кнопка выбора файлов */
+        .gallery-file-picker {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            width: 100%;
+            margin: 8px 0;
+            padding: 7px 9px 7px 12px;
+            background: var(--panel-dark);
+            border: 1px dashed var(--line-strong);
+            border-radius: 4px;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+        .gallery-file-picker:hover {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.08);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.16);
+        }
+        .gallery-file-input {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 2;
+        }
+        .gallery-file-picker-name {
+            color: var(--muted);
+            font-size: 11.5px;
+            text-align: left;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            flex: 1;
+        }
+        .gallery-file-picker-name.has-files { color: var(--gold-light); }
+        .gallery-file-picker-btn {
+            flex-shrink: 0;
+            padding: 7px 12px;
+            background: linear-gradient(145deg, #262014, #141214);
+            border: 1px solid var(--gold-soft);
+            border-radius: 3px;
+            color: var(--gold-light);
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            pointer-events: none;
+        }
+
+        .gallery-action {
+            width: 100%;
+            margin-top: 6px;
+            padding: 10px 14px;
+            background: linear-gradient(145deg, #211b10, #111012);
+            border: 1px solid var(--line-strong);
+            border-radius: 4px;
+            color: var(--gold-light);
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: 0.25s ease;
+        }
+        .gallery-action:hover:not(:disabled) {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.16);
+        }
+
+        .gallery-hint,
+        .gallery-status {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.55;
+            text-align: center;
+            margin: 8px 0 0;
+        }
+        .gallery-status.error { color: #e18b82; }
+        .gallery-status.success { color: #9bc99b; }
+
+        .gallery-drawer-footer { margin-top: auto; padding-top: 22px; }
+        .gallery-drawer-footer-inner {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            padding-top: 12px;
+            border-top: 1px dashed rgba(212, 175, 55, 0.2);
+        }
+        .gallery-owner-trigger {
+            background: none;
+            border: none;
+            padding: 4px 6px;
+            color: var(--muted);
+            font-size: 10.5px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: rgba(212, 175, 55, 0.35);
+        }
+        .gallery-owner-trigger:hover {
+            color: var(--gold-light);
+            text-decoration-color: var(--gold);
+        }
+
+        .gallery-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 12px;
+            padding: 45px 20px 25px;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(7px);
+        }
+        .gallery-lightbox[hidden],
+        .gallery-backdrop[hidden],
+        .gallery-login-panel[hidden],
+        .gallery-editor-panel[hidden],
+        .gallery-drawer-footer-inner [hidden] {
+            display: none !important;
+        }
+        .gallery-lightbox img {
+            display: block;
+            max-width: min(92vw, 1020px);
+            max-height: 80vh;
+            object-fit: contain;
+            border: 1px solid var(--gold);
+            box-shadow: 0 0 35px rgba(0, 0, 0, 0.85);
+        }
+        .gallery-lightbox-caption {
+            color: var(--gold-light);
+            font-size: 13.5px;
+            text-align: center;
+            max-width: 90%;
+        }
+        .gallery-lightbox-close {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            width: 42px;
+            height: 42px;
+            color: var(--gold-light);
+            background: rgba(15, 15, 15, 0.8);
+            border: 1px solid var(--line);
+            font-size: 27px;
+            line-height: 1;
+        }
+
+        /* МОДАЛЬНЫЕ ОКНА */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 15px;
+        }
+
+        .modal-card {
+            background: linear-gradient(145deg, rgba(22, 22, 25, 0.98), rgba(14, 14, 16, 0.99));
+            border: 1px solid var(--line);
+            border-top: 2px solid var(--gold);
+            border-bottom: 2px solid var(--gold);
+            border-radius: 6px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+            max-width: 520px;
+            width: 100%;
+            padding: 28px 24px;
+            position: relative;
+        }
+
+        .treasury-modal-card { max-width: 1000px; width: 96%; }
 
         .modal-header { margin-bottom: 18px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
         .modal-title { color: var(--gold-light); font-size: 18px; margin: 0 0 6px 0; text-transform: uppercase; letter-spacing: 1.5px; font-weight: normal; }
@@ -630,61 +1101,60 @@
         .modal-form-group { margin-bottom: 14px; display: flex; flex-direction: column; gap: 6px; }
         .modal-label { color: var(--gold-soft); font-size: 11.5px; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; }
 
-        .modal-input, .modal-textarea { 
-            width: 100%; 
-            padding: 11px 14px; 
-            background: var(--panel-dark); 
-            border: 1px solid var(--line); 
-            border-radius: 4px; 
-            color: var(--text); 
-            font-size: 13.5px; 
-            outline: none; 
-            transition: all 0.3s; 
+        .modal-input, .modal-textarea {
+            width: 100%;
+            padding: 11px 14px;
+            background: var(--panel-dark);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            color: var(--text);
+            font-size: 13.5px;
+            outline: none;
+            transition: all 0.3s;
         }
 
         .modal-textarea { resize: vertical; min-height: 90px; }
 
-        .modal-input:focus, .modal-textarea:focus { 
-            border-color: var(--gold-light); 
-            box-shadow: 0 0 12px rgba(212, 175, 55, 0.3); 
+        .modal-input:focus, .modal-textarea:focus {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
         }
 
         .modal-actions { display: flex; gap: 12px; margin-top: 20px; }
 
-        /* УЛУЧШЕННАЯ ИНТЕРАКТИВНАЯ КНОПКА ОТПРАВКИ В МОДАЛЬНОМ ОКНЕ */
-        .modal-submit-btn { 
-            flex: 2; 
-            padding: 12px; 
-            background: linear-gradient(90deg, #b89947, #d4af37, #b89947); 
-            color: #121008; 
-            border: 1px solid var(--gold-light); 
-            border-radius: 4px; 
-            font-size: 13px; 
-            font-weight: bold; 
-            text-transform: uppercase; 
-            cursor: pointer; 
-            letter-spacing: 1.2px; 
+        .modal-submit-btn {
+            flex: 2;
+            padding: 12px;
+            background: linear-gradient(90deg, #b89947, #d4af37, #b89947);
+            color: #121008;
+            border: 1px solid var(--gold-light);
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            letter-spacing: 1.2px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.5);
             transition: all 0.3s ease;
             outline: none;
         }
 
-        .modal-submit-btn:hover:not(:disabled) { 
-            background: linear-gradient(90deg, #d4af37, #fbe8a6, #d4af37); 
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.6); 
+        .modal-submit-btn:hover:not(:disabled) {
+            background: linear-gradient(90deg, #d4af37, #fbe8a6, #d4af37);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
             transform: translateY(-2px);
         }
 
-        .modal-close-btn { 
-            flex: 1; 
-            padding: 12px; 
-            background: var(--panel-dark); 
-            color: var(--muted); 
-            border: 1px solid var(--line); 
-            border-radius: 4px; 
-            font-size: 13px; 
-            text-transform: uppercase; 
-            cursor: pointer; 
+        .modal-close-btn {
+            flex: 1;
+            padding: 12px;
+            background: var(--panel-dark);
+            color: var(--muted);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            font-size: 13px;
+            text-transform: uppercase;
+            cursor: pointer;
             transition: all 0.3s ease;
             outline: none;
         }
@@ -729,9 +1199,7 @@
             line-height: 1.5;
         }
 
-        .treasury-item-meta > div {
-            margin-bottom: 2px;
-        }
+        .treasury-item-meta > div { margin-bottom: 2px; }
 
         .treasury-item-body {
             user-select: text;
@@ -742,6 +1210,7 @@
 
         @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
+        /* АДАПТАЦИЯ */
         @media (max-width: 920px) {
             .site-nav { gap: 12px 16px; }
             .site-nav a { font-size: 11px; }
@@ -756,6 +1225,46 @@
             .tab-btn { font-size: 11px; padding: 9px 6px; min-width: 45%; flex-grow: 1; }
             .tab-content { padding: 16px 14px; font-size: 13.5px; }
             p { text-align: left; }
+
+            /* Кнопка галереи в мобильной версии */
+            .gallery-drawer-tab {
+                position: static;
+                top: auto;
+                right: auto;
+                bottom: auto;
+                transform: none;
+                writing-mode: horizontal-tb;
+                width: 100%;
+                margin-top: 10px;
+                padding: 12px 14px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                background: var(--panel-dark);
+                border: 1px solid var(--line);
+                border-radius: 4px;
+                font-size: 12px;
+                font-weight: bold;
+                letter-spacing: 1.2px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            }
+            .gallery-drawer-tab:hover:not(:disabled) {
+                padding-right: 14px;
+                border-color: var(--gold);
+                background: rgba(212, 175, 55, 0.15);
+                box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+                transform: translateY(-2px);
+            }
+            .gallery-drawer-tab.is-open {
+                right: auto;
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .gallery-drawer,
+            .gallery-drawer.open { width: 100vw; }
+            .muraqqa-diptych { grid-template-columns: 100%; }
         }
 
         @media (max-width: 480px) {
@@ -780,9 +1289,7 @@
                 align-items: baseline;
                 text-align: left;
             }
-            .rep-card-value span {
-                margin-left: 0;
-            }
+            .rep-card-value span { margin-left: 0; }
         }
     </style>
 </head>
@@ -864,6 +1371,12 @@
                     <img src="images/gifts.png" alt="Сокровищница" onerror="this.style.display='none'">
                     <span class="treasury-card-title">Сокровищница</span>
                 </button>
+
+                <!-- Кнопка галереи в мобильном сайдбаре (на десктопе — плавающая вкладка) -->
+                <button type="button" class="gallery-drawer-tab" id="galleryDrawerTabMobile" style="display:none" onclick="openGalleryDrawer()">
+                    <span>Галерея</span>
+                    <span class="gallery-drawer-count" id="galleryCountBadgeMobile">0</span>
+                </button>
             </div>
 
             <div class="sheet-content">
@@ -920,6 +1433,69 @@
     </div>
 </div>
 
+<!-- ПЛАВАЮЩАЯ ВКЛАДКА ГАЛЕРЕИ (десктоп) -->
+<button type="button" class="gallery-drawer-tab" id="galleryDrawerTab" onclick="openGalleryDrawer()">
+    <span>Галерея</span>
+    <span class="gallery-drawer-count" id="galleryCountBadge">0</span>
+</button>
+
+<div class="gallery-backdrop" id="galleryBackdrop" hidden></div>
+
+<!-- ВЫДВИЖНАЯ ШКАТУЛКА ГАЛЕРЕИ -->
+<aside class="gallery-drawer" id="galleryDrawer" aria-hidden="true">
+    <div class="gallery-drawer-header">
+        <div>
+            <span class="gallery-kicker">Шахские архивы</span>
+            <h2 class="gallery-drawer-title">Мураккаа Наримана</h2>
+        </div>
+        <button type="button" class="gallery-drawer-close" onclick="closeGalleryDrawer()" title="Закрыть">×</button>
+    </div>
+
+    <div class="gallery-drawer-body">
+        <div id="galleryContent">
+            <!-- Сюда рендерится диптих -->
+        </div>
+
+        <!-- Панель владельца (логин) -->
+        <div class="gallery-login-panel" id="galleryLoginPanel" hidden>
+            <h3 class="gallery-panel-title">Вход для владельца</h3>
+            <input type="email" class="gallery-field" id="galleryLoginEmail" placeholder="Эл. почта" autocomplete="off">
+            <input type="password" class="gallery-field" id="galleryLoginPassword" placeholder="Пароль" autocomplete="off">
+            <button type="button" class="gallery-action" id="galleryLoginBtn">Войти</button>
+            <p class="gallery-status" id="galleryLoginStatus"></p>
+            <p class="gallery-hint">Доступ к управлению галереей имеют только владельцы персонажа.</p>
+        </div>
+
+        <!-- Панель редактора (загрузка) -->
+        <div class="gallery-editor-panel" id="galleryEditorPanel" hidden>
+            <h3 class="gallery-panel-title">Добавить миниатюру</h3>
+            <div class="gallery-file-picker">
+                <input type="file" class="gallery-file-input" id="galleryFileInput" accept="image/*" multiple>
+                <span class="gallery-file-picker-name" id="galleryFilePickerName">Файлы не выбраны</span>
+                <span class="gallery-file-picker-btn">Выбрать</span>
+            </div>
+            <input type="text" class="gallery-field" id="galleryCaptionInput" placeholder="Подпись к миниатюре (необязательно)">
+            <button type="button" class="gallery-action" id="galleryUploadBtn">Загрузить в галерею</button>
+            <p class="gallery-status" id="galleryUploadStatus"></p>
+        </div>
+
+        <div class="gallery-drawer-footer">
+            <div class="gallery-drawer-footer-inner">
+                <button type="button" class="gallery-owner-trigger" id="galleryOwnerTrigger" onclick="toggleOwnerLogin()">Я — владелец галереи</button>
+                <button type="button" class="gallery-owner-trigger" id="galleryLogoutTrigger" style="display:none" onclick="galleryLogout()">Выйти из режима владельца</button>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- ЛАЙТБОКС -->
+<div class="gallery-lightbox" id="galleryLightbox" hidden>
+    <button type="button" class="gallery-lightbox-close" onclick="closeLightbox()" title="Закрыть">×</button>
+    <img id="galleryLightboxImg" src="" alt="">
+    <div class="gallery-lightbox-caption" id="galleryLightboxCaption"></div>
+</div>
+
+<!-- МОДАЛКА «ВНЕСТИ В ЛЕТОПИСЬ» -->
 <div class="modal-overlay" id="infoModal">
     <div class="modal-card treasury-modal-card">
         <div class="modal-header">
@@ -961,6 +1537,7 @@
     </div>
 </div>
 
+<!-- МОДАЛКА СОКРОВИЩНИЦЫ -->
 <div class="modal-overlay" id="treasuryModal">
     <div class="modal-card treasury-modal-card">
         <div class="modal-header">
@@ -979,6 +1556,15 @@
 </div>
 
 <script>
+    /* ============================================================
+       КОНСТАНТЫ ГАЛЕРЕИ
+       ============================================================ */
+    const CHARACTER_ID = 'nariman';
+    const CHARACTER_LOGIN_EMAIL = 'character-nariman@characters.invalid';
+
+    /* ============================================================
+       ПЛЕЕР
+       ============================================================ */
     const CHARACTER_SONG = {
         title: "Lana Del Rey - Shades Of Cool",
         url: "songs/shades_of_cool.mp3"
@@ -1050,8 +1636,11 @@
         audio.currentTime = percent * audio.duration;
     }
 
+    /* Эффект клика */
     window.addEventListener('click', (e) => {
-        if (e.target.closest('a') || e.target.closest('.tab-btn') || e.target.closest('button') || e.target.closest('.custom-select-wrapper')) return;
+        if (e.target.closest('a') || e.target.closest('.tab-btn') || e.target.closest('button') ||
+            e.target.closest('.custom-select-wrapper') || e.target.closest('.gallery-drawer') ||
+            e.target.closest('.gallery-lightbox')) return;
 
         document.getElementById('customSelectDropdown').classList.remove('active');
         document.getElementById('customSelectBox').classList.remove('open');
@@ -1064,6 +1653,7 @@
         setTimeout(() => { echo.remove(); }, 550);
     });
 
+    /* Кастомный селект */
     function toggleCustomSelect(e) {
         e.stopPropagation();
         const dropdown = document.getElementById('customSelectDropdown');
@@ -1079,6 +1669,7 @@
         document.getElementById('customSelectBox').classList.remove('open');
     }
 
+    /* Вкладки */
     function openTab(evt, tabId) {
         const tabs = document.getElementsByClassName('tab-content');
         for (let i = 0; i < tabs.length; i++) { tabs[i].classList.remove('active'); }
@@ -1088,10 +1679,17 @@
         evt.currentTarget.classList.add('active');
     }
 
-    function openModal() { document.getElementById('infoModal').style.display = 'flex'; document.getElementById('modalStatus').style.display = 'none'; }
-    function closeModal() { document.getElementById('infoModal').style.display = 'none'; }
+    /* Модалка «Внести в летопись» */
+    function openModal() {
+        document.getElementById('infoModal').style.display = 'flex';
+        document.getElementById('modalStatus').style.display = 'none';
+    }
+    function closeModal() {
+        document.getElementById('infoModal').style.display = 'none';
+    }
     document.getElementById('infoModal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
 
+    /* Сокровищница */
     function openTreasuryModal() {
         document.getElementById('treasuryModal').style.display = 'flex';
         loadTreasuryItems();
@@ -1154,7 +1752,6 @@
         try {
             const res = await fetch(`${SUBMIT_WEBHOOK_URL}?character=Нариман&category=Сокровищница`);
             const data = await res.json();
-
             const items = data.items || data.data || [];
 
             const treasuryItems = items.filter(item => {
@@ -1175,11 +1772,8 @@
                 let metaLines = [];
 
                 let dateOnly = "";
-                if (item.date) {
-                    dateOnly = item.date.substring(0, 10).trim();
-                }
+                if (item.date) dateOnly = item.date.substring(0, 10).trim();
 
-                // Отправитель выводится только если он реально заполнен
                 const senderClean = String(item.sender == null ? "" : item.sender).trim();
                 if (senderClean && senderClean !== "undefined" && senderClean !== "null" && senderClean !== "—") {
                     metaLines.push(`От кого: ${senderClean}`);
@@ -1192,8 +1786,7 @@
                         if (obj.event && obj.event !== "—") metaLines.push(`Повод: ${obj.event}`);
                         if (obj.extra && obj.extra !== "—") metaLines.push(`Примечания: ${obj.extra}`);
                     }
-                } catch (e) {
-                }
+                } catch (e) {}
 
                 let qty = 1;
                 if (item.quantity && Number(item.quantity) > 1) {
@@ -1204,26 +1797,16 @@
                         if (obj.qty && Number(obj.qty) > 1) qty = Number(obj.qty);
                     } catch (e) {}
                 }
-                if (qty > 1) {
-                    metaLines.push(`Количество: ${qty} шт.`);
-                }
+                if (qty > 1) metaLines.push(`Количество: ${qty} шт.`);
 
                 let metaHtml = "";
-                if (dateOnly) {
-                    metaHtml += `<div>${dateOnly}</div>`;
-                }
-                metaLines.forEach(line => {
-                    metaHtml += `<div>${line}</div>`;
-                });
+                if (dateOnly) metaHtml += `<div>${dateOnly}</div>`;
+                metaLines.forEach(line => { metaHtml += `<div>${line}</div>`; });
 
                 html += `
                     <div class="treasury-item">
-                        <div class="treasury-item-body">
-                            <b>${itemTitle}</b>
-                        </div>
-                        <div class="treasury-item-meta">
-                            ${metaHtml}
-                        </div>
+                        <div class="treasury-item-body"><b>${itemTitle}</b></div>
+                        <div class="treasury-item-meta">${metaHtml}</div>
                     </div>
                 `;
             });
@@ -1235,8 +1818,11 @@
         }
     }
 
-    const REP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzEBGZb1BIG5GkAvld2NIWgCPHMKdyHZGgPLkHLBAe4e-liIj3vdXKAT96B0WZBIsVDpw/exec"; 
-    const CURRENT_CHARACTER_NAME = "Нариман"; 
+    /* ============================================================
+       РЕПУТАЦИЯ
+       ============================================================ */
+    const REP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzEBGZb1BIG5GkAvld2NIWgCPHMKdyHZGgPLkHLBAe4e-liIj3vdXKAT96B0WZBIsVDpw/exec";
+    const CURRENT_CHARACTER_NAME = "Нариман";
 
     function getReputationLevel(points) {
         if (points <= 19) return { name: "Презрение", fillClass: "fill-red" };
@@ -1249,7 +1835,6 @@
 
     async function loadReputation() {
         const stackContainer = document.getElementById('reputationStackContainer');
-
         try {
             const res = await fetch(`${REP_SCRIPT_URL}?name=${encodeURIComponent(CURRENT_CHARACTER_NAME)}`);
             const data = await res.json();
@@ -1273,7 +1858,6 @@
                     const points = Number(repData[category]) || 0;
                     totalPoints += points;
                     count++;
-
                     const lvlInfo = getReputationLevel(points);
                     categoriesHtml += `
                         <div class="rep-card">
@@ -1294,7 +1878,6 @@
                     const points = Number(pointsRaw) || 0;
                     totalPoints += points;
                     count++;
-
                     const lvlInfo = getReputationLevel(points);
                     categoriesHtml += `
                         <div class="rep-card">
@@ -1336,8 +1919,475 @@
         }
     }
 
+    /* ============================================================
+       ГАЛЕРЕЯ (МУРАККАА / ДИПТИХ)
+       ============================================================ */
+    const GALLERY_SCRIPT_URL = SUBMIT_WEBHOOK_URL; // Тот же вебхук для галереи
+    const GALLERY_SUPABASE_URL = ""; // При необходимости — свой бэкенд для галереи
+
+    let galleryItems = [];
+    let galleryCurrentIndex = 0;
+    let galleryOwnerToken = null;
+    let galleryIsOwner = false;
+    let galleryDraggedIndex = null;
+
+    function openGalleryDrawer() {
+        document.getElementById('galleryDrawer').classList.add('open');
+        document.getElementById('galleryDrawer').setAttribute('aria-hidden', 'false');
+        document.getElementById('galleryBackdrop').hidden = false;
+        requestAnimationFrame(() => document.getElementById('galleryBackdrop').classList.add('visible'));
+        document.getElementById('galleryDrawerTab').classList.add('is-open');
+        loadGallery();
+    }
+
+    function closeGalleryDrawer() {
+        document.getElementById('galleryDrawer').classList.remove('open');
+        document.getElementById('galleryDrawer').setAttribute('aria-hidden', 'true');
+        document.getElementById('galleryBackdrop').classList.remove('visible');
+        setTimeout(() => { document.getElementById('galleryBackdrop').hidden = true; }, 300);
+        document.getElementById('galleryDrawerTab').classList.remove('is-open');
+    }
+
+    async function loadGallery() {
+        const content = document.getElementById('galleryContent');
+        content.innerHTML = `<div class="gallery-empty">Загрузка миниатюр...</div>`;
+
+        try {
+            const res = await fetch(`${GALLERY_SCRIPT_URL}?character=${encodeURIComponent(CHARACTER_ID)}&category=Галерея`);
+            const data = await res.json();
+            const rawItems = data.items || data.data || [];
+
+            galleryItems = rawItems
+                .filter(item => (item.character || "").trim().toLowerCase() === CHARACTER_ID.toLowerCase()
+                             && (item.category || "").trim().toLowerCase() === "галерея")
+                .map((item, idx) => {
+                    let parsed = {};
+                    try { parsed = JSON.parse(item.text || "{}"); } catch (e) {}
+                    return {
+                        id: item.id || idx,
+                        url: parsed.url || item.image || item.url || "",
+                        caption: parsed.caption || "",
+                        order: parsed.order || idx
+                    };
+                })
+                .sort((a, b) => a.order - b.order);
+
+            updateGalleryCount();
+            renderGallery();
+
+            if (galleryItems.length === 0) {
+                content.innerHTML = `<div class="gallery-empty">Галерея Наримана пока пуста. Миниатюры украсят эти стены позже.</div>`;
+            }
+        } catch (err) {
+            console.error("Ошибка загрузки галереи:", err);
+            galleryItems = [];
+            updateGalleryCount();
+            renderGallery();
+        }
+    }
+
+    function updateGalleryCount() {
+        const count = galleryItems.length;
+        document.getElementById('galleryCountBadge').textContent = count;
+        document.getElementById('galleryCountBadgeMobile').textContent = count;
+    }
+
+    function renderGallery() {
+        const content = document.getElementById('galleryContent');
+        if (galleryItems.length === 0) {
+            content.innerHTML = `<div class="gallery-empty">Галерея Наримана пока пуста. Миниатюры украсят эти стены позже.</div>`;
+            return;
+        }
+
+        const activeItem = galleryItems[galleryCurrentIndex] || galleryItems[0];
+
+        const thumbsHtml = galleryItems.map((item, idx) => `
+            <div class="muraqqa-thumb ${idx === galleryCurrentIndex ? 'active' : ''}"
+                 draggable="${galleryIsOwner}"
+                 onclick="selectGalleryItem(${idx})"
+                 data-index="${idx}"
+                 ondragstart="onGalleryDragStart(event, ${idx})"
+                 ondragover="onGalleryDragOver(event, ${idx})"
+                 ondrop="onGalleryDrop(event, ${idx})"
+                 ondragend="onGalleryDragEnd(event)">
+                <img src="${item.url}" alt="Миниатюра ${idx + 1}">
+            </div>
+        `).join('');
+
+        const caption = activeItem.caption || "Подпись к миниатюре пока не написана";
+        const isCaptionEmpty = !activeItem.caption;
+
+        content.innerHTML = `
+            <div class="muraqqa-diptych">
+                <div class="muraqqa-arch-frame">
+                    <div class="muraqqa-arch-inner">
+                        <div class="muraqqa-media" id="muraqqaMedia">
+                            <img src="${activeItem.url}" alt="Миниатюра ${galleryCurrentIndex + 1}" onclick="openLightbox(${galleryCurrentIndex})">
+                            <button type="button" class="muraqqa-zoom-btn" onclick="openLightbox(${galleryCurrentIndex})">Увеличить</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="muraqqa-side">
+                    <div class="muraqqa-folio">
+                        <div class="muraqqa-folio-head">
+                            <span class="muraqqa-roman">Миниатюра ${galleryCurrentIndex + 1} из ${galleryItems.length}</span>
+                            <div class="muraqqa-arrows">
+                                <button type="button" class="muraqqa-arrow" onclick="prevGalleryItem()" ${galleryCurrentIndex === 0 ? 'disabled' : ''} title="Предыдущая">←</button>
+                                <button type="button" class="muraqqa-arrow" onclick="nextGalleryItem()" ${galleryCurrentIndex === galleryItems.length - 1 ? 'disabled' : ''} title="Следующая">→</button>
+                            </div>
+                        </div>
+                        <p class="muraqqa-caption ${isCaptionEmpty ? 'is-empty' : ''}" id="muraqqaCaption">${caption}</p>
+                        ${galleryIsOwner ? `<button type="button" class="muraqqa-edit-caption-btn" onclick="editCaption()">✎ Редактировать подпись</button>` : ''}
+                        <div id="captionEditor" style="display:none" class="muraqqa-caption-editor">
+                            <textarea class="muraqqa-caption-textarea" id="captionTextarea"></textarea>
+                            <div class="muraqqa-caption-editor-actions">
+                                <button type="button" class="muraqqa-caption-save" id="captionSaveBtn" onclick="saveCaption()">Сохранить</button>
+                                <button type="button" class="muraqqa-caption-cancel" onclick="cancelCaptionEdit()">Отмена</button>
+                            </div>
+                        </div>
+                        ${galleryIsOwner ? `
+                            <div class="muraqqa-owner-actions">
+                                <button type="button" class="muraqqa-order-btn" onclick="moveGalleryItem(-1)" ${galleryCurrentIndex === 0 ? 'disabled' : ''}>← Влево</button>
+                                <button type="button" class="muraqqa-order-btn" onclick="moveGalleryItem(1)" ${galleryCurrentIndex === galleryItems.length - 1 ? 'disabled' : ''}>Вправо →</button>
+                            </div>
+                            <button type="button" class="gallery-delete" onclick="deleteGalleryItem()">Удалить миниатюру</button>
+                        ` : ''}
+                    </div>
+
+                    <div>
+                        <div class="muraqqa-stack-label">Стопка миниатюр</div>
+                        <div class="muraqqa-stack">${thumbsHtml}</div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function selectGalleryItem(idx) {
+        galleryCurrentIndex = idx;
+        renderGallery();
+    }
+
+    function prevGalleryItem() {
+        if (galleryCurrentIndex > 0) {
+            galleryCurrentIndex--;
+            renderGallery();
+        }
+    }
+
+    function nextGalleryItem() {
+        if (galleryCurrentIndex < galleryItems.length - 1) {
+            galleryCurrentIndex++;
+            renderGallery();
+        }
+    }
+
+    function openLightbox(idx) {
+        const item = galleryItems[idx];
+        if (!item) return;
+        const lb = document.getElementById('galleryLightbox');
+        document.getElementById('galleryLightboxImg').src = item.url;
+        document.getElementById('galleryLightboxCaption').textContent = item.caption || '';
+        lb.hidden = false;
+    }
+
+    function closeLightbox() {
+        document.getElementById('galleryLightbox').hidden = true;
+    }
+
+    document.getElementById('galleryBackdrop').addEventListener('click', closeGalleryDrawer);
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (!document.getElementById('galleryLightbox').hidden) { closeLightbox(); return; }
+            if (document.getElementById('galleryDrawer').classList.contains('open')) closeGalleryDrawer();
+        }
+        if (e.key === 'ArrowLeft') prevGalleryItem();
+        if (e.key === 'ArrowRight') nextGalleryItem();
+    });
+
+    /* Редактирование подписи владельцем */
+    function editCaption() {
+        const item = galleryItems[galleryCurrentIndex];
+        if (!item) return;
+        document.getElementById('muraqqaCaption').style.display = 'none';
+        document.getElementById('captionEditor').style.display = 'flex';
+        document.getElementById('captionTextarea').value = item.caption || '';
+    }
+
+    function cancelCaptionEdit() {
+        document.getElementById('muraqqaCaption').style.display = 'block';
+        document.getElementById('captionEditor').style.display = 'none';
+        renderGallery();
+    }
+
+    async function saveCaption() {
+        const item = galleryItems[galleryCurrentIndex];
+        if (!item || !galleryIsOwner) return;
+        const btn = document.getElementById('captionSaveBtn');
+        btn.disabled = true;
+        btn.textContent = 'Сохранение...';
+
+        const newCaption = document.getElementById('captionTextarea').value.trim();
+        item.caption = newCaption;
+
+        try {
+            await galleryApiSaveAll();
+            renderGallery();
+        } catch (err) {
+            console.error(err);
+            alert('Не удалось сохранить подпись. Попробуйте позже.');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Сохранить';
+        }
+    }
+
+    /* Перемещение миниатюры */
+    function moveGalleryItem(direction) {
+        if (!galleryIsOwner) return;
+        const newIndex = galleryCurrentIndex + direction;
+        if (newIndex < 0 || newIndex >= galleryItems.length) return;
+
+        const temp = galleryItems[galleryCurrentIndex];
+        galleryItems[galleryCurrentIndex] = galleryItems[newIndex];
+        galleryItems[newIndex] = temp;
+
+        galleryItems.forEach((item, idx) => { item.order = idx; });
+        galleryCurrentIndex = newIndex;
+        renderGallery();
+        galleryApiSaveAll();
+    }
+
+    /* Drag-and-drop */
+    function onGalleryDragStart(e, idx) {
+        if (!galleryIsOwner) { e.preventDefault(); return; }
+        galleryDraggedIndex = idx;
+        e.currentTarget.classList.add('is-dragging');
+        e.dataTransfer.effectAllowed = 'move';
+    }
+
+    function onGalleryDragOver(e, idx) {
+        if (!galleryIsOwner) return;
+        e.preventDefault();
+        e.currentTarget.classList.add('drag-over');
+    }
+
+    function onGalleryDrop(e, idx) {
+        if (!galleryIsOwner) return;
+        e.preventDefault();
+        e.currentTarget.classList.remove('drag-over');
+        if (galleryDraggedIndex === null || galleryDraggedIndex === idx) return;
+
+        const moved = galleryItems.splice(galleryDraggedIndex, 1)[0];
+        galleryItems.splice(idx, 0, moved);
+        galleryItems.forEach((item, i) => { item.order = i; });
+
+        galleryDraggedIndex = null;
+        galleryCurrentIndex = idx;
+        renderGallery();
+        galleryApiSaveAll();
+    }
+
+    function onGalleryDragEnd(e) {
+        e.currentTarget.classList.remove('is-dragging');
+        document.querySelectorAll('.muraqqa-thumb.drag-over').forEach(el => el.classList.remove('drag-over'));
+        galleryDraggedIndex = null;
+    }
+
+    async function deleteGalleryItem() {
+        if (!galleryIsOwner) return;
+        if (!confirm('Удалить эту миниатюру из галереи?')) return;
+        const item = galleryItems[galleryCurrentIndex];
+        if (!item) return;
+
+        galleryItems.splice(galleryCurrentIndex, 1);
+        if (galleryCurrentIndex >= galleryItems.length) galleryCurrentIndex = Math.max(0, galleryItems.length - 1);
+        renderGallery();
+        galleryApiSaveAll();
+    }
+
+    /* Сохранение всей галереи на сервер */
+    async function galleryApiSaveAll() {
+        if (!galleryIsOwner || !galleryOwnerToken) throw new Error('Нет прав на сохранение');
+        const payload = {
+            character: CHARACTER_ID,
+            category: "Галерея",
+            token: galleryOwnerToken,
+            items: galleryItems.map((item, idx) => ({
+                url: item.url,
+                caption: item.caption || '',
+                order: idx
+            })),
+            date: new Date().toISOString()
+        };
+
+        const res = await fetch(GALLERY_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        // При no-cors ответа нет — считаем успехом
+        return res;
+    }
+
+    /* Вход владельца */
+    function toggleOwnerLogin() {
+        const loginPanel = document.getElementById('galleryLoginPanel');
+        loginPanel.hidden = !loginPanel.hidden;
+    }
+
+    document.getElementById('galleryLoginBtn').addEventListener('click', async () => {
+        const email = document.getElementById('galleryLoginEmail').value.trim();
+        const password = document.getElementById('galleryLoginPassword').value;
+        const status = document.getElementById('galleryLoginStatus');
+
+        if (email.toLowerCase() !== CHARACTER_LOGIN_EMAIL.toLowerCase()) {
+            status.textContent = 'Неверная почта. Доступ разрешён только владельцу.';
+            status.className = 'gallery-status error';
+            return;
+        }
+
+        status.textContent = 'Вход...';
+        status.className = 'gallery-status';
+
+        try {
+            const res = await fetch(`${GALLERY_SCRIPT_URL}?action=login&character=${encodeURIComponent(CHARACTER_ID)}&email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`);
+            const data = await res.json();
+
+            if (data.success && data.token) {
+                galleryOwnerToken = data.token;
+                galleryIsOwner = true;
+                document.getElementById('galleryLoginPanel').hidden = true;
+                document.getElementById('galleryOwnerTrigger').style.display = 'none';
+                document.getElementById('galleryLogoutTrigger').style.display = 'inline';
+                document.getElementById('galleryEditorPanel').hidden = false;
+                renderGallery();
+            } else {
+                status.textContent = data.message || 'Не удалось войти. Проверьте пароль.';
+                status.className = 'gallery-status error';
+            }
+        } catch (err) {
+            console.error('Ошибка входа:', err);
+            status.textContent = 'Сервер недоступен. Попробуйте позже.';
+            status.className = 'gallery-status error';
+        }
+    });
+
+    function galleryLogout() {
+        galleryIsOwner = false;
+        galleryOwnerToken = null;
+        document.getElementById('galleryOwnerTrigger').style.display = 'inline';
+        document.getElementById('galleryLogoutTrigger').style.display = 'none';
+        document.getElementById('galleryEditorPanel').hidden = true;
+        document.getElementById('galleryLoginPanel').hidden = true;
+        renderGallery();
+    }
+
+    /* Загрузка файлов */
+    document.getElementById('galleryFileInput').addEventListener('change', function () {
+        const nameEl = document.getElementById('galleryFilePickerName');
+        if (this.files && this.files.length > 0) {
+            nameEl.textContent = this.files.length === 1
+                ? this.files[0].name
+                : `Выбрано файлов: ${this.files.length}`;
+            nameEl.classList.add('has-files');
+        } else {
+            nameEl.textContent = 'Файлы не выбраны';
+            nameEl.classList.remove('has-files');
+        }
+    });
+
+    document.getElementById('galleryUploadBtn').addEventListener('click', async () => {
+        const fileInput = document.getElementById('galleryFileInput');
+        const captionInput = document.getElementById('galleryCaptionInput');
+        const status = document.getElementById('galleryUploadStatus');
+        const btn = document.getElementById('galleryUploadBtn');
+
+        if (!galleryIsOwner) {
+            status.textContent = 'Только владелец может загружать миниатюры.';
+            status.className = 'gallery-status error';
+            return;
+        }
+
+        if (!fileInput.files || fileInput.files.length === 0) {
+            status.textContent = 'Выберите хотя бы один файл.';
+            status.className = 'gallery-status error';
+            return;
+        }
+
+        btn.disabled = true;
+        status.textContent = 'Загрузка миниатюр...';
+        status.className = 'gallery-status';
+
+        try {
+            const files = Array.from(fileInput.files);
+            for (const file of files) {
+                const base64 = await fileToBase64(file);
+                const res = await fetch(`${GALLERY_SCRIPT_URL}?action=upload&character=${encodeURIComponent(CHARACTER_ID)}&token=${encodeURIComponent(galleryOwnerToken)}`, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        character: CHARACTER_ID,
+                        category: 'Галерея',
+                        fileName: file.name,
+                        mimeType: file.type,
+                        data: base64,
+                        caption: captionInput.value.trim() || ''
+                    })
+                });
+            }
+
+            fileInput.value = '';
+            captionInput.value = '';
+            document.getElementById('galleryFilePickerName').textContent = 'Файлы не выбраны';
+            document.getElementById('galleryFilePickerName').classList.remove('has-files');
+            status.textContent = 'Миниатюры отправлены на сохранение.';
+            status.className = 'gallery-status success';
+
+            setTimeout(() => {
+                loadGallery();
+            }, 2000);
+
+        } catch (err) {
+            console.error('Ошибка загрузки:', err);
+            status.textContent = 'Не удалось загрузить миниатюры. Попробуйте позже.';
+            status.className = 'gallery-status error';
+        } finally {
+            btn.disabled = false;
+        }
+    });
+
+    function fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result.split(',')[1]);
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+        });
+    }
+
+    /* Переключение мобильной кнопки галереи */
+    function updateMobileGalleryBtn() {
+        const mobileBtn = document.getElementById('galleryDrawerTabMobile');
+        const desktopBtn = document.getElementById('galleryDrawerTab');
+        if (window.innerWidth <= 900) {
+            mobileBtn.style.display = 'flex';
+            desktopBtn.style.display = 'none';
+        } else {
+            mobileBtn.style.display = 'none';
+            desktopBtn.style.display = 'inline-flex';
+        }
+    }
+    window.addEventListener('resize', updateMobileGalleryBtn);
+    document.addEventListener('DOMContentLoaded', updateMobileGalleryBtn);
+
+    /* Запуск репутации при загрузке */
     document.addEventListener('DOMContentLoaded', loadReputation);
 </script>
-<script src="chat-widget.js"></script>
+
 </body>
 </html>
