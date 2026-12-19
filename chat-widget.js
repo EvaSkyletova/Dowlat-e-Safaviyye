@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
         </div>
         <div id="ai-chat-messages" style="flex:1;padding:12px;overflow-y:auto;font-size:14px;line-height:1.45;display:flex;flex-direction:column;gap:8px;">
-          <div style="background:#29241e;padding:9px 12px;border-radius:10px;align-self:flex-start;border:1px solid #3a3126;">Салам, достойный путник! Я подскажу, в каком свитке найти нужные сведения, поведаю об устройстве Персии или помогу выбрать путь при дворе. О чём желаешь узнать?</div>
+          <div style="background:#29241e;padding:9px 12px;border-radius:10px;align-self:flex-start;border:1px solid #3a3126;">Салам, достойный путник! Я подскажу, в каком свитке найти нужные сведения, поведаю о судьбах при дворе или помогу выбрать путь. О чём желаешь узнать?</div>
         </div>
         <form id="ai-chat-form" style="display:flex;border-top:1px solid #443828;background:#1c1917;">
           <input id="ai-chat-input" type="text" placeholder="Задайте вопрос..." required style="flex:1;background:transparent;color:#f5f5f4;border:none;padding:10px;outline:none;font-size:14px;" />
@@ -95,12 +95,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try {
       let data;
+      const payload = { history: chatHistory.slice(-4), page: window.location.pathname };
       try {
-        data = await askWorker({ history: chatHistory.slice(-4) });
+        data = await askWorker(payload);
       } catch {
-        // Автоматическая повторная попытка при случайном мигании сети
         await new Promise((r) => setTimeout(r, 1200));
-        data = await askWorker({ history: chatHistory.slice(-4) });
+        data = await askWorker(payload);
       }
 
       loadingMsg.innerHTML = formatText(data.reply);
