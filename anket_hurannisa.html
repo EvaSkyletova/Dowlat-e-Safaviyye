@@ -1,17 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Анкета: Хюр-ан-Ниса</title>
-    
-    <!-- Иконка вкладки -->
-    <link rel="icon" type="image/png" href="leo.png">
-    
-    <style>
-        /* ========================================= */
-        /* ПОДКЛЮЧЕНИЕ ШРИФТА YIPES                  */
-        /* ========================================= */
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Анкета: Хюр-ан-Ниса</title>
+<link href="leo.png" rel="icon" type="image/png"/>
+<style>
         @font-face {
             font-family: 'Yipes';
             src: url('yipes-regular.otf') format('opentype');
@@ -34,8 +27,7 @@
             --panel-dark: rgba(14, 14, 16, 0.95);
         }
 
-        /* Золотая стрелочка для всего сайта */
-        body, *, a, button, .tab-btn, input, select, textarea, option, optgroup {
+        body, *, a, button, .tab-btn, input, select, textarea, option, optgroup, .custom-select-box, .custom-select-dropdown, .custom-select-option {
             cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2l18 10-8 3-4 7z' fill='%23d4af37' stroke='%238c6a08' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E"), auto !important;
         }
 
@@ -59,7 +51,11 @@
             overflow-y: auto;
         }
 
-        /* Эффект «пуньк» при клике */
+        body:has(.gallery-drawer.open) {
+            overflow: hidden !important;
+            touch-action: none;
+        }
+
         .click-echo {
             position: fixed;
             width: 12px;
@@ -77,7 +73,6 @@
             100% { width: 80px; height: 80px; opacity: 0; box-shadow: 0 0 30px rgba(212, 175, 55, 0); }
         }
 
-        /* Тонкий золотой скроллбар */
         * {
             scrollbar-width: thin;
             scrollbar-color: var(--gold-dark) transparent;
@@ -87,7 +82,6 @@
         ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 
-        /* ЕДИНАЯ ШАПКА САЙТА */
         .site-header {
             display: flex;
             justify-content: center;
@@ -117,9 +111,7 @@
             transition: transform 0.3s ease;
         }
 
-        .nav-logo:hover {
-            transform: scale(1.1);
-        }
+        .nav-logo:hover { transform: scale(1.1); }
 
         .site-nav a {
             color: var(--text);
@@ -145,33 +137,31 @@
             transition: width 0.3s ease;
         }
 
-        .site-nav a:hover::after, .site-nav a.active::after {
-            width: 100%;
-        }
-
+        .site-nav a:hover::after, .site-nav a.active::after { width: 100%; }
         .site-nav a:hover, .site-nav a.active {
             color: var(--gold-light);
             text-shadow: 0 0 10px rgba(251, 232, 166, 0.4);
         }
 
-        /* ОСНОВНОЙ КОНТЕЙНЕР АНКЕТЫ */
         .sheet-wrapper { 
-            position: relative;
             width: 100%; 
             max-width: 1200px; 
             margin: 20px auto 60px; 
             padding: 0 20px; 
             box-sizing: border-box; 
         }
-        
-        .back-nav-container {
+
+        .top-nav-bar {
             width: 100%;
             max-width: 1200px;
             margin: 0 auto 15px auto;
-            padding: 0 20px;
+            padding: 0;
             display: flex;
-            justify-content: flex-start;
+            justify-content: space-between;
+            align-items: center;
             box-sizing: border-box;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .back-btn {
@@ -202,7 +192,6 @@
             box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
         }
 
-        /* ПЛЕЕР ПЕСНИ ПЕРСОНАЖА */
         .music-player-wrap {
             display: inline-flex;
             align-items: center;
@@ -210,20 +199,19 @@
             background: rgba(14, 14, 16, 0.9);
             border: 1px solid var(--line);
             border-radius: 6px;
-            padding: 4px 12px;
+            padding: 4px 12px; 
             box-shadow: 0 4px 15px rgba(0,0,0,0.5);
             font-size: 11px;
             color: var(--gold-light);
             letter-spacing: 0.8px;
             z-index: 10;
-            margin-left: auto;
         }
 
         .music-toggle-btn {
             background: none;
             border: 1px solid var(--gold-soft);
             color: var(--gold-light);
-            width: 22px;
+            width: 22px; 
             height: 22px;
             border-radius: 50%;
             display: flex;
@@ -244,7 +232,7 @@
             display: flex;
             flex-direction: column;
             gap: 2px;
-            min-width: 160px;
+            min-width: 160px; 
         }
 
         .music-meta {
@@ -253,6 +241,11 @@
             align-items: baseline;
             font-size: 10.5px;
             gap: 10px;
+        }
+
+        .music-label {
+            color: var(--muted);
+            font-style: italic;
         }
 
         .music-time {
@@ -279,14 +272,7 @@
             transition: width 0.1s linear;
         }
 
-        @media (max-width: 620px) {
-            .back-nav-container { flex-wrap: wrap; gap: 10px; }
-            .music-player-wrap { margin-left: 0; width: 100%; }
-            .music-info-area { flex: 1; }
-        }
-
         .sheet-container { 
-            position: relative;
             width: 100%; 
             background: linear-gradient(145deg, rgba(22, 22, 25, 0.96), rgba(14, 14, 16, 0.99)); 
             border: 1px solid var(--line); 
@@ -297,13 +283,11 @@
             overflow: hidden; 
             box-sizing: border-box; 
         }
-        
+
         .sheet-grid { display: grid; grid-template-columns: 320px minmax(0, 1fr); width: 100%; }
 
         .sheet-sidebar { 
-            position: relative;
-            z-index: 25;
-            background: rgba(14, 14, 16, 0.92); 
+            background: rgba(14, 14, 16, 0.6); 
             border-right: 1px solid var(--line); 
             padding: 30px 24px; 
             display: flex; 
@@ -311,7 +295,7 @@
             align-items: center; 
             box-sizing: border-box; 
         }
-        
+
         .avatar-frame { 
             position: relative; 
             width: 100%; 
@@ -326,7 +310,7 @@
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7); 
             margin: 0 auto; 
         }
-        
+
         .avatar-frame img { 
             width: 100%; 
             height: 100%; 
@@ -336,7 +320,7 @@
             object-position: center top; 
             display: block; 
         }
-        
+
         .char-title { text-align: center; margin: 18px 0; width: 100%; }
         .char-name { margin: 0 0 4px 0; font-size: 26px; color: var(--gold-light); letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9); font-weight: normal; }
         .char-status { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
@@ -358,10 +342,11 @@
             letter-spacing: 1.2px; 
             text-transform: uppercase; 
             transition: all 0.3s ease; 
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
             text-align: center; 
+            margin-bottom: 10px;
         }
-        
+
         .add-info-btn:hover { 
             border-color: var(--gold); 
             background: rgba(212, 175, 55, 0.15); 
@@ -369,7 +354,6 @@
             transform: translateY(-2px); 
         }
 
-        /* КАРТОЧКА «СОКРОВИЩНИЦА» */
         .treasury-card {
             position: relative;
             width: 100%;
@@ -387,7 +371,7 @@
             cursor: pointer;
             outline: none;
             padding: 0;
-            margin-top: 10px;
+            margin-top: 4px;
         }
 
         .treasury-card img {
@@ -437,6 +421,21 @@
             transform: translateY(-2px);
             text-shadow: 0 0 12px rgba(251, 232, 166, 0.8);
         }
+
+        .sheet-content { padding: 30px 40px; display: flex; flex-direction: column; min-width: 0; box-sizing: border-box; }
+
+        .tabs-header { display: flex; gap: 10px; padding-bottom: 15px; margin-bottom: 22px; border-bottom: 1px solid var(--line); width: 100%; flex-wrap: wrap; }
+        .tab-btn { flex: 1; min-width: 110px; background: var(--panel-dark); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 11px 12px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; text-align: center; transition: all 0.3s ease; white-space: nowrap; font-weight: bold; }
+        .tab-btn:hover { border-color: var(--gold); color: var(--gold-light); background: rgba(212, 175, 55, 0.1); }
+        .tab-btn.active { background: linear-gradient(90deg, #b89947, #d4af37, #b89947); color: #121008; border-color: var(--gold-light); box-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
+
+        .tab-content { display: none; line-height: 1.85; font-size: 14.5px; color: var(--text); animation: fadeIn 0.4s ease-out forwards; background: var(--panel-soft); padding: 24px 28px; border-radius: 4px; border: 1px solid var(--line); word-break: break-word; overflow-wrap: break-word; }
+        .tab-content.active { display: block; }
+
+        p { margin: 0 0 16px 0; text-align: justify; white-space: pre-line; }
+        p:last-child { margin-bottom: 0; }
+
+        .family-key { color: var(--gold-soft); text-transform: uppercase; font-size: 11px; letter-spacing: 1px; font-weight: bold; }
 
         .custom-select-wrapper {
             position: relative;
@@ -516,22 +515,6 @@
             color: var(--gold-light);
         }
 
-        .sheet-content { position: relative; padding: 30px 44px 30px 40px; display: flex; flex-direction: column; min-width: 0; box-sizing: border-box; }
-        
-        .tabs-header { display: flex; gap: 10px; padding-bottom: 15px; margin-bottom: 22px; border-bottom: 1px solid var(--line); width: 100%; flex-wrap: wrap; }
-        .tab-btn { flex: 1 1 auto; min-width: 110px; background: var(--panel-dark); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 11px 14px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; text-align: center; transition: all 0.3s ease; white-space: nowrap; font-weight: bold; }
-        .tab-btn:hover { border-color: var(--gold); color: var(--gold-light); background: rgba(212, 175, 55, 0.1); }
-        .tab-btn.active { background: linear-gradient(90deg, #b89947, #d4af37, #b89947); color: #121008; border-color: var(--gold-light); box-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
-
-        .tab-content { display: none; line-height: 1.85; font-size: 14.5px; color: var(--text); animation: fadeIn 0.4s ease-out forwards; background: var(--panel-soft); padding: 24px 28px; border-radius: 4px; border: 1px solid var(--line); word-break: break-word; overflow-wrap: break-word; }
-        .tab-content.active { display: block; }
-
-        p { margin: 0 0 16px 0; text-align: justify; white-space: pre-line; }
-        p:last-child { margin-bottom: 0; }
-
-        /* ========================================= */
-        /* ШКАЛЫ РЕПУТАЦИИ                           */
-        /* ========================================= */
         .reputation-stack {
             display: flex;
             flex-direction: column;
@@ -677,9 +660,12 @@
             right: 0;
             width: min(900px, 84vw);
             height: 100vh;
+            height: 100dvh;
             z-index: 130;
             display: flex;
             flex-direction: column;
+            overflow: hidden;
+            overscroll-behavior: contain;
             background:
                 radial-gradient(ellipse 80% 45% at 32% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 65%),
                 linear-gradient(160deg, rgba(22, 19, 17, 0.99), rgba(9, 9, 11, 0.995));
@@ -693,6 +679,7 @@
         }
 
         .gallery-drawer-header {
+            flex-shrink: 0;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -736,14 +723,18 @@
         }
 
         .gallery-drawer-body {
-            flex: 1;
+            flex: 1 1 auto;
+            min-height: 0;
             overflow-y: auto;
-            padding: 24px 28px 32px;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+            touch-action: pan-y;
+            padding: 24px 28px 40px;
             display: flex;
             flex-direction: column;
         }
 
-        /* Диптих: слева арка-портрет, справа свиток подписи и стопка закладок */
         .muraqqa-diptych {
             display: grid;
             grid-template-columns: minmax(0, 1.18fr) minmax(240px, 0.82fr);
@@ -788,10 +779,14 @@
             object-fit: cover;
             object-position: 50% 18%;
             cursor: zoom-in;
-            transition: transform 0.4s ease;
+            transition: transform 0.4s ease, object-position 0.25s ease;
         }
         .muraqqa-media.is-landscape img {
             object-position: center center;
+        }
+        .muraqqa-media img.has-custom-pos,
+        .muraqqa-media.is-landscape img.has-custom-pos {
+            object-position: var(--focus-x, 50%) var(--focus-y, 18%) !important;
         }
         .muraqqa-media:hover img {
             transform: scale(1.03);
@@ -815,7 +810,6 @@
             background: rgba(212, 175, 55, 0.22);
         }
 
-        /* Правая колонка: музейная табличка и стопка миниатюр */
         .muraqqa-side {
             display: flex;
             flex-direction: column;
@@ -878,7 +872,66 @@
             font-style: italic;
         }
 
-        /* Редактирование подписи владельцем */
+        /* Панель выбора позиции фото внутри рамки */
+        .muraqqa-frame-pos-controls {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 5px;
+            background: rgba(14, 14, 16, 0.85);
+            border: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .muraqqa-pos-title {
+            font-size: 10px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--gold-soft);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .muraqqa-pos-presets {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .muraqqa-pos-btn {
+            flex: 1;
+            min-width: 52px;
+            padding: 5px 6px;
+            font-size: 9.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            background: var(--panel-dark);
+            border: 1px solid var(--line);
+            border-radius: 3px;
+            color: var(--muted);
+            transition: 0.2s ease;
+        }
+        .muraqqa-pos-btn:hover {
+            border-color: var(--gold-light);
+            color: var(--gold-light);
+        }
+        .muraqqa-pos-sliders {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .muraqqa-pos-slider-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 10px;
+            color: var(--muted);
+        }
+        .muraqqa-pos-slider-wrap input[type="range"] {
+            width: 100%;
+            accent-color: var(--gold);
+            margin: 0;
+        }
+
         .muraqqa-edit-caption-btn {
             width: 100%;
             margin-top: 12px;
@@ -1093,7 +1146,6 @@
             box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
         }
 
-        /* Кастомная кнопка выбора файлов */
         .gallery-file-picker {
             position: relative;
             display: flex;
@@ -1418,7 +1470,6 @@
             .tab-content { padding: 16px 14px; font-size: 13.5px; }
             p { text-align: left; }
 
-            /* Кнопка галереи под «Сокровищницей» в мобильной версии */
             .gallery-drawer-tab {
                 position: static;
                 top: auto;
@@ -1457,6 +1508,11 @@
             .gallery-drawer,
             .gallery-drawer.open {
                 width: 100vw;
+                height: 100vh;
+                height: 100dvh;
+            }
+            .gallery-drawer-body {
+                padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
             }
             .muraqqa-diptych {
                 grid-template-columns: 100%;
@@ -1490,275 +1546,219 @@
     </style>
 </head>
 <body>
-
-    <!-- ШАПКА САЙТА -->
-    <header class="site-header">
-        <nav class="site-nav">
-            <img src="logo.png" alt="Логотип" class="nav-logo">
-            
-            <a href="index.html">Главная</a>
-            <a href="activity.html">Активность</a>
-            <a href="ankets.html" class="active">Анкеты</a>
-            <a href="pravila.html">Правила</a>
-            <a href="bank.html">Банк</a>
-            <a href="reputation.html">Репутация</a>
-            <a href="structure.html">Устройство Персии</a>
-            <a href="army.html">Армия</a>
-            <a href="map.html">Карта</a>
-            <a href="guide.html">Звездный гид</a>
-            <a href="letopis.html">Летопись</a>
-        </nav>
-    </header>
-
+<!-- ШАПКА САЙТА -->
+<header class="site-header">
+<nav class="site-nav">
+<img alt="Логотип" class="nav-logo" src="logo.png"/>
+<a href="index.html">Главная</a>
+<a href="activity.html">Активность</a>
+<a class="active" href="ankets.html">Анкеты</a>
+<a href="pravila.html">Правила</a>
+<a href="bank.html">Банк</a>
+<a href="reputation.html">Репутация</a>
+<a href="structure.html">Устройство Персии</a>
+<a href="army.html">Армия</a>
+<a href="map.html">Карта</a>
+<a href="guide.html">Звездный гид</a>
+<a href="letopis.html">Летопись</a>
+</nav>
+</header>
 <div class="sheet-wrapper">
-    <div class="back-nav-container">
-        <a href="ankets.html" class="back-btn">← К списку анкет</a>
-
-        <div class="music-player-wrap">
-            <button type="button" class="music-toggle-btn" id="musicToggleBtn" onclick="toggleMusic()" title="Воспроизвести / Пауза">▶</button>
-            <div class="music-info-area">
-                <div class="music-meta">
-                    <div>
-                        <span id="musicSongName" style="color: var(--text); font-weight: bold;">Florence + The Machine - Dog Days Are Over</span>
-                    </div>
-                    <span class="music-time" id="musicTimeDisplay">0:00 / 0:00</span>
-                </div>
-                <div class="music-progress-bar" id="musicProgressBar" onclick="seekAudio(event)" title="Перемотать">
-                    <div class="music-progress-fill" id="musicProgressFill"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <audio id="charAudio" src="songs/dog_days_are_over.mp3" loop></audio>
-
-    <div class="sheet-container">
-        <div class="sheet-grid">
-
-            <div class="sheet-sidebar">
-                <div class="avatar-frame">
-                    <img src="images/hurannisa.jpg" alt="Хюр-ан-Ниса">
-                </div>
-
-                <div class="char-title">
-                    <h1 class="char-name">Хюр-ан-Ниса</h1>
-                    <div class="char-status">Шах-бану • Баят</div>
-                </div>
-
-                <div class="quick-info">
-                    <div class="info-row">
-                        <span class="info-label">Возраст:</span>
-                        <span class="info-value">17 лет</span>
-                    </div>
-
-                    <div class="info-row">
-                        <span class="info-label">Династия (по рожд.):</span>
-                        <span class="info-value">Сефеви</span>
-                    </div>
-
-                    <div class="info-row">
-                        <span class="info-label">Племя (по браку):</span>
-                        <span class="info-value">Баят</span>
-                    </div>
-
-                    <div class="info-row">
-                        <span class="info-label">Внешность:</span>
-                        <span class="info-value">Флоренс Пью</span>
-                    </div>
-                </div>
-
-                <button type="button" class="add-info-btn" onclick="openModal()">+ Добавить информацию</button>
-
-                <button type="button" class="treasury-card" onclick="openTreasuryModal()" title="Открыть сокровищницу">
-                    <img src="images/gifts.png" alt="Сокровищница" onerror="this.style.display='none'">
-                    <span class="treasury-card-title">Сокровищница</span>
-                </button>
-            </div>
-
-            <div class="sheet-content">
-
-                <div class="tabs-header">
-                    <button class="tab-btn active" onclick="openTab(event, 'biography')">Биография</button>
-                    <button class="tab-btn" onclick="openTab(event, 'personality')">Характер</button>
-                    <button class="tab-btn" onclick="openTab(event, 'additional')">Дополнительно</button>
-                    <button class="tab-btn" onclick="openTab(event, 'reputation')">Репутация</button>
-                </div>
-
-                <div id="biography" class="tab-content active">
-                    <p>Хюр-ан-Ниса родилась в 1628 году у бердзенийки (бердзени — с грузинского греки) Баллысылу. Та уже была в немилости у Тахмаспа-мирзы и пребывала в ссылке в Казвине. Сам же Мирза находился с дипломатической миссией в Кахетии, откуда привез молодую невесту. Он не знал о существовании дочери, ведь никто не сообщил о рождении его единственного дитя. Лишь спустя год Баллысылу, не справляясь с болезнью Нисы, в отчаянии написала Тахмаспу с мольбой о помощи. Обеих он забрал в Исфахан, и все же совсем скоро Баллысылу отправилась обратно, а Ниса, не успев запомнить ее, обрела другую мать в лице Кетеван Багратиони. Кахетинская царевна не обделяла Шах-бану вниманием и любила не меньше, чем рожденного спустя 2 года Царсе.</p>
-                    <p>Ниса всегда отрицала, что ее родила не Кетеван. Всем было известно, что они не родные, и многие не стеснялись говорить это вслух. Она же шутливо, но очень настойчиво твердила, что с Кетеван они похожи как две капельки воды и не могут быть чужими друг другу.</p>
-                    <p>Очень Ниса любила расчесывать волосы своей матушке перед сном, а еще больше любила для нее танцевать. Всякий раз, заканчивая, она купалась в аплодисментах Кетеван и вместе они подолгу беззаботно смеялись. Иногда, с позволения валиде, Хюр-ан-Ниса примеряла ее старые кахетинские платья и вертелась перед зеркалом. Сильнее чем матушку она любила отца. Никогда она с ним не пререкалась и не доставляла ему проблем. Напротив, всегда делала что-нибудь, что вызовет его улыбку. Ведь улыбка папы — это самое красивое, что она когда-либо видела! Часто она напрашивалась с ним на стройку Чехель-Сотуна и воображала себя его музой творчества.</p>
-                    <p>Хюр-ан-Ниса — яркая звездочка на небосклоне Тахмаспа-мирзы, подрастая в прекрасную деву, она избрала для себя путь веселья, танцев и радости. Свое жалование она полюбила тратить на необычные подарки и диковинки, которые находила на рынках приезжих купцов, а затем дарить своим многочисленным родственникам: дядюшке Шаху, его женам, своим кузенам и кузинам, любимым подругам Танзиле, Хафсанур и Ситтишах, но в особенности родителям и братьям (сестрица слишком мала для этого).</p>
-                    <p>Иногда она нарушала покой на занятиях невольниц: прибегала на уроки и с невозмутимым видом занималась наравне с ними, а иногда, на занятиях по танцам, показывала им, чему ее научила матушка Кетеван. Но продолжалось это обычно недолго, потому что брюзжащие калфы заводили свою песню «Шах-бану не ровня рабыням» и весьма деликатно ее выпроваживали.</p>
-                    <p>Впрочем, за внешней прилежностью милая Хюр-ан-Ниса кое-что скрывала: порой, когда удавалось незаметно улизнуть из дворца, она переодевалась в одежду своей служанки и вместе с ней сбегала в христианские (армянские, грузинские) кварталы. Там, среди лавочек и фонарей, Ниса врывалась в уличные танцы, в одно мгновение становясь не Шах-бану, а простой девушкой, жаждущей веселья.</p>
-                    <p>Благодаря реформе женского образования, которую провел Шах-ан-шах и доверил выбор учителей Малахат Шах-бану, Ниса изучила языки: арабский, сефевидский, фарси, кахетинский (по собственному желанию), греческий. А также такие науки как: арифметику (ее она не любит и не понимает), биологию (и немного медицину), астрономию, философию, историю, географию. Играть на музыкальных инструментах Хюр-ан-Ниса так и не научилась, поскольку танцевать под музыку ей нравилось куда больше, чем эту музыку создавать.</p>
-                    <p>Обожает халву и пахлаву, карабахскую гату (армянская слоеная лепешка с ореховой и сахарной начинкой), дошаб (карамель из виноградной патоки) и суджух (чурчхела).</p>
-                </div>
-
-                <div id="personality" class="tab-content">
-                    <p>С самого детства Ниса славилась своим легким нравом и заразительным смехом. Няньки наперебой уверяли, что она — настоящее чудо, созданное, чтобы радовать окружающих. И действительно, «Повелительница радости» будто описывало ее сполна. Ниса никогда не унывала: улыбка не сходила с ее лица, а глаза сверкали живым, солнечным счастьем.</p>
-                    <p>Родители обожали дочь и старались исполнить любую ее прихоть, но капризной она не стала. Если чего-то не получала, то не капризничала, не плакала, а просто легко отпускала желание и тут же придумывала новое. В этом и заключалась ее редкая черта — умение не держаться за утраченное, не мучить себя напрасными сожалениями.</p>
-                    <p>Однако истинной ее любовью всегда оставались танцы. Ее мать, Кетеван-бану, кахетинская царевна, славилась изяществом и грацией, и, заметив, как дочка с малых лет откликается на любую мелодию, сама стала ее первой наставницей. Под ее нежным присмотром Ниса росла словно птица, учась выражать через движение все, что чувствует сердце.</p>
-                    <p>Стоит сказать, что Ниса была не только прелестна, но и удивительно разговорчива. Ей доставляло удовольствие пересказывать дворцовые новости и смеяться до слез вместе с подругами Хафсанур, Ситтишах и Танзилей. Правда, на последнюю она теперь немного дулась... Та вздумала выйти замуж! Для Нисы это казалось верхом нелепости. Хотя сама Шах-бану была довольно любвеобильна: несколько раз в детстве она влюблялась в дворцовых евнухов (до чего красивыми они были), пока ей не объяснили кто они такие и с какой целью служат династии. Влюблялась и в стражников! А через неделю забывала о своей влюбленности. Потому что нет ничего лучше танцев, прогулок, сладостей. И звездного неба...</p>
-                    <p>Хюр-ан-Ниса по-настоящему невинна, чиста и добра. Она не дает печалиться никому вокруг себя, излучая свет счастья и веселья. Она сострадательная и чуткая, беззлобная и безобидная. Она — настоящая благодать, облаченная в женское тело.</p>
-                </div>
-
-                <div id="additional" class="tab-content">
-                    <p>Хюр-ан-Ниса — повелительница радости.<br>Близкие люди зовут ее Ниса.</p>
-                    <p>Курносый нос, лицо в форме сердечка, зеленые глаза, светлые волосы. Невысокого роста (162 см.) и с плотной фигурой (не стройна, чуть полновата, но подтянута из-за танцев).</p>
-                </div>
-
-                <!-- Репутация -->
-                <div id="reputation" class="tab-content">
-                    <div class="reputation-stack" id="reputationStackContainer">
-                        <div style="text-align: center; color: var(--muted); padding: 20px;">Загрузка данных...</div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </div>
+<div class="top-nav-bar">
+<a class="back-btn" href="ankets.html">← К списку анкет</a>
+<div class="music-player-wrap">
+<button class="music-toggle-btn" id="musicToggleBtn" onclick="toggleMusic()" title="Воспроизвести / Пауза" type="button">▶</button>
+<div class="music-info-area">
+<div class="music-meta">
+<div>
+<span id="musicSongName" style="color: var(--text); font-weight: bold;">Florence + The Machine - Dog Days Are Over</span>
 </div>
-
+<span class="music-time" id="musicTimeDisplay">0:00 / 0:00</span>
+</div>
+<div class="music-progress-bar" id="musicProgressBar" onclick="seekAudio(event)" title="Перемотать">
+<div class="music-progress-fill" id="musicProgressFill"></div>
+</div>
+</div>
+</div>
+</div>
+<audio id="charAudio" loop="" src="songs/dog_days_are_over.mp3"></audio>
+<div class="sheet-container">
+<div class="sheet-grid">
+<div class="sheet-sidebar">
+<div class="avatar-frame">
+<img alt="Хюр-ан-Ниса" src="images/hurannisa.jpg"/>
+</div>
+<div class="char-title">
+<h1 class="char-name">Хюр-ан-Ниса</h1>
+<div class="char-status">Шах-бану • Баят</div>
+</div>
+<div class="quick-info">
+<div class="info-row">
+<span class="info-label">Возраст:</span>
+<span class="info-value">17 лет</span>
+</div>
+<div class="info-row">
+<span class="info-label">Династия (по рожд.):</span>
+<span class="info-value">Сефеви</span>
+</div>
+<div class="info-row">
+<span class="info-label">Племя (по браку):</span>
+<span class="info-value">Баят</span>
+</div>
+<div class="info-row">
+<span class="info-label">Внешность:</span>
+<span class="info-value">Флоренс Пью</span>
+</div>
+</div>
+<button class="add-info-btn" onclick="openModal()" type="button">+ Добавить информацию</button>
+<button class="treasury-card" onclick="openTreasuryModal()" title="Открыть сокровищницу" type="button">
+<img alt="Сокровищница" onerror="this.style.display='none'" src="images/gifts.png"/>
+<span class="treasury-card-title">Сокровищница</span>
+</button>
+</div>
+<div class="sheet-content">
+<div class="tabs-header">
+<button class="tab-btn active" onclick="openTab(event, 'biography')">Биография</button>
+<button class="tab-btn" onclick="openTab(event, 'personality')">Характер</button>
+<button class="tab-btn" onclick="openTab(event, 'additional')">Дополнительно</button>
+<button class="tab-btn" onclick="openTab(event, 'reputation')">Репутация</button>
+</div>
+<div class="tab-content active" id="biography">
+<p>Хюр-ан-Ниса родилась в 1628 году у бердзенийки (бердзени — с грузинского греки) Баллысылу. Та уже была в немилости у Тахмаспа-мирзы и пребывала в ссылке в Казвине. Сам же Мирза находился с дипломатической миссией в Кахетии, откуда привез молодую невесту. Он не знал о существовании дочери, ведь никто не сообщил о рождении его единственного дитя. Лишь спустя год Баллысылу, не справляясь с болезнью Нисы, в отчаянии написала Тахмаспу с мольбой о помощи. Обеих он забрал в Исфахан, и все же совсем скоро Баллысылу отправилась обратно, а Ниса, не успев запомнить ее, обрела другую мать в лице Кетеван Багратиони. Кахетинская царевна не обделяла Шах-бану вниманием и любила не меньше, чем рожденного спустя 2 года Царсе.</p>
+<p>Ниса всегда отрицала, что ее родила не Кетеван. Всем было известно, что они не родные, и многие не стеснялись говорить это вслух. Она же шутливо, но очень настойчиво твердила, что с Кетеван они похожи как две капельки воды и не могут быть чужими друг другу.</p>
+<p>Очень Ниса любила расчесывать волосы своей матушке перед сном, а еще больше любила для нее танцевать. Всякий раз, заканчивая, она купалась в аплодисментах Кетеван и вместе они подолгу беззаботно смеялись. Иногда, с позволения валиде, Хюр-ан-Ниса примеряла ее старые кахетинские платья и вертелась перед зеркалом. Сильнее чем матушку она любила отца. Никогда она с ним не пререкалась и не доставляла ему проблем. Напротив, всегда делала что-нибудь, что вызовет его улыбку. Ведь улыбка папы — это самое красивое, что она когда-либо видела! Часто она напрашивалась с ним на стройку Чехель-Сотуна и воображала себя его музой творчества.</p>
+<p>Хюр-ан-Ниса — яркая звездочка на небосклоне Тахмаспа-мирзы, подрастая в прекрасную деву, она избрала для себя путь веселья, танцев и радости. Свое жалование она полюбила тратить на необычные подарки и диковинки, которые находила на рынках приезжих купцов, а затем дарить своим многочисленным родственникам: дядюшке Шаху, его женам, своим кузенам и кузинам, любимым подругам Танзиле, Хафсанур и Ситтишах, но в особенности родителям и братьям (сестрица слишком мала для этого).</p>
+<p>Иногда она нарушала покой на занятиях невольниц: прибегала на уроки и с невозмутимым видом занималась наравне с ними, а иногда, на занятиях по танцам, показывала им, чему ее научила матушка Кетеван. Но продолжалось это обычно недолго, потому что брюзжащие калфы заводили свою песню «Шах-бану не ровня рабыням» и весьма деликатно ее выпроваживали.</p>
+<p>Впрочем, за внешней прилежностью милая Хюр-ан-Ниса кое-что скрывала: порой, когда удавалось незаметно улизнуть из дворца, она переодевалась в одежду своей служанки и вместе с ней сбегала в христианские (армянские, грузинские) кварталы. Там, среди лавочек и фонарей, Ниса врывалась в уличные танцы, в одно мгновение становясь не Шах-бану, а простой девушкой, жаждущей веселья.</p>
+<p>Благодаря реформе женского образования, которую провел Шах-ан-шах и доверил выбор учителей Малахат Шах-бану, Ниса изучила языки: арабский, сефевидский, фарси, кахетинский (по собственному желанию), греческий. А также такие науки как: арифметику (ее она не любит и не понимает), биологию (и немного медицину), астрономию, философию, историю, географию. Играть на музыкальных инструментах Хюр-ан-Ниса так и не научилась, поскольку танцевать под музыку ей нравилось куда больше, чем эту музыку создавать.</p>
+<p>Обожает халву и пахлаву, карабахскую гату (армянская слоеная лепешка с ореховой и сахарной начинкой), дошаб (карамель из виноградной патоки) и суджух (чурчхела).</p>
+</div>
+<div class="tab-content" id="personality">
+<p>С самого детства Ниса славилась своим легким нравом и заразительным смехом. Няньки наперебой уверяли, что она — настоящее чудо, созданное, чтобы радовать окружающих. И действительно, «Повелительница радости» будто описывало ее сполна. Ниса никогда не унывала: улыбка не сходила с ее лица, а глаза сверкали живым, солнечным счастьем.</p>
+<p>Родители обожали дочь и старались исполнить любую ее прихоть, но капризной она не стала. Если чего-то не получала, то не капризничала, не плакала, а просто легко отпускала желание и тут же придумывала новое. В этом и заключалась ее редкая черта — умение не держаться за утраченное, не мучить себя напрасными сожалениями.</p>
+<p>Однако истинной ее любовью всегда оставались танцы. Ее мать, Кетеван-бану, кахетинская царевна, славилась изяществом и грацией, и, заметив, как дочка с малых лет откликается на любую мелодию, сама стала ее первой наставницей. Под ее нежным присмотром Ниса росла словно птица, учась выражать через движение все, что чувствует сердце.</p>
+<p>Стоит сказать, что Ниса была не только прелестна, но и удивительно разговорчива. Ей доставляло удовольствие пересказывать дворцовые новости и смеяться до слез вместе с подругами Хафсанур, Ситтишах и Танзилей. Правда, на последнюю она теперь немного дулась... Та вздумала выйти замуж! Для Нисы это казалось верхом нелепости. Хотя сама Шах-бану была довольно любвеобильна: несколько раз в детстве она влюблялась в дворцовых евнухов (до чего красивыми они были), пока ей не объяснили кто они такие и с какой целью служат династии. Влюблялась и в стражников! А через неделю забывала о своей влюбленности. Потому что нет ничего лучше танцев, прогулок, сладостей. И звездного неба...</p>
+<p>Хюр-ан-Ниса по-настоящему невинна, чиста и добра. Она не дает печалиться никому вокруг себя, излучая свет счастья и веселья. Она сострадательная и чуткая, беззлобная и безобидная. Она — настоящая благодать, облаченная в женское тело.</p>
+</div>
+<div class="tab-content" id="additional">
+<p>Хюр-ан-Ниса — повелительница радости.<br/>Близкие люди зовут ее Ниса.</p>
+<p>Курносый нос, лицо в форме сердечка, зеленые глаза, светлые волосы. Невысокого роста (162 см.) и с плотной фигурой (не стройна, чуть полновата, но подтянута из-за танцев).</p>
+</div>
+<!-- Репутация -->
+<div class="tab-content" id="reputation">
+<div class="reputation-stack" id="reputationStackContainer">
+<div style="text-align: center; color: var(--muted); padding: 20px;">Загрузка данных...</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
 <!-- ========================================================= -->
 <!-- ШИРОКАЯ ШКАТУЛКА ГАЛЕРЕИ: МУРАКАА / ДИПТИХ                 -->
 <!-- ========================================================= -->
-<button type="button" class="gallery-drawer-tab" id="galleryDrawerTab" aria-expanded="false" aria-controls="galleryDrawer">
-    <span>✦ Галерея</span>
-    <span class="gallery-drawer-count" id="galleryCountBadge">0</span>
+<button aria-controls="galleryDrawer" aria-expanded="false" class="gallery-drawer-tab" id="galleryDrawerTab" type="button">
+<span>✦ Галерея</span>
+<span class="gallery-drawer-count" id="galleryCountBadge">0</span>
 </button>
-
-<div class="gallery-backdrop" id="galleryBackdrop" hidden></div>
-
-<aside class="gallery-drawer" id="galleryDrawer" aria-hidden="true" aria-label="Галерея персонажа">
-    <div class="gallery-drawer-header">
-        <div>
-            <span class="gallery-kicker">✦ Портретный архив ✦</span>
-            <h2 class="gallery-drawer-title">Галерея</h2>
-        </div>
-        <button type="button" class="gallery-drawer-close" id="galleryDrawerClose" aria-label="Закрыть галерею">×</button>
-    </div>
-
-    <div class="gallery-drawer-body">
-        <div id="galleryShowcaseHost">
-            <div class="gallery-empty">Галерея открывает свои двери...</div>
-        </div>
-
-        <div class="gallery-login-panel" id="galleryLoginPanel" hidden>
-            <h3 class="gallery-panel-title">Доступ владельца</h3>
-            <input
-                type="password"
-                class="gallery-field"
-                id="galleryPassword"
-                placeholder="Индивидуальный пароль персонажа"
-                autocomplete="current-password"
-            >
-            <button type="button" class="gallery-action" id="galleryEnterButton">
+<div class="gallery-backdrop" hidden="" id="galleryBackdrop"></div>
+<aside aria-hidden="true" aria-label="Галерея персонажа" class="gallery-drawer" id="galleryDrawer">
+<div class="gallery-drawer-header">
+<div>
+<span class="gallery-kicker">✦ Портретный архив ✦</span>
+<h2 class="gallery-drawer-title">Галерея</h2>
+</div>
+<button aria-label="Закрыть галерею" class="gallery-drawer-close" id="galleryDrawerClose" type="button">×</button>
+</div>
+<div class="gallery-drawer-body">
+<div id="galleryShowcaseHost">
+<div class="gallery-empty">Галерея открывает свои двери...</div>
+</div>
+<div class="gallery-login-panel" hidden="" id="galleryLoginPanel">
+<h3 class="gallery-panel-title">Доступ владельца</h3>
+<input autocomplete="current-password" class="gallery-field" id="galleryPassword" placeholder="Индивидуальный пароль персонажа" type="password"/>
+<button class="gallery-action" id="galleryEnterButton" type="button">
                 Открыть управление
             </button>
-            <p class="gallery-status" id="galleryLoginStatus" aria-live="polite"></p>
-        </div>
-
-        <div class="gallery-editor-panel" id="galleryEditorPanel" hidden>
-            <h3 class="gallery-panel-title">Управление фотографиями</h3>
-            <label class="gallery-file-picker" for="galleryFiles">
-                <input
-                    type="file"
-                    class="gallery-file-input"
-                    id="galleryFiles"
-                    accept="image/jpeg,image/png,image/webp,image/gif"
-                    multiple
-                >
-                <span class="gallery-file-picker-name" id="galleryFilesLabel">Файлы не выбраны</span>
-                <span class="gallery-file-picker-btn">Выбрать файлы</span>
-            </label>
-            <input
-                type="text"
-                class="gallery-field"
-                id="galleryCaption"
-                maxlength="150"
-                placeholder="Общая подпись к выбранным фото (необязательно)"
-            >
-            <button type="button" class="gallery-action" id="galleryUploadButton">
+<p aria-live="polite" class="gallery-status" id="galleryLoginStatus"></p>
+</div>
+<div class="gallery-editor-panel" hidden="" id="galleryEditorPanel">
+<h3 class="gallery-panel-title">Управление фотографиями</h3>
+<label class="gallery-file-picker" for="galleryFiles">
+<input accept="image/jpeg,image/png,image/webp,image/gif" class="gallery-file-input" id="galleryFiles" multiple="" type="file"/>
+<span class="gallery-file-picker-name" id="galleryFilesLabel">Файлы не выбраны</span>
+<span class="gallery-file-picker-btn">Выбрать файлы</span>
+</label>
+<input class="gallery-field" id="galleryCaption" maxlength="150" placeholder="Общая подпись к выбранным фото (необязательно)" type="text"/>
+<button class="gallery-action" id="galleryUploadButton" type="button">
                 ↑ Загрузить фотографии
             </button>
-            <p class="gallery-hint">JPEG, PNG, WEBP или GIF. До 15 МБ на файл. Публикация сразу. Перетаскивайте миниатюры в «Все образы», чтобы менять порядок.</p>
-            <p class="gallery-status" id="galleryUploadStatus" aria-live="polite"></p>
-        </div>
-
-        <div class="gallery-drawer-footer">
-            <div class="gallery-drawer-footer-inner">
-                <button type="button" class="gallery-owner-trigger" id="galleryLoginButton">
+<p class="gallery-hint">JPEG, PNG, WEBP или GIF. До 15 МБ на файл. Публикация сразу. Перетаскивайте миниатюры в «Все образы», чтобы менять порядок.</p>
+<p aria-live="polite" class="gallery-status" id="galleryUploadStatus"></p>
+</div>
+<div class="gallery-drawer-footer">
+<div class="gallery-drawer-footer-inner">
+<button class="gallery-owner-trigger" id="galleryLoginButton" type="button">
                     ⚿ управление галереей
                 </button>
-                <button type="button" class="gallery-owner-trigger" id="galleryLogoutButton" hidden>
+<button class="gallery-owner-trigger" hidden="" id="galleryLogoutButton" type="button">
                     выйти из редактора
                 </button>
-            </div>
-        </div>
-    </div>
+</div>
+</div>
+</div>
 </aside>
-
 <!-- МОДАЛЬНОЕ ОКНО ЛЕТОПИСИ -->
 <div class="modal-overlay" id="infoModal">
-    <div class="modal-card treasury-modal-card">
-        <div class="modal-header">
-            <h3 class="modal-title">Внести в летопись</h3>
-            <p class="modal-desc">Данные будут направлены в государственную таблицу на проверку визирям</p>
-        </div>
-
-        <form id="infoForm" onsubmit="submitToSheet(event)">
-            <div class="modal-form-group">
-                <label class="modal-label">Имя персонажа:</label>
-                <input type="text" id="senderName" class="modal-input" placeholder="Ваше имя..." required autocomplete="off">
-            </div>
-
-            <div class="modal-form-group">
-                <label class="modal-label">Раздел дополнения:</label>
-                <div class="custom-select-wrapper" id="customSelectWrapper">
-                    <div class="custom-select-box" id="customSelectBox" onclick="toggleCustomSelect(event)">Биография</div>
-                    <div class="custom-select-dropdown" id="customSelectDropdown">
-                        <div class="custom-select-option" onclick="selectCustomOption('Биография')">Биография</div>
-                        <div class="custom-select-option" onclick="selectCustomOption('Характер')">Характер</div>
-                        <div class="custom-select-option" onclick="selectCustomOption('Дополнительно')">Дополнительно</div>
-                    </div>
-                </div>
-                <input type="hidden" id="infoCategory" value="Биография">
-            </div>
-
-            <div class="modal-form-group">
-                <label class="modal-label">Текст информации:</label>
-                <textarea id="infoText" class="modal-textarea" placeholder="Опишите факт, сцену или новое сведение о Хюр-ан-Нисе..." required></textarea>
-            </div>
-
-            <div class="modal-status" id="modalStatus"></div>
-
-            <div class="modal-actions">
-                <button type="submit" class="modal-submit-btn" id="submitBtn">Отправить</button>
-                <button type="button" class="modal-close-btn" onclick="closeModal()">Отмена</button>
-            </div>
-        </form>
-    </div>
+<div class="modal-card treasury-modal-card">
+<div class="modal-header">
+<h3 class="modal-title">Внести в летопись</h3>
+<p class="modal-desc">Данные будут направлены в государственную таблицу на проверку визирям</p>
 </div>
-
+<form id="infoForm" onsubmit="submitToSheet(event)">
+<div class="modal-form-group">
+<label class="modal-label">Имя персонажа:</label>
+<input autocomplete="off" class="modal-input" id="senderName" placeholder="Ваше имя..." required="" type="text"/>
+</div>
+<div class="modal-form-group">
+<label class="modal-label">Раздел дополнения:</label>
+<div class="custom-select-wrapper" id="customSelectWrapper">
+<div class="custom-select-box" id="customSelectBox" onclick="toggleCustomSelect(event)">Биография</div>
+<div class="custom-select-dropdown" id="customSelectDropdown">
+<div class="custom-select-option" onclick="selectCustomOption('Биография')">Биография</div>
+<div class="custom-select-option" onclick="selectCustomOption('Характер')">Характер</div>
+<div class="custom-select-option" onclick="selectCustomOption('Дополнительно')">Дополнительно</div>
+</div>
+</div>
+<input id="infoCategory" type="hidden" value="Биография"/>
+</div>
+<div class="modal-form-group">
+<label class="modal-label">Текст информации:</label>
+<textarea class="modal-textarea" id="infoText" placeholder="Опишите факт, сцену или новое сведение о Хюр-ан-Нисе..." required=""></textarea>
+</div>
+<div class="modal-status" id="modalStatus"></div>
+<div class="modal-actions">
+<button class="modal-submit-btn" id="submitBtn" type="submit">Отправить</button>
+<button class="modal-close-btn" onclick="closeModal()" type="button">Отмена</button>
+</div>
+</form>
+</div>
+</div>
 <!-- СОКРОВИЩНИЦА -->
 <div class="modal-overlay" id="treasuryModal">
-    <div class="modal-card treasury-modal-card">
-        <div class="modal-header">
-            <h3 class="modal-title">Сокровищница: Хюр-ан-Ниса</h3>
-            <p class="modal-desc">Имущество, реликвии и ценности персонажа из шахских архивов</p>
-        </div>
-
-        <div class="treasury-list" id="treasuryListContainer">
-            <div style="text-align: center; color: var(--muted); padding: 25px;">Извлечение свитков сокровищницы...</div>
-        </div>
-
-        <div style="margin-top: 20px; text-align: center;">
-            <button type="button" class="modal-close-btn" onclick="closeTreasuryModal()" style="width: 150px;">Закрыть свиток</button>
-        </div>
-    </div>
+<div class="modal-card treasury-modal-card">
+<div class="modal-header">
+<h3 class="modal-title">Сокровищница: Хюр-ан-Ниса</h3>
+<p class="modal-desc">Имущество, реликвии и ценности персонажа из шахских архивов</p>
 </div>
-
+<div class="treasury-list" id="treasuryListContainer">
+<div style="text-align: center; color: var(--muted); padding: 25px;">Извлечение свитков сокровищницы...</div>
+</div>
+<div style="margin-top: 20px; text-align: center;">
+<button class="modal-close-btn" onclick="closeTreasuryModal()" style="width: 150px;" type="button">Закрыть свиток</button>
+</div>
+</div>
+</div>
 <script>
     const CHARACTER_SONG = {
         title: "Florence + The Machine - Dog Days Are Over",
@@ -2162,943 +2162,4 @@
     document.addEventListener('DOMContentLoaded', loadReputation);
 </script>
 
-<script type="module">
-import { createClient } from
-    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
-/* ============================================================
-   НАСТРОЙКИ SUPABASE
-   ============================================================ */
-const SUPABASE_URL = 'https://cgvgnvtocyohlkgddcax.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_L7zGwqHzd0bNObLUa1VkVw_YLsjh1mQ';
-
-/* === НАСТРОЙКА ДЛЯ КАЖДОГО ПЕРСОНАЖА === */
-const CHARACTER_ID = 'hur-an-nisa';
-const CHARACTER_LOGIN_EMAIL = 'character-hur-an-nisa@characters.invalid';
-
-/* === НАСТРОЙКИ CLOUDINARY (25 ГБ) === */
-const CLOUDINARY_CLOUD_NAME = 'yggrqvef';
-const CLOUDINARY_UPLOAD_PRESET = 'safaviyye_gallery';
-
-const BUCKET = 'character-gallery';
-const MAX_FILE_SIZE = 15 * 1024 * 1024;
-const ORDER_STORAGE_KEY = `gallery_order_${CHARACTER_ID}`;
-
-/* ============================================================
-   DOM-ЭЛЕМЕНТЫ
-   ============================================================ */
-const galleryElements = {
-    drawer:         document.getElementById('galleryDrawer'),
-    drawerTab:      document.getElementById('galleryDrawerTab'),
-    drawerClose:    document.getElementById('galleryDrawerClose'),
-    backdrop:       document.getElementById('galleryBackdrop'),
-    countBadge:     document.getElementById('galleryCountBadge'),
-    showcaseHost:   document.getElementById('galleryShowcaseHost'),
-    loginButton:    document.getElementById('galleryLoginButton'),
-    logoutButton:   document.getElementById('galleryLogoutButton'),
-    loginPanel:     document.getElementById('galleryLoginPanel'),
-    editorPanel:    document.getElementById('galleryEditorPanel'),
-    password:       document.getElementById('galleryPassword'),
-    enterButton:    document.getElementById('galleryEnterButton'),
-    loginStatus:    document.getElementById('galleryLoginStatus'),
-    files:          document.getElementById('galleryFiles'),
-    filesLabel:     document.getElementById('galleryFilesLabel'),
-    caption:        document.getElementById('galleryCaption'),
-    uploadButton:   document.getElementById('galleryUploadButton'),
-    uploadStatus:   document.getElementById('galleryUploadStatus')
-};
-
-/* ============================================================
-   СОСТОЯНИЕ
-   ============================================================ */
-let supabase = null;
-let isOwner = false;
-let galleryPhotos = [];
-let activeSlideIndex = 0;
-let editingCaptionPhotoId = null;
-let draggedPhotoId = null;
-let supportsSortOrderColumn = true;
-
-/* ============================================================
-   УТИЛИТЫ
-   ============================================================ */
-function toRoman(num) {
-    const map = [
-        [1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'],
-        [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'],
-        [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']
-    ];
-    let n = Math.max(1, num);
-    let out = '';
-    for (const [val, sym] of map) {
-        while (n >= val) { out += sym; n -= val; }
-    }
-    return out;
-}
-
-function setStatus(element, text, type = '') {
-    if (!element) return;
-    element.textContent = text;
-    element.className = 'gallery-status' + (type ? ' ' + type : '');
-}
-
-function readLocalOrder() {
-    try {
-        const raw = localStorage.getItem(ORDER_STORAGE_KEY);
-        const parsed = JSON.parse(raw || '[]');
-        return Array.isArray(parsed) ? parsed : [];
-    } catch {
-        return [];
-    }
-}
-
-function saveLocalOrder(photos) {
-    try {
-        localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(photos.map(p => p.id)));
-    } catch {
-        /* ignore storage quota errors */
-    }
-}
-
-function applySavedOrder(rows) {
-    const localIds = readLocalOrder();
-    const indexMap = new Map(localIds.map((id, idx) => [id, idx]));
-
-    return [...rows].sort((a, b) => {
-        const aOrder = typeof a.sort_order === 'number' ? a.sort_order : 0;
-        const bOrder = typeof b.sort_order === 'number' ? b.sort_order : 0;
-        if (aOrder !== bOrder) return aOrder - bOrder;
-
-        const aLocal = indexMap.has(a.id) ? indexMap.get(a.id) : Number.MAX_SAFE_INTEGER;
-        const bLocal = indexMap.has(b.id) ? indexMap.get(b.id) : Number.MAX_SAFE_INTEGER;
-        if (aLocal !== bLocal) return aLocal - bLocal;
-
-        return String(b.created_at || '').localeCompare(String(a.created_at || ''));
-    });
-}
-
-function updateSelectedFilesLabel() {
-    if (!galleryElements.files || !galleryElements.filesLabel) return;
-    const files = Array.from(galleryElements.files.files || []);
-
-    if (!files.length) {
-        galleryElements.filesLabel.textContent = 'Файлы не выбраны';
-        galleryElements.filesLabel.classList.remove('has-files');
-        return;
-    }
-
-    galleryElements.filesLabel.textContent = files.length === 1
-        ? files[0].name
-        : `Выбрано файлов: ${files.length}`;
-    galleryElements.filesLabel.classList.add('has-files');
-}
-
-function syncGalleryTabPlacement() {
-    const tab = galleryElements.drawerTab;
-    const treasuryCard = document.querySelector('.sheet-sidebar .treasury-card');
-    if (!tab || !treasuryCard) return;
-
-    if (window.matchMedia('(max-width: 900px)').matches) {
-        if (tab.previousElementSibling !== treasuryCard) {
-            treasuryCard.insertAdjacentElement('afterend', tab);
-        }
-    } else if (tab.parentElement !== document.body) {
-        document.body.insertBefore(tab, document.getElementById('galleryBackdrop'));
-    }
-}
-
-/* ============================================================
-   URL КАРТИНКИ
-   ============================================================ */
-function publicImageUrl(storagePath) {
-    if (!storagePath) return '';
-    if (storagePath.startsWith('http://') || storagePath.startsWith('https://')) {
-        return storagePath;
-    }
-    return supabase.storage.from(BUCKET).getPublicUrl(storagePath).data.publicUrl;
-}
-
-/* ============================================================
-   ПОКАЗ СОСТОЯНИЯ ГАЛЕРЕИ (кнопки входа/редактора)
-   ============================================================ */
-function showGalleryState() {
-    if (!isOwner) editingCaptionPhotoId = null;
-    if (galleryElements.loginButton)   galleryElements.loginButton.hidden = isOwner;
-    if (galleryElements.logoutButton)  galleryElements.logoutButton.hidden = !isOwner;
-    if (galleryElements.loginPanel)    galleryElements.loginPanel.hidden = true;
-    if (galleryElements.editorPanel)   galleryElements.editorPanel.hidden = !isOwner;
-    renderGallery();
-}
-
-/* ============================================================
-   ПЕРЕКЛЮЧЕНИЕ СЛАЙДОВ
-   ============================================================ */
-function stepGallerySlide(delta) {
-    if (!galleryPhotos.length) return;
-    editingCaptionPhotoId = null;
-    activeSlideIndex = (activeSlideIndex + delta + galleryPhotos.length) % galleryPhotos.length;
-    renderGallery();
-}
-window.stepGallerySlide = stepGallerySlide;
-
-/* ============================================================
-   СОХРАНЕНИЕ ПОДПИСИ И ПОРЯДКА
-   ============================================================ */
-async function updatePhotoCaption(photo, nextCaption, saveButton) {
-    if (!isOwner || !supabase) return;
-
-    const cleanCaption = nextCaption.trim().slice(0, 150);
-    if (saveButton) saveButton.disabled = true;
-
-    const { error } = await supabase
-        .from('character_gallery_photos')
-        .update({ caption: cleanCaption })
-        .eq('id', photo.id)
-        .eq('character_id', CHARACTER_ID);
-
-    if (error) {
-        console.error('Caption update error:', error);
-        if (saveButton) saveButton.disabled = false;
-        setStatus(
-            galleryElements.uploadStatus,
-            'Не удалось сохранить описание: ' + error.message,
-            'error'
-        );
-        return;
-    }
-
-    galleryPhotos = galleryPhotos.map(item =>
-        String(item.id) === String(photo.id)
-            ? { ...item, caption: cleanCaption }
-            : item
-    );
-    editingCaptionPhotoId = null;
-    setStatus(galleryElements.uploadStatus, '✓ Описание кадра обновлено.', 'success');
-    renderGallery();
-}
-
-async function persistGalleryOrder(nextPhotos) {
-    galleryPhotos = nextPhotos.map((photo, idx) => ({
-        ...photo,
-        sort_order: idx + 1
-    }));
-    saveLocalOrder(galleryPhotos);
-    renderGallery();
-
-    if (!supportsSortOrderColumn || !supabase) return;
-
-    const updates = galleryPhotos.map(photo =>
-        supabase
-            .from('character_gallery_photos')
-            .update({ sort_order: photo.sort_order })
-            .eq('id', photo.id)
-            .eq('character_id', CHARACTER_ID)
-    );
-
-    const results = await Promise.all(updates);
-    const failed = results.find(r => r.error);
-
-    if (failed) {
-        console.warn('Order DB update fallback:', failed.error);
-        if (String(failed.error.message || '').toLowerCase().includes('sort_order')) {
-            supportsSortOrderColumn = false;
-        }
-        setStatus(
-            galleryElements.uploadStatus,
-            'Порядок сохранён локально. Чтобы он синхронизировался у всех, добавьте колонку sort_order в Supabase.',
-            ''
-        );
-    } else {
-        setStatus(galleryElements.uploadStatus, '✓ Порядок кадров сохранён.', 'success');
-    }
-}
-
-async function moveGalleryPhoto(fromIndex, toIndex) {
-    if (!isOwner) return;
-    if (toIndex < 0 || toIndex >= galleryPhotos.length || fromIndex === toIndex) return;
-
-    editingCaptionPhotoId = null;
-    const copy = [...galleryPhotos];
-    const [moved] = copy.splice(fromIndex, 1);
-    copy.splice(toIndex, 0, moved);
-    activeSlideIndex = toIndex;
-    await persistGalleryOrder(copy);
-}
-
-/* ============================================================
-   РЕНДЕР ГАЛЕРЕИ (МУРАККАА)
-   ============================================================ */
-function renderGallery() {
-    const host = galleryElements.showcaseHost;
-    const total = galleryPhotos.length;
-
-    if (galleryElements.countBadge) {
-        galleryElements.countBadge.textContent = String(total);
-    }
-    if (!host) return;
-
-    host.replaceChildren();
-
-    if (!total) {
-        const empty = document.createElement('div');
-        empty.className = 'gallery-empty';
-        empty.textContent = 'В шкатулке пока нет кадров. Здесь появятся портреты и сцены персонажа.';
-        host.appendChild(empty);
-        return;
-    }
-
-    if (activeSlideIndex >= total) activeSlideIndex = 0;
-
-    const current = galleryPhotos[activeSlideIndex];
-    const currentUrl = publicImageUrl(current.storage_path);
-    const isEditingCaption = isOwner && String(editingCaptionPhotoId) === String(current.id);
-
-    const diptych = document.createElement('div');
-    diptych.className = 'muraqqa-diptych';
-
-    /* ---- Левая створка: арка с изображением ---- */
-    const archFrame = document.createElement('div');
-    archFrame.className = 'muraqqa-arch-frame';
-
-    const archInner = document.createElement('div');
-    archInner.className = 'muraqqa-arch-inner';
-
-    const media = document.createElement('div');
-    media.className = 'muraqqa-media';
-
-    const image = document.createElement('img');
-    image.src = currentUrl;
-    image.alt = current.caption || 'Фотография персонажа';
-    image.addEventListener('load', () => {
-        if (image.naturalWidth && image.naturalHeight) {
-            media.classList.toggle('is-landscape', image.naturalWidth > image.naturalHeight * 1.35);
-        }
-    });
-    image.addEventListener('click', () => openGalleryLightbox(currentUrl, current.caption || ''));
-
-    const zoomBtn = document.createElement('button');
-    zoomBtn.type = 'button';
-    zoomBtn.className = 'muraqqa-zoom-btn';
-    zoomBtn.textContent = 'Во весь экран';
-    zoomBtn.addEventListener('click', () => openGalleryLightbox(currentUrl, current.caption || ''));
-
-    media.append(image, zoomBtn);
-    archInner.appendChild(media);
-    archFrame.appendChild(archInner);
-
-    /* ---- Правая створка: описание и миниатюры ---- */
-    const side = document.createElement('div');
-    side.className = 'muraqqa-side';
-
-    const folio = document.createElement('div');
-    folio.className = 'muraqqa-folio';
-
-    const folioHead = document.createElement('div');
-    folioHead.className = 'muraqqa-folio-head';
-
-    const roman = document.createElement('span');
-    roman.className = 'muraqqa-roman';
-    roman.textContent = `Лист ${toRoman(activeSlideIndex + 1)} / ${toRoman(total)}`;
-
-    const arrows = document.createElement('div');
-    arrows.className = 'muraqqa-arrows';
-
-    const prevBtn = document.createElement('button');
-    prevBtn.type = 'button';
-    prevBtn.className = 'muraqqa-arrow';
-    prevBtn.textContent = '←';
-    prevBtn.disabled = total <= 1;
-    prevBtn.setAttribute('aria-label', 'Предыдущий кадр');
-    prevBtn.addEventListener('click', () => stepGallerySlide(-1));
-
-    const nextBtn = document.createElement('button');
-    nextBtn.type = 'button';
-    nextBtn.className = 'muraqqa-arrow';
-    nextBtn.textContent = '→';
-    nextBtn.disabled = total <= 1;
-    nextBtn.setAttribute('aria-label', 'Следующий кадр');
-    nextBtn.addEventListener('click', () => stepGallerySlide(1));
-
-    arrows.append(prevBtn, nextBtn);
-    folioHead.append(roman, arrows);
-    folio.appendChild(folioHead);
-
-    if (isEditingCaption) {
-        const editorWrap = document.createElement('div');
-        editorWrap.className = 'muraqqa-caption-editor';
-
-        const textarea = document.createElement('textarea');
-        textarea.className = 'muraqqa-caption-textarea';
-        textarea.maxLength = 150;
-        textarea.placeholder = 'Введите описание кадра (оставьте пустым, чтобы убрать подпись)...';
-        textarea.value = current.caption || '';
-
-        const editorActions = document.createElement('div');
-        editorActions.className = 'muraqqa-caption-editor-actions';
-
-        const saveBtn = document.createElement('button');
-        saveBtn.type = 'button';
-        saveBtn.className = 'muraqqa-caption-save';
-        saveBtn.textContent = 'Сохранить';
-        saveBtn.addEventListener('click', () =>
-            updatePhotoCaption(current, textarea.value, saveBtn)
-        );
-
-        const cancelBtn = document.createElement('button');
-        cancelBtn.type = 'button';
-        cancelBtn.className = 'muraqqa-caption-cancel';
-        cancelBtn.textContent = 'Отмена';
-        cancelBtn.addEventListener('click', () => {
-            editingCaptionPhotoId = null;
-            renderGallery();
-        });
-
-        textarea.addEventListener('keydown', event => {
-            if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
-                event.preventDefault();
-                updatePhotoCaption(current, textarea.value, saveBtn);
-            } else if (event.key === 'Escape') {
-                event.preventDefault();
-                event.stopPropagation();
-                editingCaptionPhotoId = null;
-                renderGallery();
-            }
-        });
-
-        editorActions.append(saveBtn, cancelBtn);
-        editorWrap.append(textarea, editorActions);
-        folio.appendChild(editorWrap);
-
-        requestAnimationFrame(() => {
-            textarea.focus();
-            textarea.setSelectionRange(textarea.value.length, textarea.value.length);
-        });
-    } else {
-        const captionEl = document.createElement('p');
-        captionEl.className = 'muraqqa-caption' + (current.caption ? '' : ' is-empty');
-        captionEl.textContent = current.caption || 'Без подписи';
-        folio.appendChild(captionEl);
-    }
-
-    if (isOwner) {
-        if (!isEditingCaption) {
-            const editCaptionBtn = document.createElement('button');
-            editCaptionBtn.type = 'button';
-            editCaptionBtn.className = 'muraqqa-edit-caption-btn';
-            editCaptionBtn.textContent = '✎ Изменить описание';
-            editCaptionBtn.addEventListener('click', () => {
-                editingCaptionPhotoId = current.id;
-                renderGallery();
-            });
-            folio.appendChild(editCaptionBtn);
-        }
-
-        if (total > 1) {
-            const ownerActions = document.createElement('div');
-            ownerActions.className = 'muraqqa-owner-actions';
-
-            const earlierBtn = document.createElement('button');
-            earlierBtn.type = 'button';
-            earlierBtn.className = 'muraqqa-order-btn';
-            earlierBtn.textContent = '← Раньше';
-            earlierBtn.disabled = activeSlideIndex === 0;
-            earlierBtn.addEventListener('click', () =>
-                moveGalleryPhoto(activeSlideIndex, activeSlideIndex - 1)
-            );
-
-            const laterBtn = document.createElement('button');
-            laterBtn.type = 'button';
-            laterBtn.className = 'muraqqa-order-btn';
-            laterBtn.textContent = 'Позже →';
-            laterBtn.disabled = activeSlideIndex === total - 1;
-            laterBtn.addEventListener('click', () =>
-                moveGalleryPhoto(activeSlideIndex, activeSlideIndex + 1)
-            );
-
-            ownerActions.append(earlierBtn, laterBtn);
-            folio.appendChild(ownerActions);
-        }
-
-        const deleteButton = document.createElement('button');
-        deleteButton.type = 'button';
-        deleteButton.className = 'gallery-delete';
-        deleteButton.textContent = 'Удалить этот кадр';
-        deleteButton.addEventListener('click', () => deleteGalleryPhoto(current, deleteButton));
-        folio.appendChild(deleteButton);
-    }
-
-    side.appendChild(folio);
-
-    /* ---- Миниатюры ---- */
-    if (total > 1) {
-        const stackBlock = document.createElement('div');
-
-        const stackLabel = document.createElement('div');
-        stackLabel.className = 'muraqqa-stack-label';
-        stackLabel.textContent = isOwner
-            ? 'Все образы (перетащите для порядка)'
-            : 'Все образы';
-
-        const stack = document.createElement('div');
-        stack.className = 'muraqqa-stack';
-
-        galleryPhotos.forEach((photo, idx) => {
-            const thumbBtn = document.createElement('button');
-            thumbBtn.type = 'button';
-            thumbBtn.className = 'muraqqa-thumb' + (idx === activeSlideIndex ? ' active' : '');
-            thumbBtn.title = photo.caption || `Кадр ${idx + 1}`;
-            thumbBtn.draggable = isOwner;
-
-            const thumbImg = document.createElement('img');
-            thumbImg.src = publicImageUrl(photo.storage_path);
-            thumbImg.alt = photo.caption || `Кадр ${idx + 1}`;
-            thumbImg.loading = 'lazy';
-            thumbBtn.appendChild(thumbImg);
-
-            thumbBtn.addEventListener('click', () => {
-                editingCaptionPhotoId = null;
-                activeSlideIndex = idx;
-                renderGallery();
-            });
-
-            if (isOwner) {
-                thumbBtn.addEventListener('dragstart', event => {
-                    draggedPhotoId = photo.id;
-                    thumbBtn.classList.add('is-dragging');
-                    if (event.dataTransfer) {
-                        event.dataTransfer.effectAllowed = 'move';
-                        event.dataTransfer.setData('text/plain', String(photo.id));
-                    }
-                });
-
-                thumbBtn.addEventListener('dragover', event => {
-                    event.preventDefault();
-                    if (draggedPhotoId && draggedPhotoId !== photo.id) {
-                        thumbBtn.classList.add('drag-over');
-                    }
-                });
-
-                thumbBtn.addEventListener('dragleave', () => {
-                    thumbBtn.classList.remove('drag-over');
-                });
-
-                thumbBtn.addEventListener('drop', async event => {
-                    event.preventDefault();
-                    thumbBtn.classList.remove('drag-over');
-                    const sourceId = draggedPhotoId || event.dataTransfer?.getData('text/plain');
-                    if (!sourceId || sourceId === photo.id) return;
-
-                    const fromIndex = galleryPhotos.findIndex(
-                        item => String(item.id) === String(sourceId)
-                    );
-                    if (fromIndex !== -1 && fromIndex !== idx) {
-                        await moveGalleryPhoto(fromIndex, idx);
-                    }
-                });
-
-                thumbBtn.addEventListener('dragend', () => {
-                    draggedPhotoId = null;
-                    stack.querySelectorAll('.muraqqa-thumb').forEach(el => {
-                        el.classList.remove('is-dragging', 'drag-over');
-                    });
-                });
-            }
-
-            stack.appendChild(thumbBtn);
-        });
-
-        stackBlock.append(stackLabel, stack);
-        side.appendChild(stackBlock);
-    }
-
-    diptych.append(archFrame, side);
-    host.appendChild(diptych);
-}
-
-/* ============================================================
-   ЛАЙТБОКС
-   ============================================================ */
-function openGalleryLightbox(src, caption) {
-    let lightbox = document.getElementById('galleryLightbox');
-
-    if (!lightbox) {
-        lightbox = document.createElement('div');
-        lightbox.id = 'galleryLightbox';
-        lightbox.className = 'gallery-lightbox';
-        lightbox.hidden = true;
-
-        const close = document.createElement('button');
-        close.type = 'button';
-        close.className = 'gallery-lightbox-close';
-        close.textContent = '×';
-        close.setAttribute('aria-label', 'Закрыть фотографию');
-        close.addEventListener('click', () => { lightbox.hidden = true; });
-
-        const image = document.createElement('img');
-        image.id = 'galleryLargeImage';
-        image.alt = '';
-
-        const text = document.createElement('p');
-        text.id = 'galleryLargeCaption';
-        text.className = 'gallery-lightbox-caption';
-
-        lightbox.append(close, image, text);
-        lightbox.addEventListener('click', event => {
-            if (event.target === lightbox) lightbox.hidden = true;
-        });
-
-        document.body.appendChild(lightbox);
-    }
-
-    document.getElementById('galleryLargeImage').src = src;
-    document.getElementById('galleryLargeCaption').textContent = caption || '';
-    lightbox.hidden = false;
-}
-
-/* ============================================================
-   ЗАГРУЗКА СПИСКА ФОТО ИЗ SUPABASE
-   ============================================================ */
-async function loadGallery() {
-    if (!supabase) return;
-
-    let query = supabase
-        .from('character_gallery_photos')
-        .select('*')
-        .eq('character_id', CHARACTER_ID);
-
-    if (supportsSortOrderColumn) {
-        query = query
-            .order('sort_order', { ascending: true })
-            .order('created_at', { ascending: false });
-    } else {
-        query = query.order('created_at', { ascending: false });
-    }
-
-    let { data, error } = await query;
-
-    if (error && supportsSortOrderColumn) {
-        supportsSortOrderColumn = false;
-        ({ data, error } = await supabase
-            .from('character_gallery_photos')
-            .select('id, character_id, storage_path, caption, created_at')
-            .eq('character_id', CHARACTER_ID)
-            .order('created_at', { ascending: false }));
-    }
-
-    if (error) {
-        console.error('Gallery load error:', error);
-        if (galleryElements.showcaseHost) {
-            galleryElements.showcaseHost.innerHTML = '';
-            const empty = document.createElement('div');
-            empty.className = 'gallery-empty';
-            empty.textContent = 'Не удалось загрузить галерею. Проверьте настройки Supabase.';
-            galleryElements.showcaseHost.appendChild(empty);
-        }
-        return;
-    }
-
-    galleryPhotos = applySavedOrder(data || []);
-    activeSlideIndex = 0;
-    editingCaptionPhotoId = null;
-    renderGallery();
-}
-
-/* ============================================================
-   ПРОВЕРКА ВЛАДЕЛЬЦА
-   ============================================================ */
-async function checkCurrentOwner() {
-    if (!supabase) return false;
-
-    const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
-    if (sessionError || !sessionData.session) return false;
-
-    const { data: userData, error: userError } = await supabase.auth.getUser();
-    if (userError || !userData.user) return false;
-
-    const { data: accessRow, error: accessError } = await supabase
-        .from('character_gallery_access')
-        .select('character_id')
-        .eq('character_id', CHARACTER_ID)
-        .eq('user_id', userData.user.id)
-        .maybeSingle();
-
-    if (accessError) {
-        console.error('Owner check error:', accessError);
-        return false;
-    }
-
-    return !!accessRow;
-}
-
-/* ============================================================
-   ВХОД / ВЫХОД
-   ============================================================ */
-async function loginToGallery() {
-    if (!supabase) return;
-
-    const password = galleryElements.password?.value || '';
-
-    if (!password) {
-        setStatus(galleryElements.loginStatus, 'Введите пароль персонажа.', 'error');
-        return;
-    }
-
-    if (galleryElements.enterButton) galleryElements.enterButton.disabled = true;
-    setStatus(galleryElements.loginStatus, 'Проверяем пароль...');
-
-    try {
-        await supabase.auth.signOut();
-
-        const { error } = await supabase.auth.signInWithPassword({
-            email: CHARACTER_LOGIN_EMAIL,
-            password
-        });
-
-        if (error) throw error;
-
-        const ownershipConfirmed = await checkCurrentOwner();
-        if (!ownershipConfirmed) {
-            await supabase.auth.signOut();
-            throw new Error('Эта учётная запись не привязана к данной анкете.');
-        }
-
-        isOwner = true;
-        if (galleryElements.password) galleryElements.password.value = '';
-        setStatus(galleryElements.loginStatus, 'Доступ подтверждён.', 'success');
-        showGalleryState();
-        await loadGallery();
-    } catch (error) {
-        console.error('Gallery login error:', error);
-        setStatus(
-            galleryElements.loginStatus,
-            error.message === 'Invalid login credentials'
-                ? 'Неверный пароль.'
-                : (error.message || 'Не удалось войти. Проверьте настройки.'),
-            'error'
-        );
-    } finally {
-        if (galleryElements.enterButton) galleryElements.enterButton.disabled = false;
-    }
-}
-
-async function logoutFromGallery() {
-    if (supabase) await supabase.auth.signOut();
-    isOwner = false;
-    editingCaptionPhotoId = null;
-    showGalleryState();
-}
-
-/* ============================================================
-   ЗАГРУЗКА ФОТО В CLOUDINARY + ЗАПИСЬ В SUPABASE
-   ============================================================ */
-async function uploadGalleryPhotos() {
-    if (!isOwner || !supabase) return;
-
-    const files = Array.from(galleryElements.files?.files || []);
-
-    if (!files.length) {
-        setStatus(galleryElements.uploadStatus, 'Сначала выберите фотографии.', 'error');
-        return;
-    }
-
-    const invalid = files.find(file =>
-        !['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(file.type) ||
-        file.size > MAX_FILE_SIZE
-    );
-
-    if (invalid) {
-        setStatus(
-            galleryElements.uploadStatus,
-            invalid.size > MAX_FILE_SIZE
-                ? 'Файл «' + invalid.name + '» превышает 15 МБ.'
-                : 'Формат файла «' + invalid.name + '» не поддерживается.',
-            'error'
-        );
-        return;
-    }
-
-    const caption = galleryElements.caption?.value.trim() || '';
-    if (galleryElements.uploadButton) galleryElements.uploadButton.disabled = true;
-
-    let uploadedCount = 0;
-    const errors = [];
-
-    const cloudinaryUrl = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
-
-    for (const file of files) {
-        setStatus(
-            galleryElements.uploadStatus,
-            'Загрузка ' + (uploadedCount + 1) + ' из ' + files.length + '...'
-        );
-
-        const formData = new FormData();
-        formData.append('file', file);
-        formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
-        formData.append('folder', `safaviyye/${CHARACTER_ID}`);
-
-        try {
-            const cloudRes = await fetch(cloudinaryUrl, { method: 'POST', body: formData });
-            const cloudData = await cloudRes.json();
-
-            if (!cloudRes.ok || !cloudData.secure_url) {
-                errors.push(
-                    file.name + ': ' + (cloudData.error?.message || 'ошибка Cloudinary')
-                );
-                continue;
-            }
-
-            const { error: insertError } = await supabase
-                .from('character_gallery_photos')
-                .insert({
-                    character_id: CHARACTER_ID,
-                    storage_path: cloudData.secure_url,
-                    caption
-                });
-
-            if (insertError) {
-                errors.push(file.name + ': ' + insertError.message);
-                continue;
-            }
-
-            uploadedCount++;
-        } catch (err) {
-            console.error('Cloudinary upload error:', err);
-            errors.push(file.name + ': сбой сети');
-        }
-    }
-
-    if (galleryElements.files) galleryElements.files.value = '';
-    updateSelectedFilesLabel();
-    if (galleryElements.caption) galleryElements.caption.value = '';
-    if (galleryElements.uploadButton) galleryElements.uploadButton.disabled = false;
-
-    await loadGallery();
-
-    if (errors.length) {
-        setStatus(
-            galleryElements.uploadStatus,
-            'Опубликовано: ' + uploadedCount + '. Ошибки: ' + errors.join(' | '),
-            uploadedCount ? '' : 'error'
-        );
-    } else {
-        setStatus(
-            galleryElements.uploadStatus,
-            '✓ Опубликовано кадров: ' + uploadedCount + '. Они уже видны посетителям.',
-            'success'
-        );
-    }
-}
-
-/* ============================================================
-   УДАЛЕНИЕ ФОТО
-   ============================================================ */
-async function deleteGalleryPhoto(photo, button) {
-    if (!isOwner || !supabase) return;
-    if (!confirm('Удалить эту фотографию из галереи?')) return;
-
-    if (button) button.disabled = true;
-
-    const { error: rowError } = await supabase
-        .from('character_gallery_photos')
-        .delete()
-        .eq('id', photo.id)
-        .eq('character_id', CHARACTER_ID);
-
-    if (rowError) {
-        alert('Не удалось удалить запись: ' + rowError.message);
-        if (button) button.disabled = false;
-        return;
-    }
-
-    if (!photo.storage_path.startsWith('http')) {
-        await supabase.storage.from(BUCKET).remove([photo.storage_path]);
-    }
-
-    await loadGallery();
-}
-
-/* ============================================================
-   ИНИЦИАЛИЗАЦИЯ
-   ============================================================ */
-function initGallery() {
-    syncGalleryTabPlacement();
-    window.matchMedia('(max-width: 900px)').addEventListener('change', syncGalleryTabPlacement);
-
-    if (galleryElements.drawerClose) {
-        galleryElements.drawerClose.addEventListener('click', () =>
-            window.closeGalleryDrawer?.()
-        );
-    }
-    if (galleryElements.backdrop) {
-        galleryElements.backdrop.addEventListener('click', () =>
-            window.closeGalleryDrawer?.()
-        );
-    }
-    if (galleryElements.drawerTab) {
-        galleryElements.drawerTab.addEventListener('click', () => {
-            const drawer = document.getElementById('galleryDrawer');
-            if (drawer?.classList.contains('open')) {
-                window.closeGalleryDrawer?.();
-            } else {
-                window.openGalleryDrawer?.();
-            }
-        });
-    }
-
-    if (galleryElements.files) {
-        galleryElements.files.addEventListener('change', updateSelectedFilesLabel);
-    }
-
-    if (!galleryElements.showcaseHost) return;
-
-    if (!SUPABASE_URL.startsWith('https://') || SUPABASE_ANON_KEY.includes('ВСТАВЬТЕ')) {
-        galleryElements.showcaseHost.innerHTML = '';
-        const notice = document.createElement('div');
-        notice.className = 'gallery-empty';
-        notice.textContent = 'Галерея будет подключена после настройки Supabase.';
-        galleryElements.showcaseHost.appendChild(notice);
-        if (galleryElements.loginButton) galleryElements.loginButton.disabled = true;
-        return;
-    }
-
-    supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-        auth: {
-            persistSession: true,
-            autoRefreshToken: true,
-            detectSessionInUrl: true
-        }
-    });
-
-    if (galleryElements.loginButton) {
-        galleryElements.loginButton.addEventListener('click', () => {
-            if (galleryElements.loginPanel) galleryElements.loginPanel.hidden = false;
-            galleryElements.password?.focus();
-        });
-    }
-    if (galleryElements.enterButton) {
-        galleryElements.enterButton.addEventListener('click', loginToGallery);
-    }
-    if (galleryElements.password) {
-        galleryElements.password.addEventListener('keydown', event => {
-            if (event.key === 'Enter') loginToGallery();
-        });
-    }
-    if (galleryElements.logoutButton) {
-        galleryElements.logoutButton.addEventListener('click', logoutFromGallery);
-    }
-    if (galleryElements.uploadButton) {
-        galleryElements.uploadButton.addEventListener('click', uploadGalleryPhotos);
-    }
-
-    (async () => {
-        isOwner = await checkCurrentOwner();
-        showGalleryState();
-        await loadGallery();
-    })();
-}
-
-initGallery();
-</script>
-    
-</body>
-</html>
+<script data-character="hur-an-nisa" src="gallery.js" type="module"></script></body>
