@@ -50,30 +50,52 @@ let isOwner = false;
 let galleryPhotos = [];
 let activeSlideIndex = 0;
 let editingCaptionPhotoId = null;
+let editingFocusPhotoId = null;
 let draggedPhotoId = null;
 let supportsSortOrderColumn = true;
+
+/* Координаты фокуса по умолчанию при загрузке новых фото */
+let uploadFocusX = 50;
+let uploadFocusY = 20;
 
 /* ============================================================
    УТИЛИТЫ
    ============================================================ */
-function toRoman(num) {
-    const map = [
-        [1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'],
-        [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'],
-        [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']
-    ];
-    let n = Math.max(1, num);
-    let out = '';
-    for (const [val, sym] of map) {
-        while (n >= val) { out += sym; n -= val; }
-    }
-    return out;
-}
-
 function setStatus(element, text, type = '') {
     if (!element) return;
     element.textContent = text;
     element.className = 'gallery-status' + (type ? ' ' + type : '');
+}
+
+function clampPercent(val, fallback = 50) {
+    const n = Number(val);
+    if (!Number.isFinite(n)) return fallback;
+    return Math.max(0, Math.min(100, Math.round(n)));
+}
+
+/* Читаем фокус из URL-хэша (#fx=75&fy=20) или возвращаем дефолт */
+function parsePhotoFocus(storagePath, isLandscape = false) {
+    const defaultY = isLandscape ? 50 : 18;
+    if (!storagePath) return { x: 50, y: defaultY, hasCustom: false };
+
+    const hashIndex = storagePath.indexOf('#');
+    if (hashIndex === -1) return { x: 50, y: defaultY, hasCustom: false };
+
+    const params = new URLSearchParams(storagePath.slice(hashIndex + 1));
+    if (!params.has('fx') && !params.has('fy')) {
+        return { x: 50, y: defaultY, hasCustom: false };
+    }
+
+    return {
+        x: clampPercent(params.get('fx'), 50),
+        y: clampPercent(params.get('fy'), defaultY),
+        hasCustom: true
+    };
+}
+
+function buildPathWithFocus(storagePath, x, y) {
+    const base = String(storagePath || '').split('#')[0];
+    return `${base}#fx=${clampPercent(x, 50)}&fy=${clampPercent(y, 20)}`;
 }
 
 function readLocalOrder() {
@@ -143,17 +165,80 @@ function syncGalleryTabPlacement() {
 
 function publicImageUrl(storagePath) {
     if (!storagePath) return '';
-    if (storagePath.startsWith('http://') || storagePath.startsWith('https://')) {
-        return storagePath;
+    const cleanPath = storagePath.split('#')[0];
+    if (cleanPath.startsWith('http://') || cleanPath.startsWith('https://')) {
+        return cleanPath;
     }
-    return supabase.storage.from(BUCKET).getPublicUrl(storagePath).data.publicUrl;
+    return supabase.storage.from(BUCKET).getPublicUrl(cleanPath).data.publicUrl;
+}
+
+/* ============================================================
+   БЛОК ВЫБОРА ПОЗИЦИИ В ФОРМЕ ЗАГРУЗКИ
+   ============================================================ */
+function initUploadFocusControls() {
+    const panel = galleryElements.editorPanel;
+    const uploadBtn = galleryElements.uploadButton;
+    if (!panel || !uploadBtn || document.getElementById('galleryUploadFocusWrap')) return;
+
+    const wrap = document.createElement('div');
+    wrap.id = 'galleryUploadFocusWrap';
+    wrap.className = 'muraqqa-frame-pos-controls';
+    wrap.style.margin = '10px 0 6px';
+    wrap.style.textAlign = 'left';
+
+    wrap.innerHTML = `
+        <div class="muraqqa-pos-title">
+            <span>Позиция в рамке при загрузке</span>
+            <span id="uploadFocusVal">50% / 20%</span>
+        </div>
+        <div class="muraqqa-pos-presets">
+            <button type="button" class="muraqqa-pos-btn" data-fx="15" data-fy="20">Лево</button>
+            <button type="button" class="muraqqa-pos-btn" data-fx="50" data-fy="20">Верх-центр</button>
+            <button type="button" class="muraqqa-pos-btn" data-fx="50" data-fy="50">Центр</button>
+            <button type="button" class="muraqqa-pos-btn" data-fx="85" data-fy="20">Право</button>
+        </div>
+        <div class="muraqqa-pos-sliders">
+            <label class="muraqqa-pos-slider-wrap">
+                <span>← Горизонталь →</span>
+                <input type="range" id="uploadSliderX" min="0" max="100" value="50">
+            </label>
+            <label class="muraqqa-pos-slider-wrap">
+                <span>↑ Вертикаль ↓</span>
+                <input type="range" id="uploadSliderY" min="0" max="100" value="20">
+            </label>
+        </div>
+    `;
+
+    panel.insertBefore(wrap, uploadBtn);
+
+    const sliderX = wrap.querySelector('#uploadSliderX');
+    const sliderY = wrap.querySelector('#uploadSliderY');
+    const valSpan = wrap.querySelector('#uploadFocusVal');
+
+    function syncUploadFocus(x, y) {
+        uploadFocusX = clampPercent(x, 50);
+        uploadFocusY = clampPercent(y, 20);
+        sliderX.value = uploadFocusX;
+        sliderY.value = uploadFocusY;
+        valSpan.textContent = `${uploadFocusX}% / ${uploadFocusY}%`;
+    }
+
+    sliderX.addEventListener('input', () => syncUploadFocus(sliderX.value, sliderY.value));
+    sliderY.addEventListener('input', () => syncUploadFocus(sliderX.value, sliderY.value));
+
+    wrap.querySelectorAll('.muraqqa-pos-btn').forEach(btn => {
+        btn.addEventListener('click', () => syncUploadFocus(btn.dataset.fx, btn.dataset.fy));
+    });
 }
 
 /* ============================================================
    СОСТОЯНИЕ ГАЛЕРЕИ
    ============================================================ */
 function showGalleryState() {
-    if (!isOwner) editingCaptionPhotoId = null;
+    if (!isOwner) {
+        editingCaptionPhotoId = null;
+        editingFocusPhotoId = null;
+    }
     if (galleryElements.loginButton)  galleryElements.loginButton.hidden = isOwner;
     if (galleryElements.logoutButton) galleryElements.logoutButton.hidden = !isOwner;
     if (galleryElements.loginPanel)   galleryElements.loginPanel.hidden = true;
@@ -164,13 +249,14 @@ function showGalleryState() {
 function stepGallerySlide(delta) {
     if (!galleryPhotos.length) return;
     editingCaptionPhotoId = null;
+    editingFocusPhotoId = null;
     activeSlideIndex = (activeSlideIndex + delta + galleryPhotos.length) % galleryPhotos.length;
     renderGallery();
 }
 window.stepGallerySlide = stepGallerySlide;
 
 /* ============================================================
-   ПОДПИСЬ И ПОРЯДОК
+   ПОДПИСЬ, ПОЗИЦИЯ И ПОРЯДОК
    ============================================================ */
 async function updatePhotoCaption(photo, nextCaption, saveButton) {
     if (!isOwner || !supabase) return;
@@ -196,6 +282,33 @@ async function updatePhotoCaption(photo, nextCaption, saveButton) {
     );
     editingCaptionPhotoId = null;
     setStatus(galleryElements.uploadStatus, '✓ Описание кадра обновлено.', 'success');
+    renderGallery();
+}
+
+async function updatePhotoFocus(photo, nextX, nextY, saveButton) {
+    if (!isOwner || !supabase) return;
+
+    const nextStoragePath = buildPathWithFocus(photo.storage_path, nextX, nextY);
+    if (saveButton) saveButton.disabled = true;
+
+    const { error } = await supabase
+        .from('character_gallery_photos')
+        .update({ storage_path: nextStoragePath })
+        .eq('id', photo.id)
+        .eq('character_id', CHARACTER_ID);
+
+    if (error) {
+        console.error('Focus update error:', error);
+        if (saveButton) saveButton.disabled = false;
+        setStatus(galleryElements.uploadStatus, 'Не удалось сохранить позицию: ' + error.message, 'error');
+        return;
+    }
+
+    galleryPhotos = galleryPhotos.map(item =>
+        String(item.id) === String(photo.id) ? { ...item, storage_path: nextStoragePath } : item
+    );
+    editingFocusPhotoId = null;
+    setStatus(galleryElements.uploadStatus, '✓ Позиция кадра в рамке сохранена для всех.', 'success');
     renderGallery();
 }
 
@@ -235,6 +348,7 @@ async function moveGalleryPhoto(fromIndex, toIndex) {
     if (toIndex < 0 || toIndex >= galleryPhotos.length || fromIndex === toIndex) return;
 
     editingCaptionPhotoId = null;
+    editingFocusPhotoId = null;
     const copy = [...galleryPhotos];
     const [moved] = copy.splice(fromIndex, 1);
     copy.splice(toIndex, 0, moved);
@@ -268,7 +382,9 @@ function renderGallery() {
 
     const current = galleryPhotos[activeSlideIndex];
     const currentUrl = publicImageUrl(current.storage_path);
+    const savedFocus = parsePhotoFocus(current.storage_path, false);
     const isEditingCaption = isOwner && String(editingCaptionPhotoId) === String(current.id);
+    const isEditingFocus = isOwner && String(editingFocusPhotoId) === String(current.id);
 
     const diptych = document.createElement('div');
     diptych.className = 'muraqqa-diptych';
@@ -286,9 +402,21 @@ function renderGallery() {
     const image = document.createElement('img');
     image.src = currentUrl;
     image.alt = current.caption || 'Фотография персонажа';
+
+    if (savedFocus.hasCustom) {
+        image.classList.add('has-custom-pos');
+        image.style.setProperty('--focus-x', `${savedFocus.x}%`);
+        image.style.setProperty('--focus-y', `${savedFocus.y}%`);
+        image.style.objectPosition = `${savedFocus.x}% ${savedFocus.y}%`;
+    }
+
     image.addEventListener('load', () => {
         if (image.naturalWidth && image.naturalHeight) {
-            media.classList.toggle('is-landscape', image.naturalWidth > image.naturalHeight * 1.35);
+            const isLandscape = image.naturalWidth > image.naturalHeight * 1.35;
+            media.classList.toggle('is-landscape', isLandscape);
+            if (!savedFocus.hasCustom) {
+                image.style.objectPosition = isLandscape ? '50% 50%' : '50% 18%';
+            }
         }
     });
     image.addEventListener('click', () => openGalleryLightbox(currentUrl, current.caption || ''));
@@ -313,9 +441,10 @@ function renderGallery() {
     const folioHead = document.createElement('div');
     folioHead.className = 'muraqqa-folio-head';
 
-    const roman = document.createElement('span');
-    roman.className = 'muraqqa-roman';
-    roman.textContent = `Лист ${toRoman(activeSlideIndex + 1)} / ${toRoman(total)}`;
+    /* АРАБСКИЕ ЦИФРЫ */
+    const counterLabel = document.createElement('span');
+    counterLabel.className = 'muraqqa-roman';
+    counterLabel.textContent = `Лист ${activeSlideIndex + 1} / ${total}`;
 
     const arrows = document.createElement('div');
     arrows.className = 'muraqqa-arrows';
@@ -337,7 +466,7 @@ function renderGallery() {
     nextBtn.addEventListener('click', () => stepGallerySlide(1));
 
     arrows.append(prevBtn, nextBtn);
-    folioHead.append(roman, arrows);
+    folioHead.append(counterLabel, arrows);
     folio.appendChild(folioHead);
 
     if (isEditingCaption) {
@@ -403,9 +532,91 @@ function renderGallery() {
             editCaptionBtn.textContent = '✎ Изменить описание';
             editCaptionBtn.addEventListener('click', () => {
                 editingCaptionPhotoId = current.id;
+                editingFocusPhotoId = null;
                 renderGallery();
             });
             folio.appendChild(editCaptionBtn);
+        }
+
+        /* Редактор позиции кадра в рамке */
+        if (isEditingFocus) {
+            let tempX = savedFocus.x;
+            let tempY = savedFocus.y;
+
+            const focusBox = document.createElement('div');
+            focusBox.className = 'muraqqa-frame-pos-controls';
+            focusBox.innerHTML = `
+                <div class="muraqqa-pos-title">
+                    <span>Позиция в рамке</span>
+                    <span id="liveFocusVal">${tempX}% / ${tempY}%</span>
+                </div>
+                <div class="muraqqa-pos-presets">
+                    <button type="button" class="muraqqa-pos-btn" data-fx="15" data-fy="20">Лево</button>
+                    <button type="button" class="muraqqa-pos-btn" data-fx="50" data-fy="20">Верх</button>
+                    <button type="button" class="muraqqa-pos-btn" data-fx="50" data-fy="50">Центр</button>
+                    <button type="button" class="muraqqa-pos-btn" data-fx="85" data-fy="20">Право</button>
+                </div>
+                <div class="muraqqa-pos-sliders">
+                    <label class="muraqqa-pos-slider-wrap">
+                        <span>← Горизонталь →</span>
+                        <input type="range" id="liveSliderX" min="0" max="100" value="${tempX}">
+                    </label>
+                    <label class="muraqqa-pos-slider-wrap">
+                        <span>↑ Вертикаль ↓</span>
+                        <input type="range" id="liveSliderY" min="0" max="100" value="${tempY}">
+                    </label>
+                </div>
+                <div class="muraqqa-caption-editor-actions" style="margin-top: 4px;">
+                    <button type="button" class="muraqqa-caption-save" id="saveFocusBtn">Сохранить</button>
+                    <button type="button" class="muraqqa-caption-cancel" id="cancelFocusBtn">Отмена</button>
+                </div>
+            `;
+
+            const sliderX = focusBox.querySelector('#liveSliderX');
+            const sliderY = focusBox.querySelector('#liveSliderY');
+            const valLabel = focusBox.querySelector('#liveFocusVal');
+            const saveFocusBtn = focusBox.querySelector('#saveFocusBtn');
+            const cancelFocusBtn = focusBox.querySelector('#cancelFocusBtn');
+
+            function previewFocus(x, y) {
+                tempX = clampPercent(x, 50);
+                tempY = clampPercent(y, 20);
+                sliderX.value = tempX;
+                sliderY.value = tempY;
+                valLabel.textContent = `${tempX}% / ${tempY}%`;
+                image.classList.add('has-custom-pos');
+                image.style.setProperty('--focus-x', `${tempX}%`);
+                image.style.setProperty('--focus-y', `${tempY}%`);
+                image.style.objectPosition = `${tempX}% ${tempY}%`;
+            }
+
+            sliderX.addEventListener('input', () => previewFocus(sliderX.value, sliderY.value));
+            sliderY.addEventListener('input', () => previewFocus(sliderX.value, sliderY.value));
+
+            focusBox.querySelectorAll('.muraqqa-pos-btn').forEach(btn => {
+                btn.addEventListener('click', () => previewFocus(btn.dataset.fx, btn.dataset.fy));
+            });
+
+            saveFocusBtn.addEventListener('click', () =>
+                updatePhotoFocus(current, tempX, tempY, saveFocusBtn)
+            );
+            cancelFocusBtn.addEventListener('click', () => {
+                editingFocusPhotoId = null;
+                renderGallery();
+            });
+
+            folio.appendChild(focusBox);
+        } else {
+            const editFocusBtn = document.createElement('button');
+            editFocusBtn.type = 'button';
+            editFocusBtn.className = 'muraqqa-edit-caption-btn';
+            editFocusBtn.textContent = '⌖ Позиция в рамке';
+            editFocusBtn.addEventListener('click', () => {
+                editingFocusPhotoId = current.id;
+                editingCaptionPhotoId = null;
+                renderGallery();
+            });
+            folio.appendChild(editFocusBtn);
         }
 
         if (total > 1) {
@@ -468,10 +679,17 @@ function renderGallery() {
             thumbImg.src = publicImageUrl(photo.storage_path);
             thumbImg.alt = photo.caption || `Кадр ${idx + 1}`;
             thumbImg.loading = 'lazy';
+
+            const thumbFocus = parsePhotoFocus(photo.storage_path, false);
+            if (thumbFocus.hasCustom) {
+                thumbImg.style.objectPosition = `${thumbFocus.x}% ${thumbFocus.y}%`;
+            }
+
             thumbBtn.appendChild(thumbImg);
 
             thumbBtn.addEventListener('click', () => {
                 editingCaptionPhotoId = null;
+                editingFocusPhotoId = null;
                 activeSlideIndex = idx;
                 renderGallery();
             });
@@ -615,6 +833,7 @@ async function loadGallery() {
     galleryPhotos = applySavedOrder(data || []);
     activeSlideIndex = 0;
     editingCaptionPhotoId = null;
+    editingFocusPhotoId = null;
     renderGallery();
 }
 
@@ -697,6 +916,7 @@ async function logoutFromGallery() {
     if (supabase) await supabase.auth.signOut();
     isOwner = false;
     editingCaptionPhotoId = null;
+    editingFocusPhotoId = null;
     showGalleryState();
 }
 
@@ -757,11 +977,13 @@ async function uploadGalleryPhotos() {
                 continue;
             }
 
+            const finalUrlWithFocus = buildPathWithFocus(cloudData.secure_url, uploadFocusX, uploadFocusY);
+
             const { error: insertError } = await supabase
                 .from('character_gallery_photos')
                 .insert({
                     character_id: CHARACTER_ID,
-                    storage_path: cloudData.secure_url,
+                    storage_path: finalUrlWithFocus,
                     caption
                 });
 
@@ -820,8 +1042,9 @@ async function deleteGalleryPhoto(photo, button) {
         return;
     }
 
-    if (!photo.storage_path.startsWith('http')) {
-        await supabase.storage.from(BUCKET).remove([photo.storage_path]);
+    const cleanStoragePath = photo.storage_path.split('#')[0];
+    if (!cleanStoragePath.startsWith('http')) {
+        await supabase.storage.from(BUCKET).remove([cleanStoragePath]);
     }
 
     await loadGallery();
@@ -838,6 +1061,7 @@ async function initGallery() {
 
     syncGalleryTabPlacement();
     window.matchMedia('(max-width: 900px)').addEventListener('change', syncGalleryTabPlacement);
+    initUploadFocusControls();
 
     if (galleryElements.drawerClose) {
         galleryElements.drawerClose.addEventListener('click', () => window.closeGalleryDrawer?.());
