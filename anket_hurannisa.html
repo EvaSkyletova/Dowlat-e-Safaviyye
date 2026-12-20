@@ -1461,6 +1461,15 @@
         }
 
         @media (max-width: 900px) {
+            /* На мобильных устройствах галерея открывается без затемнения страницы */
+            .gallery-backdrop {
+                background: transparent;
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+            }
+            .gallery-drawer {
+                box-shadow: none;
+            }
             .sheet-grid { grid-template-columns: 100%; }
             .sheet-sidebar { border-right: none; border-bottom: 1px solid var(--line); padding: 20px 15px; }
             .avatar-frame { max-width: 180px; }
