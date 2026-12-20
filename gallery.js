@@ -54,11 +54,6 @@ let editingFocusPhotoId = null;
 let draggedPhotoId = null;
 let supportsSortOrderColumn = true;
 
-/* Координаты фокуса и живое превью при загрузке новых фото */
-let uploadFocusX = 50;
-let uploadFocusY = 20;
-let uploadPreviewObjectUrl = null;
-
 /* ============================================================
    УТИЛИТЫ
    ============================================================ */
@@ -132,71 +127,20 @@ function applySavedOrder(rows) {
     });
 }
 
-function renderUploadPreview() {
-    const panel = galleryElements.editorPanel;
-    const focusWrap = document.getElementById('galleryUploadFocusWrap');
-    if (!panel || !focusWrap) return;
-
-    let previewBox = document.getElementById('galleryUploadPreviewBox');
-    if (!previewBox) {
-        previewBox = document.createElement('div');
-        previewBox.id = 'galleryUploadPreviewBox';
-        previewBox.style.cssText = [
-            'width: 100%',
-            'max-width: 260px',
-            'aspect-ratio: 3 / 4',
-            'margin: 0 auto 10px',
-            'border-radius: 6px',
-            'overflow: hidden',
-            'border: 1px solid var(--line-strong)',
-            'background: #070709',
-            'display: none',
-            'position: relative'
-        ].join(';');
-
-        const img = document.createElement('img');
-        img.id = 'galleryUploadPreviewImg';
-        img.alt = 'Предпросмотр кадра';
-        img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;transition:object-position 0.12s ease;';
-        previewBox.appendChild(img);
-
-        focusWrap.prepend(previewBox);
-    }
-
-    const img = document.getElementById('galleryUploadPreviewImg');
-    if (!uploadPreviewObjectUrl) {
-        previewBox.style.display = 'none';
-        img.removeAttribute('src');
-        return;
-    }
-
-    previewBox.style.display = 'block';
-    img.src = uploadPreviewObjectUrl;
-    img.style.objectPosition = `${uploadFocusX}% ${uploadFocusY}%`;
-}
-
 function updateSelectedFilesLabel() {
     if (!galleryElements.files || !galleryElements.filesLabel) return;
     const files = Array.from(galleryElements.files.files || []);
 
-    if (uploadPreviewObjectUrl) {
-        URL.revokeObjectURL(uploadPreviewObjectUrl);
-        uploadPreviewObjectUrl = null;
-    }
-
     if (!files.length) {
         galleryElements.filesLabel.textContent = 'Файлы не выбраны';
         galleryElements.filesLabel.classList.remove('has-files');
-        renderUploadPreview();
         return;
     }
 
-    uploadPreviewObjectUrl = URL.createObjectURL(files[0]);
     galleryElements.filesLabel.textContent = files.length === 1
         ? files[0].name
-        : `Выбрано файлов: ${files.length} (превью 1-го)`;
+        : `Выбрано файлов: ${files.length}`;
     galleryElements.filesLabel.classList.add('has-files');
-    renderUploadPreview();
 }
 
 function syncGalleryTabPlacement() {
@@ -222,68 +166,6 @@ function publicImageUrl(storagePath) {
         return cleanPath;
     }
     return supabase.storage.from(BUCKET).getPublicUrl(cleanPath).data.publicUrl;
-}
-
-/* ============================================================
-   БЛОК ВЫБОРА ПОЗИЦИИ И ПРЕВЬЮ В ФОРМЕ ЗАГРУЗКИ
-   ============================================================ */
-function initUploadFocusControls() {
-    const panel = galleryElements.editorPanel;
-    const uploadBtn = galleryElements.uploadButton;
-    if (!panel || !uploadBtn || document.getElementById('galleryUploadFocusWrap')) return;
-
-    const wrap = document.createElement('div');
-    wrap.id = 'galleryUploadFocusWrap';
-    wrap.className = 'muraqqa-frame-pos-controls';
-    wrap.style.margin = '10px 0 6px';
-    wrap.style.textAlign = 'left';
-
-    wrap.innerHTML = `
-        <div class="muraqqa-pos-title">
-            <span>Позиция в рамке при загрузке</span>
-            <span id="uploadFocusVal">50% / 20%</span>
-        </div>
-        <div class="muraqqa-pos-presets">
-            <button type="button" class="muraqqa-pos-btn" data-fx="15" data-fy="20">Лево</button>
-            <button type="button" class="muraqqa-pos-btn" data-fx="50" data-fy="20">Верх-центр</button>
-            <button type="button" class="muraqqa-pos-btn" data-fx="50" data-fy="50">Центр</button>
-            <button type="button" class="muraqqa-pos-btn" data-fx="85" data-fy="20">Право</button>
-        </div>
-        <div class="muraqqa-pos-sliders">
-            <label class="muraqqa-pos-slider-wrap">
-                <span>← Горизонталь →</span>
-                <input type="range" id="uploadSliderX" min="0" max="100" value="50">
-            </label>
-            <label class="muraqqa-pos-slider-wrap">
-                <span>↑ Вертикаль ↓</span>
-                <input type="range" id="uploadSliderY" min="0" max="100" value="20">
-            </label>
-        </div>
-    `;
-
-    panel.insertBefore(wrap, uploadBtn);
-
-    const sliderX = wrap.querySelector('#uploadSliderX');
-    const sliderY = wrap.querySelector('#uploadSliderY');
-    const valSpan = wrap.querySelector('#uploadFocusVal');
-
-    function syncUploadFocus(x, y) {
-        uploadFocusX = clampPercent(x, 50);
-        uploadFocusY = clampPercent(y, 20);
-        sliderX.value = uploadFocusX;
-        sliderY.value = uploadFocusY;
-        valSpan.textContent = `${uploadFocusX}% / ${uploadFocusY}%`;
-        renderUploadPreview();
-    }
-
-    sliderX.addEventListener('input', () => syncUploadFocus(sliderX.value, sliderY.value));
-    sliderY.addEventListener('input', () => syncUploadFocus(sliderX.value, sliderY.value));
-
-    wrap.querySelectorAll('.muraqqa-pos-btn').forEach(btn => {
-        btn.addEventListener('click', () => syncUploadFocus(btn.dataset.fx, btn.dataset.fy));
-    });
-
-    renderUploadPreview();
 }
 
 /* ============================================================
@@ -1091,7 +973,8 @@ async function uploadGalleryPhotos() {
                 continue;
             }
 
-            const finalUrlWithFocus = buildPathWithFocus(cloudData.secure_url, uploadFocusX, uploadFocusY);
+            // При загрузке используем исходное изображение. Кадрирование настраивается позже в редакторе.
+            const finalUrlWithFocus = cloudData.secure_url;
 
             const { error: insertError } = await supabase
                 .from('character_gallery_photos')
@@ -1175,7 +1058,6 @@ async function initGallery() {
 
     syncGalleryTabPlacement();
     window.matchMedia('(max-width: 900px)').addEventListener('change', syncGalleryTabPlacement);
-    initUploadFocusControls();
 
     if (galleryElements.drawerClose) {
         galleryElements.drawerClose.addEventListener('click', () => window.closeGalleryDrawer?.());
