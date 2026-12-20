@@ -54,6 +54,11 @@
             overflow-y: auto;
         }
 
+        body:has(.gallery-drawer.open) {
+            overflow: hidden !important;
+            touch-action: none;
+        }
+
         .click-echo {
             position: fixed;
             width: 12px;
@@ -352,7 +357,6 @@
             transform: translateY(-2px); 
         }
 
-        /* КАРТОЧКА «СОКРОВИЩНИЦА» В СТИЛЕ MEDIA-CARD (КАК ASK) */
         .treasury-card {
             position: relative;
             width: 100%;
@@ -659,9 +663,12 @@
             right: 0;
             width: min(900px, 84vw);
             height: 100vh;
+            height: 100dvh;
             z-index: 130;
             display: flex;
             flex-direction: column;
+            overflow: hidden;
+            overscroll-behavior: contain;
             background:
                 radial-gradient(ellipse 80% 45% at 32% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 65%),
                 linear-gradient(160deg, rgba(22, 19, 17, 0.99), rgba(9, 9, 11, 0.995));
@@ -675,6 +682,7 @@
         }
 
         .gallery-drawer-header {
+            flex-shrink: 0;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -718,14 +726,18 @@
         }
 
         .gallery-drawer-body {
-            flex: 1;
+            flex: 1 1 auto;
+            min-height: 0;
             overflow-y: auto;
-            padding: 24px 28px 32px;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+            touch-action: pan-y;
+            padding: 24px 28px 40px;
             display: flex;
             flex-direction: column;
         }
 
-        /* Диптих: слева арка-портрет, справа свиток подписи и стопка закладок */
         .muraqqa-diptych {
             display: grid;
             grid-template-columns: minmax(0, 1.18fr) minmax(240px, 0.82fr);
@@ -770,10 +782,14 @@
             object-fit: cover;
             object-position: 50% 18%;
             cursor: zoom-in;
-            transition: transform 0.4s ease;
+            transition: transform 0.4s ease, object-position 0.25s ease;
         }
         .muraqqa-media.is-landscape img {
             object-position: center center;
+        }
+        .muraqqa-media img.has-custom-pos,
+        .muraqqa-media.is-landscape img.has-custom-pos {
+            object-position: var(--focus-x, 50%) var(--focus-y, 18%) !important;
         }
         .muraqqa-media:hover img {
             transform: scale(1.03);
@@ -797,7 +813,6 @@
             background: rgba(212, 175, 55, 0.22);
         }
 
-        /* Правая колонка: музейная табличка и стопка миниатюр */
         .muraqqa-side {
             display: flex;
             flex-direction: column;
@@ -860,7 +875,66 @@
             font-style: italic;
         }
 
-        /* Редактирование подписи владельцем */
+        /* Панель выбора позиции фото внутри рамки */
+        .muraqqa-frame-pos-controls {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 5px;
+            background: rgba(14, 14, 16, 0.85);
+            border: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .muraqqa-pos-title {
+            font-size: 10px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--gold-soft);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .muraqqa-pos-presets {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .muraqqa-pos-btn {
+            flex: 1;
+            min-width: 52px;
+            padding: 5px 6px;
+            font-size: 9.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            background: var(--panel-dark);
+            border: 1px solid var(--line);
+            border-radius: 3px;
+            color: var(--muted);
+            transition: 0.2s ease;
+        }
+        .muraqqa-pos-btn:hover {
+            border-color: var(--gold-light);
+            color: var(--gold-light);
+        }
+        .muraqqa-pos-sliders {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .muraqqa-pos-slider-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 10px;
+            color: var(--muted);
+        }
+        .muraqqa-pos-slider-wrap input[type="range"] {
+            width: 100%;
+            accent-color: var(--gold);
+            margin: 0;
+        }
+
         .muraqqa-edit-caption-btn {
             width: 100%;
             margin-top: 12px;
@@ -1075,7 +1149,6 @@
             box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
         }
 
-        /* Кастомная кнопка выбора файлов */
         .gallery-file-picker {
             position: relative;
             display: flex;
@@ -1400,7 +1473,6 @@
             .tab-content { padding: 16px 14px; font-size: 13.5px; }
             p { text-align: left; }
 
-            /* Кнопка галереи под «Сокровищницей» в мобильной версии */
             .gallery-drawer-tab {
                 position: static;
                 top: auto;
@@ -1439,6 +1511,11 @@
             .gallery-drawer,
             .gallery-drawer.open {
                 width: 100vw;
+                height: 100vh;
+                height: 100dvh;
+            }
+            .gallery-drawer-body {
+                padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
             }
             .muraqqa-diptych {
                 grid-template-columns: 100%;
@@ -1943,7 +2020,6 @@
                     dateOnly = item.date.substring(0, 10).trim();
                 }
 
-                // Отправитель выводится только если он реально заполнен
                 const senderClean = String(item.sender == null ? "" : item.sender).trim();
                 if (senderClean && senderClean !== "undefined" && senderClean !== "null" && senderClean !== "—") {
                     metaLines.push(`От кого: ${senderClean}`);
@@ -1956,8 +2032,7 @@
                         if (obj.event && obj.event !== "—") metaLines.push(`Повод: ${obj.event}`);
                         if (obj.extra && obj.extra !== "—") metaLines.push(`Примечания: ${obj.extra}`);
                     }
-                } catch (e) {
-                }
+                } catch (e) {}
 
                 let qty = 1;
                 if (item.quantity && Number(item.quantity) > 1) {
@@ -2103,13 +2178,13 @@
     document.addEventListener('DOMContentLoaded', loadReputation);
 </script>
 
-    <script>
+<script>
 window.openGalleryDrawer = function () {
     const drawer = document.getElementById('galleryDrawer');
     const backdrop = document.getElementById('galleryBackdrop');
     if (backdrop) {
         backdrop.hidden = false;
-        backdrop.classList.add('open', 'is-open');
+        backdrop.classList.add('open', 'is-open', 'visible');
     }
     if (drawer) {
         drawer.hidden = false;
@@ -2124,7 +2199,7 @@ window.closeGalleryDrawer = function () {
     const backdrop = document.getElementById('galleryBackdrop');
     if (backdrop) {
         backdrop.hidden = true;
-        backdrop.classList.remove('open', 'is-open');
+        backdrop.classList.remove('open', 'is-open', 'visible');
     }
     if (drawer) {
         drawer.setAttribute('aria-hidden', 'true');
