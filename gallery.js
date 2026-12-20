@@ -54,9 +54,10 @@ let editingFocusPhotoId = null;
 let draggedPhotoId = null;
 let supportsSortOrderColumn = true;
 
-/* Координаты фокуса по умолчанию при загрузке новых фото */
+/* Координаты фокуса и живое превью при загрузке новых фото */
 let uploadFocusX = 50;
 let uploadFocusY = 20;
+let uploadPreviewObjectUrl = null;
 
 /* ============================================================
    УТИЛИТЫ
@@ -131,20 +132,71 @@ function applySavedOrder(rows) {
     });
 }
 
+function renderUploadPreview() {
+    const panel = galleryElements.editorPanel;
+    const focusWrap = document.getElementById('galleryUploadFocusWrap');
+    if (!panel || !focusWrap) return;
+
+    let previewBox = document.getElementById('galleryUploadPreviewBox');
+    if (!previewBox) {
+        previewBox = document.createElement('div');
+        previewBox.id = 'galleryUploadPreviewBox';
+        previewBox.style.cssText = [
+            'width: 100%',
+            'max-width: 260px',
+            'aspect-ratio: 3 / 4',
+            'margin: 0 auto 10px',
+            'border-radius: 6px',
+            'overflow: hidden',
+            'border: 1px solid var(--line-strong)',
+            'background: #070709',
+            'display: none',
+            'position: relative'
+        ].join(';');
+
+        const img = document.createElement('img');
+        img.id = 'galleryUploadPreviewImg';
+        img.alt = 'Предпросмотр кадра';
+        img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;transition:object-position 0.12s ease;';
+        previewBox.appendChild(img);
+
+        focusWrap.prepend(previewBox);
+    }
+
+    const img = document.getElementById('galleryUploadPreviewImg');
+    if (!uploadPreviewObjectUrl) {
+        previewBox.style.display = 'none';
+        img.removeAttribute('src');
+        return;
+    }
+
+    previewBox.style.display = 'block';
+    img.src = uploadPreviewObjectUrl;
+    img.style.objectPosition = `${uploadFocusX}% ${uploadFocusY}%`;
+}
+
 function updateSelectedFilesLabel() {
     if (!galleryElements.files || !galleryElements.filesLabel) return;
     const files = Array.from(galleryElements.files.files || []);
 
+    if (uploadPreviewObjectUrl) {
+        URL.revokeObjectURL(uploadPreviewObjectUrl);
+        uploadPreviewObjectUrl = null;
+    }
+
     if (!files.length) {
         galleryElements.filesLabel.textContent = 'Файлы не выбраны';
         galleryElements.filesLabel.classList.remove('has-files');
+        renderUploadPreview();
         return;
     }
 
+    uploadPreviewObjectUrl = URL.createObjectURL(files[0]);
     galleryElements.filesLabel.textContent = files.length === 1
         ? files[0].name
-        : `Выбрано файлов: ${files.length}`;
+        : `Выбрано файлов: ${files.length} (превью 1-го)`;
     galleryElements.filesLabel.classList.add('has-files');
+    renderUploadPreview();
 }
 
 function syncGalleryTabPlacement() {
@@ -173,7 +225,7 @@ function publicImageUrl(storagePath) {
 }
 
 /* ============================================================
-   БЛОК ВЫБОРА ПОЗИЦИИ В ФОРМЕ ЗАГРУЗКИ
+   БЛОК ВЫБОРА ПОЗИЦИИ И ПРЕВЬЮ В ФОРМЕ ЗАГРУЗКИ
    ============================================================ */
 function initUploadFocusControls() {
     const panel = galleryElements.editorPanel;
@@ -221,6 +273,7 @@ function initUploadFocusControls() {
         sliderX.value = uploadFocusX;
         sliderY.value = uploadFocusY;
         valSpan.textContent = `${uploadFocusX}% / ${uploadFocusY}%`;
+        renderUploadPreview();
     }
 
     sliderX.addEventListener('input', () => syncUploadFocus(sliderX.value, sliderY.value));
@@ -229,6 +282,8 @@ function initUploadFocusControls() {
     wrap.querySelectorAll('.muraqqa-pos-btn').forEach(btn => {
         btn.addEventListener('click', () => syncUploadFocus(btn.dataset.fx, btn.dataset.fy));
     });
+
+    renderUploadPreview();
 }
 
 /* ============================================================
@@ -419,7 +474,13 @@ function renderGallery() {
             }
         }
     });
-    image.addEventListener('click', () => openGalleryLightbox(currentUrl, current.caption || ''));
+    image.addEventListener('click', () => {
+        if (image.dataset.skipNextLightbox === '1') {
+            delete image.dataset.skipNextLightbox;
+            return;
+        }
+        openGalleryLightbox(currentUrl, current.caption || '');
+    });
 
     const zoomBtn = document.createElement('button');
     zoomBtn.type = 'button';
@@ -550,6 +611,7 @@ function renderGallery() {
                     <span>Позиция в рамке</span>
                     <span id="liveFocusVal">${tempX}% / ${tempY}%</span>
                 </div>
+                <div class="muraqqa-pos-hint" style="font-size:12px;opacity:.75;margin:0 0 8px;">Перетаскивайте фотографию в самой рамке или используйте ползунки ниже.</div>
                 <div class="muraqqa-pos-presets">
                     <button type="button" class="muraqqa-pos-btn" data-fx="15" data-fy="20">Лево</button>
                     <button type="button" class="muraqqa-pos-btn" data-fx="50" data-fy="20">Верх</button>
@@ -589,6 +651,58 @@ function renderGallery() {
                 image.style.setProperty('--focus-y', `${tempY}%`);
                 image.style.objectPosition = `${tempX}% ${tempY}%`;
             }
+
+            /* Можно двигать уже загруженное фото прямо внутри арки мышью или пальцем. */
+            let pointerStart = null;
+            let movedByPointer = false;
+            image.style.cursor = 'grab';
+            image.style.touchAction = 'none';
+            image.style.userSelect = 'none';
+
+            image.addEventListener('pointerdown', event => {
+                if (event.button !== undefined && event.button !== 0) return;
+                const rect = media.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+                pointerStart = {
+                    id: event.pointerId,
+                    x: event.clientX,
+                    y: event.clientY,
+                    focusX: tempX,
+                    focusY: tempY,
+                    width: rect.width,
+                    height: rect.height
+                };
+                movedByPointer = false;
+                image.style.cursor = 'grabbing';
+                image.setPointerCapture?.(event.pointerId);
+                event.preventDefault();
+            });
+
+            image.addEventListener('pointermove', event => {
+                if (!pointerStart || pointerStart.id !== event.pointerId) return;
+                const dx = event.clientX - pointerStart.x;
+                const dy = event.clientY - pointerStart.y;
+                if (Math.abs(dx) + Math.abs(dy) > 2) movedByPointer = true;
+                previewFocus(
+                    pointerStart.focusX - (dx / pointerStart.width) * 100,
+                    pointerStart.focusY - (dy / pointerStart.height) * 100
+                );
+                event.preventDefault();
+            });
+
+            function finishFocusDrag(event) {
+                if (!pointerStart || (event && pointerStart.id !== event.pointerId)) return;
+                pointerStart = null;
+                image.style.cursor = 'grab';
+                if (movedByPointer) {
+                    image.dataset.skipNextLightbox = '1';
+                    setTimeout(() => { delete image.dataset.skipNextLightbox; }, 0);
+                }
+            }
+
+            image.addEventListener('pointerup', finishFocusDrag);
+            image.addEventListener('pointercancel', finishFocusDrag);
+            image.addEventListener('lostpointercapture', finishFocusDrag);
 
             sliderX.addEventListener('input', () => previewFocus(sliderX.value, sliderY.value));
             sliderY.addEventListener('input', () => previewFocus(sliderX.value, sliderY.value));
