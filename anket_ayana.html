@@ -5,13 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Анкета: Аяна</title>
 
-    <!-- Иконка вкладки -->
     <link rel="icon" type="image/png" href="leo.png">
 
     <style>
-        /* ========================================= */
-        /* ПОДКЛЮЧЕНИЕ ШРИФТА YIPES                  */
-        /* ========================================= */
         @font-face {
             font-family: 'Yipes';
             src: url('yipes-regular.otf') format('opentype');
@@ -34,7 +30,6 @@
             --panel-dark: rgba(14, 14, 16, 0.95);
         }
 
-        /* Золотая стрелочка для всего сайта */
         body, *, a, button, .tab-btn, input, select, textarea, option, optgroup, .custom-select-box, .custom-select-dropdown, .custom-select-option {
             cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2l18 10-8 3-4 7z' fill='%23d4af37' stroke='%238c6a08' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E"), auto !important;
         }
@@ -52,14 +47,18 @@
             background: var(--bg) !important;
             color: var(--text);
             min-height: 100vh;
-            background-image:
+            background-image: 
                 radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
                 linear-gradient(to bottom, #161618, #0b0b0d);
             overflow-x: hidden;
             overflow-y: auto;
         }
 
-        /* Эффект «пуньк» при клике */
+        body:has(.gallery-drawer.open) {
+            overflow: hidden !important;
+            touch-action: none;
+        }
+
         .click-echo {
             position: fixed;
             width: 12px;
@@ -77,7 +76,6 @@
             100% { width: 80px; height: 80px; opacity: 0; box-shadow: 0 0 30px rgba(212, 175, 55, 0); }
         }
 
-        /* Тонкий золотой скроллбар */
         * {
             scrollbar-width: thin;
             scrollbar-color: var(--gold-dark) transparent;
@@ -87,7 +85,6 @@
         ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 
-        /* ЕДИНАЯ ШАПКА САЙТА */
         .site-header {
             display: flex;
             justify-content: center;
@@ -117,9 +114,7 @@
             transition: transform 0.3s ease;
         }
 
-        .nav-logo:hover {
-            transform: scale(1.1);
-        }
+        .nav-logo:hover { transform: scale(1.1); }
 
         .site-nav a {
             color: var(--text);
@@ -145,32 +140,31 @@
             transition: width 0.3s ease;
         }
 
-        .site-nav a:hover::after, .site-nav a.active::after {
-            width: 100%;
-        }
-
+        .site-nav a:hover::after, .site-nav a.active::after { width: 100%; }
         .site-nav a:hover, .site-nav a.active {
             color: var(--gold-light);
             text-shadow: 0 0 10px rgba(251, 232, 166, 0.4);
         }
 
-        /* ОСНОВНОЙ КОНТЕЙНЕР АНКЕТЫ */
-        .sheet-wrapper {
-            width: 100%;
-            max-width: 1200px;
-            margin: 20px auto 60px;
-            padding: 0 20px;
-            box-sizing: border-box;
+        .sheet-wrapper { 
+            width: 100%; 
+            max-width: 1200px; 
+            margin: 20px auto 60px; 
+            padding: 0 20px; 
+            box-sizing: border-box; 
         }
 
-        .back-nav-container {
+        .top-nav-bar {
             width: 100%;
             max-width: 1200px;
             margin: 0 auto 15px auto;
-            padding: 0 20px;
+            padding: 0;
             display: flex;
-            justify-content: flex-start;
+            justify-content: space-between;
+            align-items: center;
             box-sizing: border-box;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .back-btn {
@@ -201,57 +195,137 @@
             box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
         }
 
-        .sheet-container {
-            width: 100%;
-            background: linear-gradient(145deg, rgba(22, 22, 25, 0.96), rgba(14, 14, 16, 0.99));
+        .music-player-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(14, 14, 16, 0.9);
             border: 1px solid var(--line);
-            border-top: 2px solid var(--gold);
-            border-bottom: 2px solid var(--gold);
             border-radius: 6px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
+            padding: 4px 12px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            font-size: 11px;
+            color: var(--gold-light);
+            letter-spacing: 0.8px;
+            z-index: 10;
+        }
+
+        .music-toggle-btn {
+            background: none;
+            border: 1px solid var(--gold-soft);
+            color: var(--gold-light);
+            width: 22px; 
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .music-toggle-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: var(--gold);
+            transform: scale(1.08);
+        }
+
+        .music-info-area {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 160px; 
+        }
+
+        .music-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 10.5px;
+            gap: 10px;
+        }
+
+        .music-label {
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        .music-time {
+            color: var(--gold-soft);
+            font-size: 10px;
+        }
+
+        .music-progress-bar {
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            position: relative;
+            cursor: pointer;
             overflow: hidden;
-            box-sizing: border-box;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .music-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #b89947, #d4af37, #fbe8a6);
+            border-radius: 3px;
+            transition: width 0.1s linear;
+        }
+
+        .sheet-container { 
+            width: 100%; 
+            background: linear-gradient(145deg, rgba(22, 22, 25, 0.96), rgba(14, 14, 16, 0.99)); 
+            border: 1px solid var(--line); 
+            border-top: 2px solid var(--gold); 
+            border-bottom: 2px solid var(--gold); 
+            border-radius: 6px; 
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9); 
+            overflow: hidden; 
+            box-sizing: border-box; 
         }
 
         .sheet-grid { display: grid; grid-template-columns: 320px minmax(0, 1fr); width: 100%; }
 
-        .sheet-sidebar {
-            background: rgba(14, 14, 16, 0.6);
-            border-right: 1px solid var(--line);
-            padding: 30px 24px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            box-sizing: border-box;
+        .sheet-sidebar { 
+            background: rgba(14, 14, 16, 0.6); 
+            border-right: 1px solid var(--line); 
+            padding: 30px 24px; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            box-sizing: border-box; 
         }
 
-        .avatar-frame {
-            position: relative;
-            width: 100%;
-            max-width: 240px;
-            aspect-ratio: 3 / 4;
-            padding: 4px;
-            border: 1px solid var(--line);
-            border-top: 2px solid var(--gold);
-            border-bottom: 2px solid var(--gold);
-            border-radius: 4px;
-            background: var(--panel-dark);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
-            margin: 0 auto;
+        .avatar-frame { 
+            position: relative; 
+            width: 100%; 
+            max-width: 240px; 
+            aspect-ratio: 3 / 4; 
+            padding: 4px; 
+            border: 1px solid var(--line); 
+            border-top: 2px solid var(--gold); 
+            border-bottom: 2px solid var(--gold); 
+            border-radius: 4px; 
+            background: var(--panel-dark); 
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7); 
+            margin: 0 auto; 
         }
 
-        .avatar-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 2px;
-            filter: grayscale(100%) contrast(1.1);
-            object-position: center top;
-            display: block;
+        .avatar-frame img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            border-radius: 2px; 
+            filter: grayscale(100%) contrast(1.1); 
+            object-position: center top; 
+            display: block; 
         }
 
         .char-title { text-align: center; margin: 18px 0; width: 100%; }
-        .char-name { margin: 0 0 4px 0; font-size: 24px; color: var(--gold-light); letter-spacing: 1.5px; text-transform: uppercase; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9); font-weight: normal; word-break: break-word; }
+        .char-name { margin: 0 0 4px 0; font-size: 26px; color: var(--gold-light); letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9); font-weight: normal; }
         .char-status { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
 
         .quick-info { width: 100%; border-top: 1px solid var(--line); padding-top: 16px; margin-bottom: 22px; }
@@ -259,30 +333,30 @@
         .info-label { color: var(--gold-soft); text-transform: uppercase; font-size: 11px; letter-spacing: 1px; font-weight: bold; }
         .info-value { color: var(--text); font-weight: bold; text-align: right; word-break: break-word; }
 
-        .add-info-btn {
-            width: 100%;
-            padding: 13px 14px;
-            background: var(--panel-dark);
-            color: var(--gold-light);
-            border: 1px solid var(--line);
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: bold;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-            text-align: center;
+        .add-info-btn { 
+            width: 100%; 
+            padding: 13px 14px; 
+            background: var(--panel-dark); 
+            color: var(--gold-light); 
+            border: 1px solid var(--line); 
+            border-radius: 4px; 
+            font-size: 12px; 
+            font-weight: bold; 
+            letter-spacing: 1.2px; 
+            text-transform: uppercase; 
+            transition: all 0.3s ease; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
+            text-align: center; 
+            margin-bottom: 10px;
         }
 
-        .add-info-btn:hover {
-            border-color: var(--gold);
-            background: rgba(212, 175, 55, 0.15);
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
-            transform: translateY(-2px);
+        .add-info-btn:hover { 
+            border-color: var(--gold); 
+            background: rgba(212, 175, 55, 0.15); 
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3); 
+            transform: translateY(-2px); 
         }
 
-        /* КАРТОЧКА «СОКРОВИЩНИЦА» */
         .treasury-card {
             position: relative;
             width: 100%;
@@ -366,11 +440,9 @@
 
         .family-key { color: var(--gold-soft); text-transform: uppercase; font-size: 11px; letter-spacing: 1px; font-weight: bold; }
 
-        /* ========================================= */
-        /* КАСТОМНЫЙ СЕЛЕКТ ДЛЯ МОДАЛЬНОГО ОКНА      */
-        /* ========================================= */
-        .custom-select-wrap {
+        .custom-select-wrapper {
             position: relative;
+            user-select: none;
             width: 100%;
         }
 
@@ -378,44 +450,67 @@
             width: 100%;
             padding: 11px 14px;
             background: var(--panel-dark);
-            color: var(--text);
             border: 1px solid var(--line);
             border-radius: 4px;
+            color: var(--text);
             font-size: 13.5px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            user-select: none;
+            cursor: pointer;
             transition: all 0.3s;
         }
 
-        .custom-select-box:hover {
+        .custom-select-box:hover, .custom-select-box.open {
             border-color: var(--gold-light);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+        }
+
+        .custom-select-box::after {
+            content: '▼';
+            font-size: 9px;
+            color: var(--gold);
+            transition: transform 0.3s ease;
+        }
+
+        .custom-select-box.open::after {
+            transform: rotate(180deg);
         }
 
         .custom-select-dropdown {
-            display: none;
             position: absolute;
-            left: 0;
-            right: 0;
             top: calc(100% + 4px);
-            background: #121215;
+            left: 0;
+            width: 100%;
+            background: var(--panel);
             border: 1px solid var(--gold);
             border-radius: 4px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.9);
+            display: none;
             z-index: 999;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.95);
             overflow: hidden;
+            animation: fadeInDropdown 0.2s ease-out forwards;
         }
 
-        .custom-select-wrap.open .custom-select-dropdown {
+        @keyframes fadeInDropdown {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .custom-select-dropdown.active {
             display: block;
         }
 
         .custom-select-option {
             padding: 10px 14px;
-            font-size: 13.5px;
+            font-size: 13px;
             color: var(--text);
-            transition: background 0.2s;
+            border-bottom: 1px solid var(--line-strong);
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .custom-select-option:last-child {
+            border-bottom: none;
         }
 
         .custom-select-option:hover {
@@ -423,9 +518,6 @@
             color: var(--gold-light);
         }
 
-        /* ========================================= */
-        /* ШКАЛЫ РЕПУТАЦИИ                            */
-        /* ========================================= */
         .reputation-stack {
             display: flex;
             flex-direction: column;
@@ -505,34 +597,743 @@
         .fill-yellow { background: linear-gradient(90deg, #d4af37, #fbe8a6); box-shadow: 0 0 10px rgba(212, 175, 55, 0.4); }
         .fill-green { background: linear-gradient(90deg, #27ae60, #2ecc71); box-shadow: 0 0 10px rgba(46, 204, 113, 0.4); }
 
-        /* ========================================= */
-        /* МОДАЛЬНОЕ ОКНО                            */
-        /* ========================================= */
-        .modal-overlay {
+        /* ========================================================= */
+        /* ШИРОКАЯ ШКАТУЛКА ГАЛЕРЕИ: МУРАКАА / ДИПТИХ                 */
+        /* ========================================================= */
+        .gallery-drawer-tab {
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(6px);
-            display: none;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            z-index: 90;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 18px 10px;
+            background: linear-gradient(180deg, #2b2111, #121114);
+            color: var(--gold-light);
+            border: 1px solid var(--line-strong);
+            border-right: none;
+            border-radius: 10px 0 0 10px;
+            font-size: 11px;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            box-shadow: -8px 0 28px rgba(0, 0, 0, 0.72);
+            transition: right 0.36s cubic-bezier(0.22, 1, 0.36, 1), padding-right 0.25s ease, border-color 0.25s ease, background 0.25s ease, opacity 0.25s ease;
+        }
+        .gallery-drawer-tab:hover:not(:disabled) {
+            padding-right: 16px;
+            border-color: var(--gold-light);
+            background: linear-gradient(180deg, #3a2c15, #171519);
+        }
+        .gallery-drawer-tab:disabled {
+            opacity: 0.45;
+        }
+        .gallery-drawer-count {
+            writing-mode: horizontal-tb;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            background: rgba(212, 175, 55, 0.18);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--gold-light);
+        }
+        .gallery-drawer-tab.is-open {
+            right: min(900px, 84vw);
+        }
+
+        .gallery-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 120;
+            background: rgba(0, 0, 0, 0.68);
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .gallery-backdrop.visible {
+            opacity: 1;
+        }
+
+        .gallery-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: min(900px, 84vw);
+            height: 100vh;
+            height: 100dvh;
+            z-index: 130;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            overscroll-behavior: contain;
+            background:
+                radial-gradient(ellipse 80% 45% at 32% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 65%),
+                linear-gradient(160deg, rgba(22, 19, 17, 0.99), rgba(9, 9, 11, 0.995));
+            border-left: 2px solid var(--gold);
+            box-shadow: -28px 0 80px rgba(0, 0, 0, 0.94);
+            transform: translateX(100%);
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .gallery-drawer.open {
+            transform: translateX(0);
+        }
+
+        .gallery-drawer-header {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 20px 28px 16px;
+            border-bottom: 1px solid var(--line);
+            background: rgba(12, 11, 13, 0.85);
+        }
+        .gallery-kicker {
+            display: block;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 9.5px;
+            margin-bottom: 4px;
+        }
+        .gallery-drawer-title {
+            margin: 0;
+            color: var(--gold-light);
+            font-size: 21px;
+            font-weight: normal;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .gallery-drawer-close {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            border-radius: 5px;
+            background: var(--panel-dark);
+            border: 1px solid var(--line-strong);
+            color: var(--gold-light);
+            font-size: 22px;
+            line-height: 1;
+            transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+        }
+        .gallery-drawer-close:hover {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.16);
+            transform: rotate(90deg);
+        }
+
+        .gallery-drawer-body {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+            touch-action: pan-y;
+            padding: 24px 28px 40px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .muraqqa-diptych {
+            display: grid;
+            grid-template-columns: minmax(0, 1.18fr) minmax(240px, 0.82fr);
+            gap: 26px;
+            align-items: start;
+        }
+
+        .muraqqa-arch-frame {
+            position: relative;
+            padding: 12px;
+            border-radius: 170px 170px 8px 8px;
+            background: linear-gradient(160deg, rgba(251, 232, 166, 0.48), rgba(212, 175, 55, 0.14) 48%, rgba(140, 106, 8, 0.52));
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.82), 0 0 36px rgba(212, 175, 55, 0.12);
+        }
+        .muraqqa-arch-inner {
+            position: relative;
+            padding: 10px;
+            border-radius: 160px 160px 4px 4px;
+            background: #08080a;
+            border: 1px solid rgba(251, 232, 166, 0.32);
+            overflow: hidden;
+        }
+        .muraqqa-media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            min-height: 360px;
+            max-height: 68vh;
+            display: flex;
             align-items: center;
             justify-content: center;
-            z-index: 9999;
-            padding: 15px;
+            overflow: hidden;
+            border-radius: 150px 150px 2px 2px;
+            background: #050507;
+        }
+        .muraqqa-media img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
+            object-fit: cover;
+            object-position: 50% 18%;
+            cursor: zoom-in;
+            transition: transform 0.4s ease, object-position 0.25s ease;
+        }
+        .muraqqa-media.is-landscape img {
+            object-position: center center;
+        }
+        .muraqqa-media img.has-custom-pos,
+        .muraqqa-media.is-landscape img.has-custom-pos {
+            object-position: var(--focus-x, 50%) var(--focus-y, 18%) !important;
+        }
+        .muraqqa-media:hover img {
+            transform: scale(1.03);
+        }
+        .muraqqa-zoom-btn {
+            position: absolute;
+            right: 14px;
+            bottom: 14px;
+            z-index: 3;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(11, 11, 13, 0.86);
+            border: 1px solid var(--line-strong);
+            color: var(--gold-light);
+            font-size: 10px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+        .muraqqa-zoom-btn:hover {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.22);
         }
 
-        .modal-card {
-            background: linear-gradient(145deg, rgba(22, 22, 25, 0.98), rgba(14, 14, 16, 0.99));
+        .muraqqa-side {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .muraqqa-folio {
+            padding: 20px;
+            border-radius: 6px;
+            background: linear-gradient(165deg, rgba(24, 21, 18, 0.94), rgba(12, 12, 14, 0.97));
+            border: 1px solid var(--line-strong);
+            border-top: 2px solid var(--gold);
+            box-shadow: inset 0 0 26px rgba(212, 175, 55, 0.05);
+        }
+        .muraqqa-folio-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+            border-bottom: 1px dashed rgba(212, 175, 55, 0.3);
+        }
+        .muraqqa-roman {
+            color: var(--gold-light);
+            font-size: 11px;
+            letter-spacing: 2.4px;
+            text-transform: uppercase;
+        }
+        .muraqqa-arrows {
+            display: flex;
+            gap: 6px;
+        }
+        .muraqqa-arrow {
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            background: rgba(14, 14, 16, 0.92);
+            border: 1px solid var(--line);
+            color: var(--gold-light);
+            font-size: 14px;
+            line-height: 1;
+        }
+        .muraqqa-arrow:hover:not(:disabled) {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.18);
+        }
+        .muraqqa-arrow:disabled {
+            opacity: 0.25;
+        }
+        .muraqqa-caption {
+            margin: 0;
+            color: var(--text);
+            font-size: 13.5px;
+            line-height: 1.72;
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
+        .muraqqa-caption.is-empty {
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        /* Панель выбора позиции фото внутри рамки */
+        .muraqqa-frame-pos-controls {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 5px;
+            background: rgba(14, 14, 16, 0.85);
+            border: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .muraqqa-pos-title {
+            font-size: 10px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--gold-soft);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .muraqqa-pos-presets {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .muraqqa-pos-btn {
+            flex: 1;
+            min-width: 52px;
+            padding: 5px 6px;
+            font-size: 9.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            background: var(--panel-dark);
+            border: 1px solid var(--line);
+            border-radius: 3px;
+            color: var(--muted);
+            transition: 0.2s ease;
+        }
+        .muraqqa-pos-btn:hover {
+            border-color: var(--gold-light);
+            color: var(--gold-light);
+        }
+        .muraqqa-pos-sliders {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .muraqqa-pos-slider-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 10px;
+            color: var(--muted);
+        }
+        .muraqqa-pos-slider-wrap input[type="range"] {
+            width: 100%;
+            accent-color: var(--gold);
+            margin: 0;
+        }
+
+        .muraqqa-edit-caption-btn {
+            width: 100%;
+            margin-top: 12px;
+            padding: 7px 10px;
+            border-radius: 3px;
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid var(--line);
+            color: var(--gold-light);
+            font-size: 10px;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        .muraqqa-edit-caption-btn:hover {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.18);
+        }
+        .muraqqa-caption-editor {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .muraqqa-caption-textarea {
+            width: 100%;
+            min-height: 76px;
+            padding: 9px 11px;
+            background: var(--panel-dark);
+            border: 1px solid var(--line-strong);
+            border-radius: 4px;
+            color: var(--text);
+            font-size: 13px;
+            line-height: 1.55;
+            resize: vertical;
+            outline: none;
+        }
+        .muraqqa-caption-textarea:focus {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.22);
+        }
+        .muraqqa-caption-editor-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .muraqqa-caption-save {
+            flex: 1.3;
+            padding: 7px 10px;
+            border-radius: 3px;
+            background: linear-gradient(90deg, #b89947, #d4af37, #b89947);
+            border: 1px solid var(--gold-light);
+            color: #121008;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+        }
+        .muraqqa-caption-save:hover:not(:disabled) {
+            background: linear-gradient(90deg, #d4af37, #fbe8a6, #d4af37);
+        }
+        .muraqqa-caption-cancel {
+            flex: 1;
+            padding: 7px 10px;
+            border-radius: 3px;
+            background: var(--panel-dark);
+            border: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+        }
+        .muraqqa-caption-cancel:hover:not(:disabled) {
+            border-color: var(--gold-soft);
+            color: var(--gold-light);
+        }
+
+        .muraqqa-owner-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .muraqqa-order-btn {
+            flex: 1;
+            padding: 7px 8px;
+            border-radius: 3px;
+            background: rgba(212, 175, 55, 0.09);
+            border: 1px solid var(--line);
+            color: var(--gold-light);
+            font-size: 10px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+        .muraqqa-order-btn:hover:not(:disabled) {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.2);
+        }
+        .muraqqa-order-btn:disabled {
+            opacity: 0.3;
+        }
+
+        .muraqqa-stack-label {
+            color: var(--gold-soft);
+            font-size: 10px;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .muraqqa-stack {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            max-height: 320px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+        .muraqqa-thumb {
+            position: relative;
+            aspect-ratio: 3 / 4;
+            padding: 3px;
+            border-radius: 4px;
+            background: rgba(13, 13, 15, 0.95);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            overflow: hidden;
+            opacity: 0.62;
+            transition: opacity 0.22s ease, border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .muraqqa-thumb:hover,
+        .muraqqa-thumb.active {
+            opacity: 1;
+            border-color: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 0 14px rgba(212, 175, 55, 0.34);
+        }
+        .muraqqa-thumb.is-dragging {
+            opacity: 0.35;
+        }
+        .muraqqa-thumb.drag-over {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 16px rgba(251, 232, 166, 0.65);
+            transform: scale(1.04);
+        }
+        .muraqqa-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 18%;
+            border-radius: 2px;
+            display: block;
+        }
+
+        .gallery-empty {
+            padding: 52px 20px;
+            text-align: center;
+            color: var(--muted);
+            border: 1px dashed var(--line);
+            border-radius: 6px;
+            background: rgba(10, 10, 12, 0.5);
+            font-size: 13px;
+            font-style: italic;
+        }
+
+        .gallery-delete {
+            width: 100%;
+            margin-top: 10px;
+            padding: 8px 10px;
+            border-radius: 3px;
+            color: #d7a29a;
+            background: rgba(70, 20, 20, 0.28);
+            border: 1px solid rgba(180, 90, 80, 0.35);
+            font-size: 10px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+        .gallery-delete:hover {
+            border-color: #c77b70;
+            background: rgba(120, 35, 30, 0.35);
+        }
+
+        .gallery-login-panel,
+        .gallery-editor-panel {
+            margin-top: 22px;
+            padding: 18px 20px;
+            background: rgba(10, 10, 12, 0.82);
             border: 1px solid var(--line);
             border-top: 2px solid var(--gold);
-            border-bottom: 2px solid var(--gold);
             border-radius: 6px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
-            max-width: 480px;
+            text-align: center;
+            max-width: 560px;
             width: 100%;
-            padding: 28px 24px;
-            position: relative;
+            align-self: center;
+        }
+        .gallery-panel-title {
+            color: var(--gold-light);
+            font-size: 13px;
+            font-weight: normal;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            margin: 0 0 12px;
+        }
+        .gallery-field {
+            display: block;
+            width: 100%;
+            margin: 8px 0;
+            padding: 10px 12px;
+            color: var(--text);
+            background: var(--panel-dark);
+            border: 1px solid var(--line);
+            border-radius: 3px;
+            outline: none;
+            font-size: 12.5px;
+        }
+        .gallery-field:focus {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
         }
 
+        .gallery-file-picker {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            width: 100%;
+            margin: 8px 0;
+            padding: 7px 9px 7px 12px;
+            background: var(--panel-dark);
+            border: 1px dashed var(--line-strong);
+            border-radius: 4px;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+        .gallery-file-picker:hover {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.08);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.16);
+        }
+        .gallery-file-input {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 2;
+        }
+        .gallery-file-picker-name {
+            color: var(--muted);
+            font-size: 11.5px;
+            text-align: left;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            flex: 1;
+        }
+        .gallery-file-picker-name.has-files {
+            color: var(--gold-light);
+        }
+        .gallery-file-picker-btn {
+            flex-shrink: 0;
+            padding: 7px 12px;
+            background: linear-gradient(145deg, #262014, #141214);
+            border: 1px solid var(--gold-soft);
+            border-radius: 3px;
+            color: var(--gold-light);
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            pointer-events: none;
+        }
+
+        .gallery-action {
+            width: 100%;
+            margin-top: 6px;
+            padding: 10px 14px;
+            background: linear-gradient(145deg, #211b10, #111012);
+            border: 1px solid var(--line-strong);
+            border-radius: 4px;
+            color: var(--gold-light);
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: 0.25s ease;
+        }
+        .gallery-action:hover:not(:disabled) {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.16);
+        }
+
+        .gallery-hint,
+        .gallery-status {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.55;
+            text-align: center;
+            margin: 8px 0 0;
+        }
+        .gallery-status.error { color: #e18b82; }
+        .gallery-status.success { color: #9bc99b; }
+
+        .gallery-drawer-footer {
+            margin-top: auto;
+            padding-top: 22px;
+        }
+        .gallery-drawer-footer-inner {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            padding-top: 12px;
+            border-top: 1px dashed rgba(212, 175, 55, 0.2);
+        }
+        .gallery-owner-trigger {
+            background: none;
+            border: none;
+            padding: 4px 6px;
+            color: var(--muted);
+            font-size: 10.5px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: rgba(212, 175, 55, 0.35);
+        }
+        .gallery-owner-trigger:hover {
+            color: var(--gold-light);
+            text-decoration-color: var(--gold);
+        }
+
+        .gallery-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 12px;
+            padding: 45px 20px 25px;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(7px);
+        }
+        .gallery-lightbox[hidden],
+        .gallery-backdrop[hidden],
+        .gallery-login-panel[hidden],
+        .gallery-editor-panel[hidden],
+        .gallery-drawer-footer-inner [hidden] {
+            display: none !important;
+        }
+        .gallery-lightbox img {
+            display: block;
+            max-width: min(92vw, 1020px);
+            max-height: 80vh;
+            object-fit: contain;
+            border: 1px solid var(--gold);
+            box-shadow: 0 0 35px rgba(0, 0, 0, 0.85);
+        }
+        .gallery-lightbox-caption {
+            color: var(--gold-light);
+            font-size: 13.5px;
+            text-align: center;
+            max-width: 90%;
+        }
+        .gallery-lightbox-close {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            width: 42px;
+            height: 42px;
+            color: var(--gold-light);
+            background: rgba(15, 15, 15, 0.8);
+            border: 1px solid var(--line);
+            font-size: 27px;
+            line-height: 1;
+        }
+
+        /* ========================================= */
+        /* МОДАЛЬНЫЕ ОКНА                            */
+        /* ========================================= */
+        .modal-overlay { 
+            position: fixed; 
+            top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0, 0, 0, 0.8); 
+            backdrop-filter: blur(6px); 
+            display: none; 
+            align-items: center; 
+            justify-content: center; 
+            z-index: 9999; 
+            padding: 15px; 
+        }
+        
+        .modal-card { 
+            background: linear-gradient(145deg, rgba(22, 22, 25, 0.98), rgba(14, 14, 16, 0.99)); 
+            border: 1px solid var(--line); 
+            border-top: 2px solid var(--gold); 
+            border-bottom: 2px solid var(--gold); 
+            border-radius: 6px; 
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9); 
+            max-width: 480px; 
+            width: 100%; 
+            padding: 28px 24px; 
+            position: relative; 
+        }
+        
         .treasury-modal-card {
             max-width: 1000px;
             width: 96%;
@@ -541,32 +1342,31 @@
         .modal-header { margin-bottom: 18px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
         .modal-title { color: var(--gold-light); font-size: 18px; margin: 0 0 6px 0; text-transform: uppercase; letter-spacing: 1.5px; font-weight: normal; }
         .modal-desc { color: var(--muted); font-size: 12.5px; margin: 0; font-style: italic; }
-
+        
         .modal-form-group { margin-bottom: 14px; display: flex; flex-direction: column; gap: 6px; }
         .modal-label { color: var(--gold-soft); font-size: 11.5px; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; }
-
-        .modal-input, .modal-textarea {
-            width: 100%;
-            padding: 11px 14px;
-            background: var(--panel-dark);
-            border: 1px solid var(--line);
-            border-radius: 4px;
-            color: var(--text);
-            font-size: 13.5px;
-            outline: none;
-            transition: all 0.3s;
+        
+        .modal-input, .modal-textarea, .modal-select { 
+            width: 100%; 
+            padding: 11px 14px; 
+            background: var(--panel-dark); 
+            border: 1px solid var(--line); 
+            border-radius: 4px; 
+            color: var(--text); 
+            font-size: 13.5px; 
+            outline: none; 
+            transition: all 0.3s; 
         }
-
+        
         .modal-textarea { resize: vertical; min-height: 90px; }
-
-        .modal-input:focus, .modal-textarea:focus {
-            border-color: var(--gold-light);
-            box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+        
+        .modal-input:focus, .modal-textarea:focus, .modal-select:focus { 
+            border-color: var(--gold-light); 
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.3); 
         }
-
+        
         .modal-actions { display: flex; gap: 12px; margin-top: 20px; }
-
-        /* УЛУЧШЕННАЯ ИНТЕРАКТИВНАЯ КНОПКА ОТПРАВКИ В МОДАЛЬНОМ ОКНЕ */
+        
         .modal-submit-btn { 
             flex: 2; 
             padding: 12px; 
@@ -609,7 +1409,7 @@
             color: var(--gold-light);
             background: rgba(212, 175, 55, 0.1);
         }
-
+        
         .modal-status { margin-top: 10px; font-size: 12.5px; text-align: center; display: none; }
 
         .treasury-list {
@@ -664,6 +1464,16 @@
         }
 
         @media (max-width: 900px) {
+            /* На мобильных устройствах галерея открывается без затемнения страницы */
+            .gallery-backdrop {
+                background: transparent;
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+            }
+            .gallery-drawer {
+                box-shadow: none;
+            }
+
             .sheet-grid { grid-template-columns: 100%; }
             .sheet-sidebar { border-right: none; border-bottom: 1px solid var(--line); padding: 20px 15px; }
             .avatar-frame { max-width: 180px; }
@@ -672,6 +1482,54 @@
             .tab-btn { font-size: 11px; padding: 9px 6px; min-width: 45%; flex-grow: 1; }
             .tab-content { padding: 16px 14px; font-size: 13.5px; }
             p { text-align: left; }
+
+            .gallery-drawer-tab {
+                position: static;
+                top: auto;
+                right: auto;
+                bottom: auto;
+                transform: none;
+                writing-mode: horizontal-tb;
+                width: 100%;
+                margin-top: 10px;
+                padding: 12px 14px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                background: var(--panel-dark);
+                border: 1px solid var(--line);
+                border-radius: 4px;
+                font-size: 12px;
+                font-weight: bold;
+                letter-spacing: 1.2px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            }
+            .gallery-drawer-tab:hover:not(:disabled) {
+                padding-right: 14px;
+                border-color: var(--gold);
+                background: rgba(212, 175, 55, 0.15);
+                box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+                transform: translateY(-2px);
+            }
+            .gallery-drawer-tab.is-open {
+                right: auto;
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .gallery-drawer,
+            .gallery-drawer.open {
+                width: 100vw;
+                height: 100vh;
+                height: 100dvh;
+            }
+            .gallery-drawer-body {
+                padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+            }
+            .muraqqa-diptych {
+                grid-template-columns: 100%;
+            }
         }
 
         @media (max-width: 480px) {
@@ -702,7 +1560,6 @@
 </head>
 <body>
 
-    <!-- ШАПКА САЙТА -->
     <header class="site-header">
         <nav class="site-nav">
             <img src="logo.png" alt="Логотип" class="nav-logo">
@@ -722,9 +1579,26 @@
     </header>
 
 <div class="sheet-wrapper">
-    <div class="back-nav-container">
+    <div class="top-nav-bar">
         <a href="ankets.html" class="back-btn">← К списку анкет</a>
+
+        <div class="music-player-wrap">
+            <button type="button" class="music-toggle-btn" id="musicToggleBtn" onclick="toggleMusic()" title="Воспроизвести / Пауза">▶</button>
+            <div class="music-info-area">
+                <div class="music-meta">
+                    <div>
+                        <span id="musicSongName" style="color: var(--text); font-weight: bold;">Sophie Woodhouse - Sugar in the Raw</span>
+                    </div>
+                    <span class="music-time" id="musicTimeDisplay">0:00 / 0:00</span>
+                </div>
+                <div class="music-progress-bar" id="musicProgressBar" onclick="seekAudio(event)" title="Перемотать">
+                    <div class="music-progress-fill" id="musicProgressFill"></div>
+                </div>
+            </div>
+        </div>
     </div>
+
+    <audio id="charAudio" src="songs/mesytara.mp3" loop></audio>
 
     <div class="sheet-container">
         <div class="sheet-grid">
@@ -744,10 +1618,12 @@
                         <span class="info-label">Возраст:</span>
                         <span class="info-value">11 лет</span>
                     </div>
+
                     <div class="info-row">
                         <span class="info-label">Племя:</span>
                         <span class="info-value">Баят</span>
                     </div>
+
                     <div class="info-row">
                         <span class="info-label">Внешность:</span>
                         <span class="info-value">Дева Кассель</span>
@@ -777,21 +1653,26 @@
 
                 <div id="personality" class="tab-content">
                     <p>Аяна – живая, энергичная и чрезвычайно любопытная девочка, в которой, кажется, никогда не заканчивается запас идей. Ей трудно долго оставаться без дела: она постоянно что-нибудь придумывает, пробует, исследует и превращает в игру. Аяна очень творческая и легко загорается новыми увлечениями, причем каждое новое занятие на какое-то время становится для нее почти самым важным на свете. Однако ее интересы так же быстро меняются, как и появляются. Она способна с огромным воодушевлением взяться за одно дело, а вскоре уже полностью погрузиться в другое. Ее воображение работает быстрее, чем она успевает воплощать собственные задумки.</p>
-
                     <p>Она необыкновенно разговорчива и любит быть в центре происходящего. Аяна не просто говорит много – ей постоянно нужно обмениваться впечатлениями, задавать вопросы, делиться услышанным и получать реакцию на собственные идеи. Она легко заводит разговор и может совершенно непринужденно перескочить с одной темы на другую, увлекая собеседника за собой. Молчание быстро начинает ее тяготить, а скука для нее почти невыносима. При этом Аяна обладает очень цепким вниманием к окружающим. Она замечает гораздо больше, чем можно ожидать от нее по возрасту: кто с кем поссорился, кто чего хочет, кто что не договорил и почему один человек вдруг изменил свое отношение к другому. Ей нравится собирать разрозненные сведения и складывать их в единую картину. Она любопытна до чужих разговоров и секретов, поэтому вполне способна подслушать, подсмотреть или ненавязчиво расспросить кого-нибудь, а затем сохранить услышанное в памяти. Чужие тайны и сплетни для нее – почти отдельный вид развлечения. Эта наблюдательность постепенно породила в ней хитрость и социальную изобретательность. Аяна довольно рано поняла, что людей можно убеждать не только просьбами, но и правильно подобранными словами, моментом и настроением. Она умеет прикинуться совершенно непричастной, если это помогает избежать неприятностей, сделать вид, будто случайно узнала нужную информацию, или подобрать к разным людям совершенно разные подходы. Ей нравится проверять собственное влияние на окружающих: что произойдет, если сказать одно, промолчать о другом или слегка подтолкнуть человека в нужную сторону. Однако эта хитрость пока остается скорее игрой и способом добиться желаемого, чем сознательным стремлением причинить кому-либо вред.</p>
-
                     <p>У Аяны достаточно озорной и проказливой натуры. Она любит испытывать границы дозволенного, устраивать маленькие проделки и наблюдать за последствиями. Ее особенно забавляет момент, когда окружающие пытаются понять, что именно она натворила. При этом она может быть совершенно невозмутимой и с самым невинным видом утверждать, что ничего особенного не произошло. Иногда Аяна способна зайти дальше, чем собиралась, просто потому, что в процессе ей становится слишком интересно. Ее слабая сторона – импульсивность и непостоянство. Любопытство нередко заставляет ее лезть туда, куда не следует, а желание попробовать все сразу мешает доводить начатое до конца. Она легко отвлекается, может перебить человека, вмешаться в разговор или принять решение прежде, чем подумает о последствиях. Ей свойственна определенная самоуверенность. Аяна не всегда замечает границу между находчивостью и нахальством и может искренне не понимать, почему окружающие не разделяют ее восторга от очередной идеи. Она также бывает назойливой и не слишком деликатной. Если ее заинтересовал человек или какая-то история, она способна задавать слишком много вопросов, лезть в чужие дела и продолжать расспросы даже тогда, когда собеседнику уже явно хочется сменить тему. Ее любопытство иногда оказывается сильнее чувства такта. Аяна любит внимание и может намеренно добиваться его, особенно если чувствует, что ее перестали замечать.</p>
-
                     <p>При всей своей непосредственности она довольно самолюбива. Ей нравится считать себя умной, интересной, красивой и особенно находчивой, и она может болезненно реагировать, если кто-то высмеивает ее всерьез или заставляет почувствовать себя глупой. Впрочем, долго оставаться в плохом настроении ей обычно трудно: новая идея или очередная возможность повеселиться быстро возвращает ее к привычной живости.</p>
-
                     <p>В целом Аяна – озорная, любопытная, творческая и очень социально наблюдательная девочка, которая любит людей не меньше, чем любит узнавать о них что-нибудь интересное. Она может быть хитрой, навязчивой, болтливой, самоуверенной и порой совершенно невыносимой, но в ее характере нет холодной злонамеренности. Ей нравится сама игра – слова, секреты, маленькие интриги, чужие реакции и возможность придумать что-нибудь неожиданное. Ее ум скорее быстрый и изворотливый, чем усидчивый, а природная любознательность постепенно может превратиться в очень хорошее понимание людей, их слабостей и способов на них воздействовать, не лишив ее при этом легкости, юмора и любви к шалостям.</p>
                 </div>
 
                 <div id="additional" class="tab-content">
+                    <p><strong>Отношения с членами семьи:</strong></p>
+                    <p><span class="family-key">Шейх Аббас Баят</span> – Отец — Великий Векиль и глава дома Баят, занятый делами государства. Аяна любит его и немного робеет перед ним, а потому особенно старается блеснуть перед отцом умом и находчивостью, когда он наконец обращает на неё внимание.</p>
+                    <p><span class="family-key">Мави-Лале Ханум</span> – Мать — её тихая гавань и первый слушатель всех её историй. Аяна любит мать и знает, что та простит ей любую шалость, но иногда пользуется её мягкостью, чтобы выпросить лишнюю минуту для игр или скрыть очередную проказу.</p>
+                    <p><span class="family-key">Алекбер Амир-эфенди</span> – Старший брат, который любит её и снисходительно смотрит на её затеи. Аяна знает, что Алекбер не выдаст её ночных побегов к Фарангис и не станет читать нотации, — и платит ему доверием, а иногда бесцеремонно втягивает в свои шалости.</p>
+                    <p><span class="family-key">Салтанат Ханум</span> – Старшая сестра, властная и гордая, которая то одёргивает Аяну, то снисходительно опекает. Аяна побаивается её гнева и старается не попадаться ей под горячую руку, но втайне восхищается её блеском и уверенностью.</p>
+                    <p><span class="family-key">Физули-Орхан</span> – Старший брат, который, несмотря на свои подростковые колкости, нежен и снисходителен к младшим сёстрам. Аяна знает это и без зазрения совести пользуется его мягкостью, втягивая брата в свои затеи.</p>
+                    <p><span class="family-key">Рукие Ханум</span> – Младшая сестра, которая тянется за Аяной и немного ревнует, когда та уходит играть с Фарангис. Аяна любит быть для неё главной и старшей, но иногда ей становится скучно с тихой сестрой, и тогда она убегает к подругам.</p>
+                    <p><span class="family-key">Фарангис Ханум</span> – Единокровная сестра и самая близкая подруга, сестра по духу. Они вместе сбегают из покоев своих матерей, чтобы ночевать друг у друга, шептаться о чудесах и рассказывать истории; Аяна тянет Фарангис за собой, а Фарангис смягчает её порывы — и вместе они чувствуют себя храбрее, чем по отдельности.</p>
+                    <p><span class="family-key">Мохаммед Аббас</span> – Единокровный брат, сын законной жены. Он кажется ей слишком серьёзным и правильным, а она ему — шумной и неугомонной; но Мохаммед Аббас любит её живость и иногда позволяет себе участвовать в её затеях, хотя потом стыдится беспорядка в одежде.</p>
+                    <p><span class="family-key">Махд-и Улья Бика Рухангиз</span> – Родная тётя, сестра отца, первая жена покойного Шаха Мохаммеда II и умная правительница гарема. Аяна смотрит на неё с почтительным любопытством: тётя знает все тайны дворца и умеет держать их при себе, и девочке очень хочется узнать, о чём та думает.</p>
                     <p>Родилась в конце мая 1634 года</p>
                 </div>
 
-                <!-- Репутация -->
                 <div id="reputation" class="tab-content">
                     <div class="reputation-stack" id="reputationStackContainer">
                         <div style="text-align: center; color: var(--muted); padding: 20px;">Загрузка данных...</div>
@@ -803,7 +1684,85 @@
     </div>
 </div>
 
-<!-- МОДАЛЬНОЕ ОКНО -->
+<!-- ========================================================= -->
+<!-- ШИРОКАЯ ШКАТУЛКА ГАЛЕРЕИ: МУРАКАА / ДИПТИХ                 -->
+<!-- ========================================================= -->
+<button type="button" class="gallery-drawer-tab" id="galleryDrawerTab" aria-expanded="false" aria-controls="galleryDrawer">
+    <span>✦ Галерея</span>
+    <span class="gallery-drawer-count" id="galleryCountBadge">0</span>
+</button>
+
+<div class="gallery-backdrop" id="galleryBackdrop" hidden></div>
+
+<aside class="gallery-drawer" id="galleryDrawer" aria-hidden="true" aria-label="Галерея персонажа">
+    <div class="gallery-drawer-header">
+        <div>
+            <span class="gallery-kicker">✦ Портретный архив ✦</span>
+            <h2 class="gallery-drawer-title">Галерея</h2>
+        </div>
+        <button type="button" class="gallery-drawer-close" id="galleryDrawerClose" aria-label="Закрыть галерею">×</button>
+    </div>
+
+    <div class="gallery-drawer-body">
+        <div id="galleryShowcaseHost">
+            <div class="gallery-empty">Галерея открывает свои двери...</div>
+        </div>
+
+        <div class="gallery-login-panel" id="galleryLoginPanel" hidden>
+            <h3 class="gallery-panel-title">Доступ владельца</h3>
+            <input
+                type="password"
+                class="gallery-field"
+                id="galleryPassword"
+                placeholder="Индивидуальный пароль персонажа"
+                autocomplete="current-password"
+            >
+            <button type="button" class="gallery-action" id="galleryEnterButton">
+                Открыть управление
+            </button>
+            <p class="gallery-status" id="galleryLoginStatus" aria-live="polite"></p>
+        </div>
+
+        <div class="gallery-editor-panel" id="galleryEditorPanel" hidden>
+            <h3 class="gallery-panel-title">Управление фотографиями</h3>
+            <label class="gallery-file-picker" for="galleryFiles">
+                <input
+                    type="file"
+                    class="gallery-file-input"
+                    id="galleryFiles"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                    multiple
+                >
+                <span class="gallery-file-picker-name" id="galleryFilesLabel">Файлы не выбраны</span>
+                <span class="gallery-file-picker-btn">Выбрать файлы</span>
+            </label>
+            <input
+                type="text"
+                class="gallery-field"
+                id="galleryCaption"
+                maxlength="150"
+                placeholder="Общая подпись к выбранным фото (необязательно)"
+            >
+            <button type="button" class="gallery-action" id="galleryUploadButton">
+                ↑ Загрузить фотографии
+            </button>
+            <p class="gallery-hint">JPEG, PNG, WEBP или GIF. До 15 МБ на файл. Публикация сразу. Перетаскивайте миниатюры в «Все образы», чтобы менять порядок.</p>
+            <p class="gallery-status" id="galleryUploadStatus" aria-live="polite"></p>
+        </div>
+
+        <div class="gallery-drawer-footer">
+            <div class="gallery-drawer-footer-inner">
+                <button type="button" class="gallery-owner-trigger" id="galleryLoginButton">
+                    ⚿ управление галереей
+                </button>
+                <button type="button" class="gallery-owner-trigger" id="galleryLogoutButton" hidden>
+                    выйти из редактора
+                </button>
+            </div>
+        </div>
+    </div>
+</aside>
+
 <div class="modal-overlay" id="infoModal">
     <div class="modal-card treasury-modal-card">
         <div class="modal-header">
@@ -817,20 +1776,17 @@
                 <input type="text" id="senderName" class="modal-input" placeholder="Ваше имя..." required autocomplete="off">
             </div>
 
-            <!-- КАСТОМНЫЙ СЕЛЕКТ РАЗДЕЛА ДОПОЛНЕНИЯ -->
             <div class="modal-form-group">
                 <label class="modal-label">Раздел дополнения:</label>
-                <div class="custom-select-wrap" id="infoCategoryWrap">
-                    <div class="custom-select-box" onclick="toggleCustomSelect('infoCategoryWrap')">
-                        <span id="infoCategoryVal" data-value="Биография">Биография</span>
-                        <span style="font-size:10px; color:var(--gold);">▼</span>
-                    </div>
-                    <div class="custom-select-dropdown">
-                        <div class="custom-select-option" onclick="selectCustomOption('infoCategoryWrap', 'Биография', 'Биография')">Биография</div>
-                        <div class="custom-select-option" onclick="selectCustomOption('infoCategoryWrap', 'Характер', 'Характер')">Характер</div>
-                        <div class="custom-select-option" onclick="selectCustomOption('infoCategoryWrap', 'Дополнительно', 'Дополнительно')">Дополнительно</div>
+                <div class="custom-select-wrapper" id="customSelectWrapper">
+                    <div class="custom-select-box" id="customSelectBox" onclick="toggleCustomSelect(event)">Биография</div>
+                    <div class="custom-select-dropdown" id="customSelectDropdown">
+                        <div class="custom-select-option" onclick="selectCustomOption('Биография')">Биография</div>
+                        <div class="custom-select-option" onclick="selectCustomOption('Характер')">Характер</div>
+                        <div class="custom-select-option" onclick="selectCustomOption('Дополнительно')">Дополнительно</div>
                     </div>
                 </div>
+                <input type="hidden" id="infoCategory" value="Биография">
             </div>
 
             <div class="modal-form-group">
@@ -848,7 +1804,6 @@
     </div>
 </div>
 
-<!-- СОКРОВИЩНИЦА -->
 <div class="modal-overlay" id="treasuryModal">
     <div class="modal-card treasury-modal-card">
         <div class="modal-header">
@@ -867,9 +1822,82 @@
 </div>
 
 <script>
-    // Эффект «пуньк» при клике
+    const CHARACTER_SONG = {
+        title: "Lamis Kan – Mesytara",
+        url: "songs/mesytara.mp3"
+    };
+
+    function formatTime(seconds) {
+        if (isNaN(seconds)) return "0:00";
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const audio = document.getElementById('charAudio');
+        const songNameSpan = document.getElementById('musicSongName');
+        const timeDisplay = document.getElementById('musicTimeDisplay');
+        const progressFill = document.getElementById('musicProgressFill');
+        const btn = document.getElementById('musicToggleBtn');
+
+        songNameSpan.textContent = CHARACTER_SONG.title;
+        audio.src = CHARACTER_SONG.url;
+
+        audio.addEventListener('timeupdate', () => {
+            if (audio.duration) {
+                const percent = (audio.currentTime / audio.duration) * 100;
+                progressFill.style.width = `${percent}%`;
+                timeDisplay.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
+            }
+        });
+
+        audio.addEventListener('loadedmetadata', () => {
+            timeDisplay.textContent = `0:00 / ${formatTime(audio.duration)}`;
+        });
+
+        audio.addEventListener('ended', () => {
+            btn.textContent = "▶";
+            btn.style.borderColor = "var(--gold-soft)";
+            progressFill.style.width = "0%";
+        });
+    });
+
+    function toggleMusic() {
+        const audio = document.getElementById('charAudio');
+        const btn = document.getElementById('musicToggleBtn');
+
+        if (audio.paused) {
+            audio.play().then(() => {
+                btn.textContent = "❚❚";
+                btn.style.borderColor = "var(--gold)";
+            }).catch(e => {
+                console.error("Ошибка воспроизведения аудио:", e);
+                alert("Не удалось воспроизвести песню.");
+            });
+        } else {
+            audio.pause();
+            btn.textContent = "▶";
+            btn.style.borderColor = "var(--gold-soft)";
+        }
+    }
+
+    function seekAudio(e) {
+        const audio = document.getElementById('charAudio');
+        const bar = document.getElementById('musicProgressBar');
+        if (!audio.duration) return;
+        const rect = bar.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const width = rect.width;
+        const percent = Math.max(0, Math.min(1, clickX / width));
+        audio.currentTime = percent * audio.duration;
+    }
+
     window.addEventListener('click', (e) => {
-        if (e.target.closest('a') || e.target.closest('.tab-btn') || e.target.closest('button') || e.target.closest('.custom-select-wrap')) return;
+        if (e.target.closest('a') || e.target.closest('.tab-btn') || e.target.closest('button') || e.target.closest('.custom-select-wrapper')) return;
+
+        document.getElementById('customSelectDropdown').classList.remove('active');
+        document.getElementById('customSelectBox').classList.remove('open');
 
         const echo = document.createElement('div');
         echo.className = 'click-echo';
@@ -878,6 +1906,21 @@
         document.body.appendChild(echo);
         setTimeout(() => { echo.remove(); }, 550);
     });
+
+    function toggleCustomSelect(e) {
+        e.stopPropagation();
+        const dropdown = document.getElementById('customSelectDropdown');
+        const box = document.getElementById('customSelectBox');
+        dropdown.classList.toggle('active');
+        box.classList.toggle('open');
+    }
+
+    function selectCustomOption(value) {
+        document.getElementById('customSelectBox').textContent = value;
+        document.getElementById('infoCategory').value = value;
+        document.getElementById('customSelectDropdown').classList.remove('active');
+        document.getElementById('customSelectBox').classList.remove('open');
+    }
 
     function openTab(evt, tabId) {
         const tabs = document.getElementsByClassName('tab-content');
@@ -892,28 +1935,6 @@
     function closeModal() { document.getElementById('infoModal').style.display = 'none'; }
     document.getElementById('infoModal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
 
-    // ЛОГИКА КАСТОМНЫХ СЕЛЕКТОВ
-    function toggleCustomSelect(wrapId) {
-        const wrap = document.getElementById(wrapId);
-        const isOpen = wrap.classList.contains('open');
-        document.querySelectorAll('.custom-select-wrap').forEach(w => w.classList.remove('open'));
-        if (!isOpen) wrap.classList.add('open');
-    }
-
-    function selectCustomOption(wrapId, val, text) {
-        const wrap = document.getElementById(wrapId);
-        const valueSpan = wrap.querySelector('.custom-select-box span:first-child');
-        valueSpan.textContent = text;
-        valueSpan.setAttribute('data-value', val);
-        wrap.classList.remove('open');
-    }
-
-    document.addEventListener('click', (e) => {
-        if (!e.target.closest('.custom-select-wrap')) {
-            document.querySelectorAll('.custom-select-wrap').forEach(w => w.classList.remove('open'));
-        }
-    });
-
     function openTreasuryModal() {
         document.getElementById('treasuryModal').style.display = 'flex';
         loadTreasuryItems();
@@ -922,17 +1943,13 @@
         document.getElementById('treasuryModal').style.display = 'none';
     }
     document.getElementById('treasuryModal').addEventListener('click', function(e) { if (e.target === this) closeTreasuryModal(); });
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') { closeModal(); closeTreasuryModal(); }
-    });
 
-    // --- ОТПРАВКА В ТАБЛИЦУ ---
     const SUBMIT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw1XRoA9bE8w8RBi9thUmm1JOZ3PQbpNhlKFJNtnjohcjqhwLGNl8KE9m-tyNlaDZBs/exec";
 
     function submitToSheet(e) {
         e.preventDefault();
         const sender = document.getElementById('senderName').value;
-        const category = document.getElementById('infoCategoryVal').getAttribute('data-value');
+        const category = document.getElementById('infoCategory').value;
         const text = document.getElementById('infoText').value;
         const statusBox = document.getElementById('modalStatus');
         const submitBtn = document.getElementById('submitBtn');
@@ -961,9 +1978,6 @@
             setTimeout(() => {
                 closeModal();
                 document.getElementById('infoForm').reset();
-                // Сбрасываем кастомный селект
-                document.getElementById('infoCategoryVal').textContent = "Биография";
-                document.getElementById('infoCategoryVal').setAttribute('data-value', "Биография");
                 submitBtn.disabled = false;
                 submitBtn.innerText = "Отправить";
             }, 1500);
@@ -976,29 +1990,21 @@
         });
     }
 
-    function escapeTreasuryHtml(value) {
-        return String(value == null ? "" : value)
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;")
-            .replace(/'/g, "&#39;");
-    }
-
     async function loadTreasuryItems() {
         const container = document.getElementById('treasuryListContainer');
-        const charNames = ["Аяна Баят", "Аяна"];
         container.innerHTML = `<div style="text-align: center; color: var(--muted); padding: 25px;">Извлечение свитков сокровищницы...</div>`;
 
         try {
+            const charNames = ["Аяна Баят", "Аяна"];
             const res = await fetch(`${SUBMIT_WEBHOOK_URL}?character=${encodeURIComponent(charNames[0])}&category=${encodeURIComponent("Сокровищница")}`);
             const data = await res.json();
 
             const items = data.items || data.data || [];
+
             const treasuryItems = items.filter(item => {
                 const itemChar = String(item.character || "").trim().toLowerCase();
                 const charMatch = charNames.some(name => itemChar === String(name).trim().toLowerCase());
-                const catMatch = String(item.category || "").trim().toLowerCase() === "сокровищница";
+                const catMatch = (item.category || "").trim().toLowerCase() === "сокровищница";
                 return charMatch && catMatch;
             });
 
@@ -1030,8 +2036,7 @@
                         if (obj.event && obj.event !== "—") metaLines.push(`Повод: ${obj.event}`);
                         if (obj.extra && obj.extra !== "—") metaLines.push(`Примечания: ${obj.extra}`);
                     }
-                } catch (e) {
-                }
+                } catch (e) {}
 
                 let qty = 1;
                 if (item.quantity && Number(item.quantity) > 1) {
@@ -1048,16 +2053,16 @@
 
                 let metaHtml = "";
                 if (dateOnly) {
-                    metaHtml += `<div>${escapeTreasuryHtml(dateOnly)}</div>`;
+                    metaHtml += `<div>${dateOnly}</div>`;
                 }
                 metaLines.forEach(line => {
-                    metaHtml += `<div>${escapeTreasuryHtml(line)}</div>`;
+                    metaHtml += `<div>${line}</div>`;
                 });
 
                 html += `
                     <div class="treasury-item">
                         <div class="treasury-item-body">
-                            <b>${escapeTreasuryHtml(itemTitle)}</b>
+                            <b>${itemTitle}</b>
                         </div>
                         <div class="treasury-item-meta">
                             ${metaHtml}
@@ -1073,17 +2078,8 @@
         }
     }
 
-    // --- ЛОГИКА ЗАГРУЗКИ РЕПУТАЦИИ ИЗ ТАБЛИЦЫ (СО ШКАЛАМИ) ---
-    const REP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzEBGZb1BIG5GkAvld2NIWgCPHMKdyHZGgPLkHLBAe4e-liIj3vdXKAT96B0WZBIsVDpw/exec";
-    const CURRENT_CHARACTER_NAME = "Аяна";
-
-    // Фиксированный порядок категорий репутации (без военной)
-    const CATEGORY_ORDER = [
-        "Светский престиж",
-        "Положение при дворе шаха",
-        "Расположение народа в остане",
-        "Религиозность и благотворительность"
-    ];
+    const REP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzEBGZb1BIG5GkAvld2NIWgCPHMKdyHZGgPLkHLBAe4e-liIj3vdXKAT96B0WZBIsVDpw/exec"; 
+    const CURRENT_CHARACTER_NAME = "Аяна"; 
 
     function getReputationLevel(points) {
         if (points <= 19) return { name: "Презрение", fillClass: "fill-red" };
@@ -1104,35 +2100,57 @@
 
             let totalPoints = 0;
             let count = 0;
+
+            const desiredOrder = [
+                "Светский престиж",
+                "Расположение персидского народа",
+                "Расположение тюркского народа",
+                "Военная репутация",
+                "Религиозность и благотворительность"
+            ];
+
             let categoriesHtml = "";
 
-            // Сортировка категорий по фиксированному порядку
-            const sortedEntries = Object.entries(repData).sort((a, b) => {
-                const ia = CATEGORY_ORDER.indexOf(a[0]);
-                const ib = CATEGORY_ORDER.indexOf(b[0]);
-                if (ia === -1 && ib === -1) return 0;
-                if (ia === -1) return 1;
-                if (ib === -1) return -1;
-                return ia - ib;
+            desiredOrder.forEach(category => {
+                if (repData.hasOwnProperty(category)) {
+                    const points = Number(repData[category]) || 0;
+                    totalPoints += points;
+                    count++;
+
+                    const lvlInfo = getReputationLevel(points);
+                    categoriesHtml += `
+                        <div class="rep-card">
+                            <div class="rep-card-top">
+                                <span class="rep-card-title">${category}</span>
+                                <span class="rep-card-value">${points} / 100 <span>(Уровень: ${lvlInfo.name})</span></span>
+                            </div>
+                            <div class="rep-bar-wrap">
+                                <div class="rep-bar-fill ${lvlInfo.fillClass}" style="width: ${Math.min(Math.max(points, 0), 100)}%;"></div>
+                            </div>
+                        </div>
+                    `;
+                }
             });
 
-            for (const [category, pointsRaw] of sortedEntries) {
-                const points = Number(pointsRaw) || 0;
-                totalPoints += points;
-                count++;
+            for (const [category, pointsRaw] of Object.entries(repData)) {
+                if (!desiredOrder.includes(category)) {
+                    const points = Number(pointsRaw) || 0;
+                    totalPoints += points;
+                    count++;
 
-                const lvlInfo = getReputationLevel(points);
-                categoriesHtml += `
-                    <div class="rep-card">
-                        <div class="rep-card-top">
-                            <span class="rep-card-title">${category}</span>
-                            <span class="rep-card-value">${points} / 100 <span>(Уровень: ${lvlInfo.name})</span></span>
+                    const lvlInfo = getReputationLevel(points);
+                    categoriesHtml += `
+                        <div class="rep-card">
+                            <div class="rep-card-top">
+                                <span class="rep-card-title">${category}</span>
+                                <span class="rep-card-value">${points} / 100 <span>(Уровень: ${lvlInfo.name})</span></span>
+                            </div>
+                            <div class="rep-bar-wrap">
+                                <div class="rep-bar-fill ${lvlInfo.fillClass}" style="width: ${Math.min(Math.max(points, 0), 100)}%;"></div>
+                            </div>
                         </div>
-                        <div class="rep-bar-wrap">
-                            <div class="rep-bar-fill ${lvlInfo.fillClass}" style="width: ${Math.min(Math.max(points, 0), 100)}%;"></div>
-                        </div>
-                    </div>
-                `;
+                    `;
+                }
             }
 
             if (count === 0) {
@@ -1163,6 +2181,44 @@
 
     document.addEventListener('DOMContentLoaded', loadReputation);
 </script>
-<script src="chat-widget.js"></script>
+
+<script>
+window.openGalleryDrawer = function () {
+    const drawer = document.getElementById('galleryDrawer');
+    const backdrop = document.getElementById('galleryBackdrop');
+    if (backdrop) {
+        backdrop.hidden = false;
+        backdrop.classList.add('open', 'is-open', 'visible');
+    }
+    if (drawer) {
+        drawer.hidden = false;
+        drawer.setAttribute('aria-hidden', 'false');
+        drawer.classList.add('open', 'is-open');
+    }
+    document.body.style.overflow = 'hidden';
+};
+
+window.closeGalleryDrawer = function () {
+    const drawer = document.getElementById('galleryDrawer');
+    const backdrop = document.getElementById('galleryBackdrop');
+    if (backdrop) {
+        backdrop.hidden = true;
+        backdrop.classList.remove('open', 'is-open', 'visible');
+    }
+    if (drawer) {
+        drawer.setAttribute('aria-hidden', 'true');
+        drawer.classList.remove('open', 'is-open');
+    }
+    document.body.style.overflow = '';
+};
+
+document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+        window.closeGalleryDrawer();
+    }
+});
+</script>
+
+<script type="module" src="gallery.js" data-character="ayana"></script>
 </body>
 </html>
