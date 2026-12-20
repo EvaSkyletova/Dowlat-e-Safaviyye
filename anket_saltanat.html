@@ -1,17 +1,16 @@
+Убрал из `anket_saltanat.html` блок с песней (плеер, `<audio>` и скрипт управления треком) и раздел «Отношения с членами семьи» внутри вкладки «Дополнительно», оставив внешность, предпочтения в одежде, галерею, сокровищницу и репутацию[cite: 8].
+
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Анкета: Салтанат</title>
-    
-    <!-- Иконка вкладки -->
+
     <link rel="icon" type="image/png" href="leo.png">
-    
+
     <style>
-        /* ========================================= */
-        /* ПОДКЛЮЧЕНИЕ ШРИФТА YIPES                  */
-        /* ========================================= */
         @font-face {
             font-family: 'Yipes';
             src: url('yipes-regular.otf') format('opentype');
@@ -34,8 +33,7 @@
             --panel-dark: rgba(14, 14, 16, 0.95);
         }
 
-        /* Золотая стрелочка для всего сайта */
-        body, *, a, button, .tab-btn, input, select, textarea, option, optgroup {
+        body, *, a, button, .tab-btn, input, select, textarea, option, optgroup, .custom-select-box, .custom-select-dropdown, .custom-select-option {
             cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2l18 10-8 3-4 7z' fill='%23d4af37' stroke='%238c6a08' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E"), auto !important;
         }
 
@@ -56,11 +54,14 @@
                 radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
                 linear-gradient(to bottom, #161618, #0b0b0d);
             overflow-x: hidden;
-            /* ИСПРАВЛЕНИЕ: убрали жесткий overflow-y: scroll, чтобы не было второго колесика */
             overflow-y: auto;
         }
 
-        /* Эффект «пуньк» при клике */
+        body:has(.gallery-drawer.open) {
+            overflow: hidden !important;
+            touch-action: none;
+        }
+
         .click-echo {
             position: fixed;
             width: 12px;
@@ -78,7 +79,6 @@
             100% { width: 80px; height: 80px; opacity: 0; box-shadow: 0 0 30px rgba(212, 175, 55, 0); }
         }
 
-        /* Тонкий золотой скроллбар */
         * {
             scrollbar-width: thin;
             scrollbar-color: var(--gold-dark) transparent;
@@ -88,7 +88,6 @@
         ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 
-        /* ЕДИНАЯ ШАПКА САЙТА */
         .site-header {
             display: flex;
             justify-content: center;
@@ -118,9 +117,7 @@
             transition: transform 0.3s ease;
         }
 
-        .nav-logo:hover {
-            transform: scale(1.1);
-        }
+        .nav-logo:hover { transform: scale(1.1); }
 
         .site-nav a {
             color: var(--text);
@@ -146,16 +143,12 @@
             transition: width 0.3s ease;
         }
 
-        .site-nav a:hover::after, .site-nav a.active::after {
-            width: 100%;
-        }
-
+        .site-nav a:hover::after, .site-nav a.active::after { width: 100%; }
         .site-nav a:hover, .site-nav a.active {
             color: var(--gold-light);
             text-shadow: 0 0 10px rgba(251, 232, 166, 0.4);
         }
 
-        /* ОСНОВНОЙ КОНТЕЙНЕР АНКЕТЫ */
         .sheet-wrapper { 
             width: 100%; 
             max-width: 1200px; 
@@ -163,15 +156,18 @@
             padding: 0 20px; 
             box-sizing: border-box; 
         }
-        
-        .back-nav-container {
+
+        .top-nav-bar {
             width: 100%;
             max-width: 1200px;
             margin: 0 auto 15px auto;
-            padding: 0 20px;
+            padding: 0;
             display: flex;
-            justify-content: flex-start;
+            justify-content: space-between;
+            align-items: center;
             box-sizing: border-box;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .back-btn {
@@ -213,7 +209,7 @@
             overflow: hidden; 
             box-sizing: border-box; 
         }
-        
+
         .sheet-grid { display: grid; grid-template-columns: 320px minmax(0, 1fr); width: 100%; }
 
         .sheet-sidebar { 
@@ -225,7 +221,7 @@
             align-items: center; 
             box-sizing: border-box; 
         }
-        
+
         .avatar-frame { 
             position: relative; 
             width: 100%; 
@@ -240,7 +236,7 @@
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7); 
             margin: 0 auto; 
         }
-        
+
         .avatar-frame img { 
             width: 100%; 
             height: 100%; 
@@ -250,7 +246,7 @@
             object-position: center top; 
             display: block; 
         }
-        
+
         .char-title { text-align: center; margin: 18px 0; width: 100%; }
         .char-name { margin: 0 0 4px 0; font-size: 26px; color: var(--gold-light); letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9); font-weight: normal; }
         .char-status { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
@@ -272,10 +268,11 @@
             letter-spacing: 1.2px; 
             text-transform: uppercase; 
             transition: all 0.3s ease; 
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
             text-align: center; 
+            margin-bottom: 10px;
         }
-        
+
         .add-info-btn:hover { 
             border-color: var(--gold); 
             background: rgba(212, 175, 55, 0.15); 
@@ -283,7 +280,6 @@
             transform: translateY(-2px); 
         }
 
-        /* КАРТОЧКА «СОКРОВИЩНИЦА» */
         .treasury-card {
             position: relative;
             width: 100%;
@@ -351,6 +347,21 @@
             transform: translateY(-2px);
             text-shadow: 0 0 12px rgba(251, 232, 166, 0.8);
         }
+
+        .sheet-content { padding: 30px 40px; display: flex; flex-direction: column; min-width: 0; box-sizing: border-box; }
+
+        .tabs-header { display: flex; gap: 10px; padding-bottom: 15px; margin-bottom: 22px; border-bottom: 1px solid var(--line); width: 100%; flex-wrap: wrap; }
+        .tab-btn { flex: 1; min-width: 110px; background: var(--panel-dark); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 11px 12px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; text-align: center; transition: all 0.3s ease; white-space: nowrap; font-weight: bold; }
+        .tab-btn:hover { border-color: var(--gold); color: var(--gold-light); background: rgba(212, 175, 55, 0.1); }
+        .tab-btn.active { background: linear-gradient(90deg, #b89947, #d4af37, #b89947); color: #121008; border-color: var(--gold-light); box-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
+
+        .tab-content { display: none; line-height: 1.85; font-size: 14.5px; color: var(--text); animation: fadeIn 0.4s ease-out forwards; background: var(--panel-soft); padding: 24px 28px; border-radius: 4px; border: 1px solid var(--line); word-break: break-word; overflow-wrap: break-word; }
+        .tab-content.active { display: block; }
+
+        p { margin: 0 0 16px 0; text-align: justify; white-space: pre-line; }
+        p:last-child { margin-bottom: 0; }
+
+        .family-key { color: var(--gold-soft); text-transform: uppercase; font-size: 11px; letter-spacing: 1px; font-weight: bold; }
 
         .custom-select-wrapper {
             position: relative;
@@ -430,24 +441,6 @@
             color: var(--gold-light);
         }
 
-        .sheet-content { padding: 30px 40px; display: flex; flex-direction: column; min-width: 0; box-sizing: border-box; }
-        
-        .tabs-header { display: flex; gap: 10px; padding-bottom: 15px; margin-bottom: 22px; border-bottom: 1px solid var(--line); width: 100%; flex-wrap: wrap; }
-        .tab-btn { flex: 1; min-width: 110px; background: var(--panel-dark); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 11px 12px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; text-align: center; transition: all 0.3s ease; white-space: nowrap; font-weight: bold; }
-        .tab-btn:hover { border-color: var(--gold); color: var(--gold-light); background: rgba(212, 175, 55, 0.1); }
-        .tab-btn.active { background: linear-gradient(90deg, #b89947, #d4af37, #b89947); color: #121008; border-color: var(--gold-light); box-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
-
-        .tab-content { display: none; line-height: 1.85; font-size: 14.5px; color: var(--text); animation: fadeIn 0.4s ease-out forwards; background: var(--panel-soft); padding: 24px 28px; border-radius: 4px; border: 1px solid var(--line); word-break: break-word; overflow-wrap: break-word; }
-        .tab-content.active { display: block; }
-
-        p { margin: 0 0 16px 0; text-align: justify; white-space: pre-line; }
-        p:last-child { margin-bottom: 0; }
-
-        .family-key { color: var(--gold-soft); text-transform: uppercase; font-size: 11px; letter-spacing: 1px; font-weight: bold; }
-
-        /* ========================================= */
-        /* ШКАЛЫ РЕПУТАЦИИ (КАК У НАРИМАНА)          */
-        /* ========================================= */
         .reputation-stack {
             display: flex;
             flex-direction: column;
@@ -465,7 +458,6 @@
             gap: 8px;
         }
 
-        /* Главная плашка общей репутации выделена золотой рамкой */
         .rep-card.main-banner {
             background: rgba(22, 22, 25, 0.95);
             border: 1px solid var(--gold);
@@ -524,13 +516,720 @@
             transition: width 0.6s ease;
         }
 
-        /* Цвета шкал по уровням */
         .fill-red { background: linear-gradient(90deg, #b33939, #eb4d4b); box-shadow: 0 0 10px rgba(235, 77, 75, 0.4); }
         .fill-yellow { background: linear-gradient(90deg, #d4af37, #fbe8a6); box-shadow: 0 0 10px rgba(212, 175, 55, 0.4); }
         .fill-green { background: linear-gradient(90deg, #27ae60, #2ecc71); box-shadow: 0 0 10px rgba(46, 204, 113, 0.4); }
 
+        /* ========================================================= */
+        /* ШИРОКАЯ ШКАТУЛКА ГАЛЕРЕИ: МУРАКАА / ДИПТИХ                 */
+        /* ========================================================= */
+        .gallery-drawer-tab {
+            position: fixed;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            z-index: 90;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 18px 10px;
+            background: linear-gradient(180deg, #2b2111, #121114);
+            color: var(--gold-light);
+            border: 1px solid var(--line-strong);
+            border-right: none;
+            border-radius: 10px 0 0 10px;
+            font-size: 11px;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            box-shadow: -8px 0 28px rgba(0, 0, 0, 0.72);
+            transition: right 0.36s cubic-bezier(0.22, 1, 0.36, 1), padding-right 0.25s ease, border-color 0.25s ease, background 0.25s ease, opacity 0.25s ease;
+        }
+        .gallery-drawer-tab:hover:not(:disabled) {
+            padding-right: 16px;
+            border-color: var(--gold-light);
+            background: linear-gradient(180deg, #3a2c15, #171519);
+        }
+        .gallery-drawer-tab:disabled {
+            opacity: 0.45;
+        }
+        .gallery-drawer-count {
+            writing-mode: horizontal-tb;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            background: rgba(212, 175, 55, 0.18);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--gold-light);
+        }
+        .gallery-drawer-tab.is-open {
+            right: min(900px, 84vw);
+        }
+
+        .gallery-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 120;
+            background: rgba(0, 0, 0, 0.68);
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .gallery-backdrop.visible {
+            opacity: 1;
+        }
+
+        .gallery-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: min(900px, 84vw);
+            height: 100vh;
+            height: 100dvh;
+            z-index: 130;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            overscroll-behavior: contain;
+            background:
+                radial-gradient(ellipse 80% 45% at 32% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 65%),
+                linear-gradient(160deg, rgba(22, 19, 17, 0.99), rgba(9, 9, 11, 0.995));
+            border-left: 2px solid var(--gold);
+            box-shadow: -28px 0 80px rgba(0, 0, 0, 0.94);
+            transform: translateX(100%);
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .gallery-drawer.open {
+            transform: translateX(0);
+        }
+
+        .gallery-drawer-header {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 20px 28px 16px;
+            border-bottom: 1px solid var(--line);
+            background: rgba(12, 11, 13, 0.85);
+        }
+        .gallery-kicker {
+            display: block;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 9.5px;
+            margin-bottom: 4px;
+        }
+        .gallery-drawer-title {
+            margin: 0;
+            color: var(--gold-light);
+            font-size: 21px;
+            font-weight: normal;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .gallery-drawer-close {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            border-radius: 5px;
+            background: var(--panel-dark);
+            border: 1px solid var(--line-strong);
+            color: var(--gold-light);
+            font-size: 22px;
+            line-height: 1;
+            transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+        }
+        .gallery-drawer-close:hover {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.16);
+            transform: rotate(90deg);
+        }
+
+        .gallery-drawer-body {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+            touch-action: pan-y;
+            padding: 24px 28px 40px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .muraqqa-diptych {
+            display: grid;
+            grid-template-columns: minmax(0, 1.18fr) minmax(240px, 0.82fr);
+            gap: 26px;
+            align-items: start;
+        }
+
+        .muraqqa-arch-frame {
+            position: relative;
+            padding: 12px;
+            border-radius: 170px 170px 8px 8px;
+            background: linear-gradient(160deg, rgba(251, 232, 166, 0.48), rgba(212, 175, 55, 0.14) 48%, rgba(140, 106, 8, 0.52));
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.82), 0 0 36px rgba(212, 175, 55, 0.12);
+        }
+        .muraqqa-arch-inner {
+            position: relative;
+            padding: 10px;
+            border-radius: 160px 160px 4px 4px;
+            background: #08080a;
+            border: 1px solid rgba(251, 232, 166, 0.32);
+            overflow: hidden;
+        }
+        .muraqqa-media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            min-height: 360px;
+            max-height: 68vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 150px 150px 2px 2px;
+            background: #050507;
+        }
+        .muraqqa-media img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
+            object-fit: cover;
+            object-position: 50% 18%;
+            cursor: zoom-in;
+            transition: transform 0.4s ease, object-position 0.25s ease;
+        }
+        .muraqqa-media.is-landscape img {
+            object-position: center center;
+        }
+        .muraqqa-media img.has-custom-pos,
+        .muraqqa-media.is-landscape img.has-custom-pos {
+            object-position: var(--focus-x, 50%) var(--focus-y, 18%) !important;
+        }
+        .muraqqa-media:hover img {
+            transform: scale(1.03);
+        }
+        .muraqqa-zoom-btn {
+            position: absolute;
+            right: 14px;
+            bottom: 14px;
+            z-index: 3;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(11, 11, 13, 0.86);
+            border: 1px solid var(--line-strong);
+            color: var(--gold-light);
+            font-size: 10px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+        .muraqqa-zoom-btn:hover {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.22);
+        }
+
+        .muraqqa-side {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .muraqqa-folio {
+            padding: 20px;
+            border-radius: 6px;
+            background: linear-gradient(165deg, rgba(24, 21, 18, 0.94), rgba(12, 12, 14, 0.97));
+            border: 1px solid var(--line-strong);
+            border-top: 2px solid var(--gold);
+            box-shadow: inset 0 0 26px rgba(212, 175, 55, 0.05);
+        }
+        .muraqqa-folio-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+            border-bottom: 1px dashed rgba(212, 175, 55, 0.3);
+        }
+        .muraqqa-roman {
+            color: var(--gold-light);
+            font-size: 11px;
+            letter-spacing: 2.4px;
+            text-transform: uppercase;
+        }
+        .muraqqa-arrows {
+            display: flex;
+            gap: 6px;
+        }
+        .muraqqa-arrow {
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            background: rgba(14, 14, 16, 0.92);
+            border: 1px solid var(--line);
+            color: var(--gold-light);
+            font-size: 14px;
+            line-height: 1;
+        }
+        .muraqqa-arrow:hover:not(:disabled) {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.18);
+        }
+        .muraqqa-arrow:disabled {
+            opacity: 0.25;
+        }
+        .muraqqa-caption {
+            margin: 0;
+            color: var(--text);
+            font-size: 13.5px;
+            line-height: 1.72;
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
+        .muraqqa-caption.is-empty {
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        .muraqqa-frame-pos-controls {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 5px;
+            background: rgba(14, 14, 16, 0.85);
+            border: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .muraqqa-pos-title {
+            font-size: 10px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--gold-soft);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .muraqqa-pos-presets {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .muraqqa-pos-btn {
+            flex: 1;
+            min-width: 52px;
+            padding: 5px 6px;
+            font-size: 9.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            background: var(--panel-dark);
+            border: 1px solid var(--line);
+            border-radius: 3px;
+            color: var(--muted);
+            transition: 0.2s ease;
+        }
+        .muraqqa-pos-btn:hover {
+            border-color: var(--gold-light);
+            color: var(--gold-light);
+        }
+        .muraqqa-pos-sliders {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .muraqqa-pos-slider-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 10px;
+            color: var(--muted);
+        }
+        .muraqqa-pos-slider-wrap input[type="range"] {
+            width: 100%;
+            accent-color: var(--gold);
+            margin: 0;
+        }
+
+        .muraqqa-edit-caption-btn {
+            width: 100%;
+            margin-top: 12px;
+            padding: 7px 10px;
+            border-radius: 3px;
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid var(--line);
+            color: var(--gold-light);
+            font-size: 10px;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        .muraqqa-edit-caption-btn:hover {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.18);
+        }
+        .muraqqa-caption-editor {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .muraqqa-caption-textarea {
+            width: 100%;
+            min-height: 76px;
+            padding: 9px 11px;
+            background: var(--panel-dark);
+            border: 1px solid var(--line-strong);
+            border-radius: 4px;
+            color: var(--text);
+            font-size: 13px;
+            line-height: 1.55;
+            resize: vertical;
+            outline: none;
+        }
+        .muraqqa-caption-textarea:focus {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.22);
+        }
+        .muraqqa-caption-editor-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .muraqqa-caption-save {
+            flex: 1.3;
+            padding: 7px 10px;
+            border-radius: 3px;
+            background: linear-gradient(90deg, #b89947, #d4af37, #b89947);
+            border: 1px solid var(--gold-light);
+            color: #121008;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+        }
+        .muraqqa-caption-save:hover:not(:disabled) {
+            background: linear-gradient(90deg, #d4af37, #fbe8a6, #d4af37);
+        }
+        .muraqqa-caption-cancel {
+            flex: 1;
+            padding: 7px 10px;
+            border-radius: 3px;
+            background: var(--panel-dark);
+            border: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+        }
+        .muraqqa-caption-cancel:hover:not(:disabled) {
+            border-color: var(--gold-soft);
+            color: var(--gold-light);
+        }
+
+        .muraqqa-owner-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .muraqqa-order-btn {
+            flex: 1;
+            padding: 7px 8px;
+            border-radius: 3px;
+            background: rgba(212, 175, 55, 0.09);
+            border: 1px solid var(--line);
+            color: var(--gold-light);
+            font-size: 10px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+        .muraqqa-order-btn:hover:not(:disabled) {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.2);
+        }
+        .muraqqa-order-btn:disabled {
+            opacity: 0.3;
+        }
+
+        .muraqqa-stack-label {
+            color: var(--gold-soft);
+            font-size: 10px;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .muraqqa-stack {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            max-height: 320px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+        .muraqqa-thumb {
+            position: relative;
+            aspect-ratio: 3 / 4;
+            padding: 3px;
+            border-radius: 4px;
+            background: rgba(13, 13, 15, 0.95);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            overflow: hidden;
+            opacity: 0.62;
+            transition: opacity 0.22s ease, border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .muraqqa-thumb:hover,
+        .muraqqa-thumb.active {
+            opacity: 1;
+            border-color: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 0 14px rgba(212, 175, 55, 0.34);
+        }
+        .muraqqa-thumb.is-dragging {
+            opacity: 0.35;
+        }
+        .muraqqa-thumb.drag-over {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 16px rgba(251, 232, 166, 0.65);
+            transform: scale(1.04);
+        }
+        .muraqqa-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 18%;
+            border-radius: 2px;
+            display: block;
+        }
+
+        .gallery-empty {
+            padding: 52px 20px;
+            text-align: center;
+            color: var(--muted);
+            border: 1px dashed var(--line);
+            border-radius: 6px;
+            background: rgba(10, 10, 12, 0.5);
+            font-size: 13px;
+            font-style: italic;
+        }
+
+        .gallery-delete {
+            width: 100%;
+            margin-top: 10px;
+            padding: 8px 10px;
+            border-radius: 3px;
+            color: #d7a29a;
+            background: rgba(70, 20, 20, 0.28);
+            border: 1px solid rgba(180, 90, 80, 0.35);
+            font-size: 10px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+        .gallery-delete:hover {
+            border-color: #c77b70;
+            background: rgba(120, 35, 30, 0.35);
+        }
+
+        .gallery-login-panel,
+        .gallery-editor-panel {
+            margin-top: 22px;
+            padding: 18px 20px;
+            background: rgba(10, 10, 12, 0.82);
+            border: 1px solid var(--line);
+            border-top: 2px solid var(--gold);
+            border-radius: 6px;
+            text-align: center;
+            max-width: 560px;
+            width: 100%;
+            align-self: center;
+        }
+        .gallery-panel-title {
+            color: var(--gold-light);
+            font-size: 13px;
+            font-weight: normal;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            margin: 0 0 12px;
+        }
+        .gallery-field {
+            display: block;
+            width: 100%;
+            margin: 8px 0;
+            padding: 10px 12px;
+            color: var(--text);
+            background: var(--panel-dark);
+            border: 1px solid var(--line);
+            border-radius: 3px;
+            outline: none;
+            font-size: 12.5px;
+        }
+        .gallery-field:focus {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        .gallery-file-picker {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            width: 100%;
+            margin: 8px 0;
+            padding: 7px 9px 7px 12px;
+            background: var(--panel-dark);
+            border: 1px dashed var(--line-strong);
+            border-radius: 4px;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+        .gallery-file-picker:hover {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.08);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.16);
+        }
+        .gallery-file-input {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 2;
+        }
+        .gallery-file-picker-name {
+            color: var(--muted);
+            font-size: 11.5px;
+            text-align: left;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            flex: 1;
+        }
+        .gallery-file-picker-name.has-files {
+            color: var(--gold-light);
+        }
+        .gallery-file-picker-btn {
+            flex-shrink: 0;
+            padding: 7px 12px;
+            background: linear-gradient(145deg, #262014, #141214);
+            border: 1px solid var(--gold-soft);
+            border-radius: 3px;
+            color: var(--gold-light);
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            pointer-events: none;
+        }
+
+        .gallery-action {
+            width: 100%;
+            margin-top: 6px;
+            padding: 10px 14px;
+            background: linear-gradient(145deg, #211b10, #111012);
+            border: 1px solid var(--line-strong);
+            border-radius: 4px;
+            color: var(--gold-light);
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: 0.25s ease;
+        }
+        .gallery-action:hover:not(:disabled) {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.16);
+        }
+
+        .gallery-hint,
+        .gallery-status {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.55;
+            text-align: center;
+            margin: 8px 0 0;
+        }
+        .gallery-status.error { color: #e18b82; }
+        .gallery-status.success { color: #9bc99b; }
+
+        .gallery-drawer-footer {
+            margin-top: auto;
+            padding-top: 22px;
+        }
+        .gallery-drawer-footer-inner {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            padding-top: 12px;
+            border-top: 1px dashed rgba(212, 175, 55, 0.2);
+        }
+        .gallery-owner-trigger {
+            background: none;
+            border: none;
+            padding: 4px 6px;
+            color: var(--muted);
+            font-size: 10.5px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: rgba(212, 175, 55, 0.35);
+        }
+        .gallery-owner-trigger:hover {
+            color: var(--gold-light);
+            text-decoration-color: var(--gold);
+        }
+
+        .gallery-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 12px;
+            padding: 45px 20px 25px;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(7px);
+        }
+        .gallery-lightbox[hidden],
+        .gallery-backdrop[hidden],
+        .gallery-login-panel[hidden],
+        .gallery-editor-panel[hidden],
+        .gallery-drawer-footer-inner [hidden] {
+            display: none !important;
+        }
+        .gallery-lightbox img {
+            display: block;
+            max-width: min(92vw, 1020px);
+            max-height: 80vh;
+            object-fit: contain;
+            border: 1px solid var(--gold);
+            box-shadow: 0 0 35px rgba(0, 0, 0, 0.85);
+        }
+        .gallery-lightbox-caption {
+            color: var(--gold-light);
+            font-size: 13.5px;
+            text-align: center;
+            max-width: 90%;
+        }
+        .gallery-lightbox-close {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            width: 42px;
+            height: 42px;
+            color: var(--gold-light);
+            background: rgba(15, 15, 15, 0.8);
+            border: 1px solid var(--line);
+            font-size: 27px;
+            line-height: 1;
+        }
+
         /* ========================================= */
-        /* МОДАЛЬНОЕ ОКНО                            */
+        /* МОДАЛЬНЫЕ ОКНА                            */
         /* ========================================= */
         .modal-overlay { 
             position: fixed; 
@@ -590,7 +1289,6 @@
         
         .modal-actions { display: flex; gap: 12px; margin-top: 20px; }
         
-        /* УЛУЧШЕННАЯ ИНТЕРАКТИВНАЯ КНОПКА ОТПРАВКИ В МОДАЛЬНОМ ОКНЕ */
         .modal-submit-btn { 
             flex: 2; 
             padding: 12px; 
@@ -688,6 +1386,15 @@
         }
 
         @media (max-width: 900px) {
+            .gallery-backdrop {
+                background: transparent;
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+            }
+            .gallery-drawer {
+                box-shadow: none;
+            }
+
             .sheet-grid { grid-template-columns: 100%; }
             .sheet-sidebar { border-right: none; border-bottom: 1px solid var(--line); padding: 20px 15px; }
             .avatar-frame { max-width: 180px; }
@@ -696,6 +1403,54 @@
             .tab-btn { font-size: 11px; padding: 9px 6px; min-width: 45%; flex-grow: 1; }
             .tab-content { padding: 16px 14px; font-size: 13.5px; }
             p { text-align: left; }
+
+            .gallery-drawer-tab {
+                position: static;
+                top: auto;
+                right: auto;
+                bottom: auto;
+                transform: none;
+                writing-mode: horizontal-tb;
+                width: 100%;
+                margin-top: 10px;
+                padding: 12px 14px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                background: var(--panel-dark);
+                border: 1px solid var(--line);
+                border-radius: 4px;
+                font-size: 12px;
+                font-weight: bold;
+                letter-spacing: 1.2px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            }
+            .gallery-drawer-tab:hover:not(:disabled) {
+                padding-right: 14px;
+                border-color: var(--gold);
+                background: rgba(212, 175, 55, 0.15);
+                box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+                transform: translateY(-2px);
+            }
+            .gallery-drawer-tab.is-open {
+                right: auto;
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .gallery-drawer,
+            .gallery-drawer.open {
+                width: 100vw;
+                height: 100vh;
+                height: 100dvh;
+            }
+            .gallery-drawer-body {
+                padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+            }
+            .muraqqa-diptych {
+                grid-template-columns: 100%;
+            }
         }
 
         @media (max-width: 480px) {
@@ -706,7 +1461,6 @@
             .sheet-content { padding: 15px 10px; }
             .tab-content { padding: 12px 10px; }
 
-            /* Идеальная компоновка репутации на узких экранах */
             .rep-card-top {
                 flex-direction: column;
                 align-items: flex-start;
@@ -727,11 +1481,10 @@
 </head>
 <body>
 
-    <!-- ШАПКА САЙТА -->
     <header class="site-header">
         <nav class="site-nav">
             <img src="logo.png" alt="Логотип" class="nav-logo">
-            
+
             <a href="index.html">Главная</a>
             <a href="activity.html">Активность</a>
             <a href="ankets.html" class="active">Анкеты</a>
@@ -747,7 +1500,7 @@
     </header>
 
 <div class="sheet-wrapper">
-    <div class="back-nav-container">
+    <div class="top-nav-bar">
         <a href="ankets.html" class="back-btn">← К списку анкет</a>
     </div>
 
@@ -822,7 +1575,6 @@
                     <p>Салтанат любит роскошь и связанные с ней атрибуты: дорогие ткани с искусной вышивкой золотыми и серебряными нитями, драгоценные камни и золото. Любимые цвета юницы — красный и изумрудный, которые любит она пуще других, предпочитая облачаться в шелка этих цветов.</p>
                 </div>
 
-                <!-- Репутация -->
                 <div id="reputation" class="tab-content">
                     <div class="reputation-stack" id="reputationStackContainer">
                         <div style="text-align: center; color: var(--muted); padding: 20px;">Загрузка данных...</div>
@@ -834,7 +1586,85 @@
     </div>
 </div>
 
-<!-- МОДАЛЬНОЕ ОКНО -->
+<!-- ========================================================= -->
+<!-- ШИРОКАЯ ШКАТУЛКА ГАЛЕРЕИ: МУРАКАА / ДИПТИХ                 -->
+<!-- ========================================================= -->
+<button type="button" class="gallery-drawer-tab" id="galleryDrawerTab" aria-expanded="false" aria-controls="galleryDrawer">
+    <span>✦ Галерея</span>
+    <span class="gallery-drawer-count" id="galleryCountBadge">0</span>
+</button>
+
+<div class="gallery-backdrop" id="galleryBackdrop" hidden></div>
+
+<aside class="gallery-drawer" id="galleryDrawer" aria-hidden="true" aria-label="Галерея персонажа">
+    <div class="gallery-drawer-header">
+        <div>
+            <span class="gallery-kicker">✦ Портретный архив ✦</span>
+            <h2 class="gallery-drawer-title">Галерея</h2>
+        </div>
+        <button type="button" class="gallery-drawer-close" id="galleryDrawerClose" aria-label="Закрыть галерею">×</button>
+    </div>
+
+    <div class="gallery-drawer-body">
+        <div id="galleryShowcaseHost">
+            <div class="gallery-empty">Галерея открывает свои двери...</div>
+        </div>
+
+        <div class="gallery-login-panel" id="galleryLoginPanel" hidden>
+            <h3 class="gallery-panel-title">Доступ владельца</h3>
+            <input
+                type="password"
+                class="gallery-field"
+                id="galleryPassword"
+                placeholder="Индивидуальный пароль персонажа"
+                autocomplete="current-password"
+            >
+            <button type="button" class="gallery-action" id="galleryEnterButton">
+                Открыть управление
+            </button>
+            <p class="gallery-status" id="galleryLoginStatus" aria-live="polite"></p>
+        </div>
+
+        <div class="gallery-editor-panel" id="galleryEditorPanel" hidden>
+            <h3 class="gallery-panel-title">Управление фотографиями</h3>
+            <label class="gallery-file-picker" for="galleryFiles">
+                <input
+                    type="file"
+                    class="gallery-file-input"
+                    id="galleryFiles"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                    multiple
+                >
+                <span class="gallery-file-picker-name" id="galleryFilesLabel">Файлы не выбраны</span>
+                <span class="gallery-file-picker-btn">Выбрать файлы</span>
+            </label>
+            <input
+                type="text"
+                class="gallery-field"
+                id="galleryCaption"
+                maxlength="150"
+                placeholder="Общая подпись к выбранным фото (необязательно)"
+            >
+            <button type="button" class="gallery-action" id="galleryUploadButton">
+                ↑ Загрузить фотографии
+            </button>
+            <p class="gallery-hint">JPEG, PNG, WEBP или GIF. До 15 МБ на файл. Публикация сразу. Перетаскивайте миниатюры в «Все образы», чтобы менять порядок.</p>
+            <p class="gallery-status" id="galleryUploadStatus" aria-live="polite"></p>
+        </div>
+
+        <div class="gallery-drawer-footer">
+            <div class="gallery-drawer-footer-inner">
+                <button type="button" class="gallery-owner-trigger" id="galleryLoginButton">
+                    ⚿ управление галереей
+                </button>
+                <button type="button" class="gallery-owner-trigger" id="galleryLogoutButton" hidden>
+                    выйти из редактора
+                </button>
+            </div>
+        </div>
+    </div>
+</aside>
+
 <div class="modal-overlay" id="infoModal">
     <div class="modal-card treasury-modal-card">
         <div class="modal-header">
@@ -876,7 +1706,6 @@
     </div>
 </div>
 
-<!-- СОКРОВИЩНИЦА -->
 <div class="modal-overlay" id="treasuryModal">
     <div class="modal-card treasury-modal-card">
         <div class="modal-header">
@@ -895,9 +1724,11 @@
 </div>
 
 <script>
-    // Эффект «пуньк» при клике (исправлен, чтобы не блокировать ссылки)
     window.addEventListener('click', (e) => {
-        if (e.target.closest('a') || e.target.closest('.tab-btn') || e.target.closest('button')) return;
+        if (e.target.closest('a') || e.target.closest('.tab-btn') || e.target.closest('button') || e.target.closest('.custom-select-wrapper')) return;
+
+        document.getElementById('customSelectDropdown').classList.remove('active');
+        document.getElementById('customSelectBox').classList.remove('open');
 
         const echo = document.createElement('div');
         echo.className = 'click-echo';
@@ -906,6 +1737,21 @@
         document.body.appendChild(echo);
         setTimeout(() => { echo.remove(); }, 550);
     });
+
+    function toggleCustomSelect(e) {
+        e.stopPropagation();
+        const dropdown = document.getElementById('customSelectDropdown');
+        const box = document.getElementById('customSelectBox');
+        dropdown.classList.toggle('active');
+        box.classList.toggle('open');
+    }
+
+    function selectCustomOption(value) {
+        document.getElementById('customSelectBox').textContent = value;
+        document.getElementById('infoCategory').value = value;
+        document.getElementById('customSelectDropdown').classList.remove('active');
+        document.getElementById('customSelectBox').classList.remove('open');
+    }
 
     function openTab(evt, tabId) {
         const tabs = document.getElementsByClassName('tab-content');
@@ -916,34 +1762,9 @@
         evt.currentTarget.classList.add('active');
     }
 
-    function openModal() {
-        document.getElementById('infoModal').style.display = 'flex';
-        document.getElementById('modalStatus').style.display = 'none';
-        document.getElementById('senderName').focus();
-        const dropdown = document.getElementById('customSelectDropdown');
-        const box = document.getElementById('customSelectBox');
-        if (dropdown) dropdown.classList.remove('active');
-        if (box) box.classList.remove('open');
-    }
+    function openModal() { document.getElementById('infoModal').style.display = 'flex'; document.getElementById('modalStatus').style.display = 'none'; }
     function closeModal() { document.getElementById('infoModal').style.display = 'none'; }
     document.getElementById('infoModal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
-
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') { closeModal(); closeTreasuryModal(); }
-    });
-
-    function toggleCustomSelect(e) {
-        e.stopPropagation();
-        document.getElementById('customSelectDropdown').classList.toggle('active');
-        document.getElementById('customSelectBox').classList.toggle('open');
-    }
-
-    function selectCustomOption(value) {
-        document.getElementById('customSelectBox').textContent = value;
-        document.getElementById('infoCategory').value = value;
-        document.getElementById('customSelectDropdown').classList.remove('active');
-        document.getElementById('customSelectBox').classList.remove('open');
-    }
 
     function openTreasuryModal() {
         document.getElementById('treasuryModal').style.display = 'flex';
@@ -954,7 +1775,6 @@
     }
     document.getElementById('treasuryModal').addEventListener('click', function(e) { if (e.target === this) closeTreasuryModal(); });
 
-    // --- ОТПРАВКА В ТАБЛИЦУ ---
     const SUBMIT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw1XRoA9bE8w8RBi9thUmm1JOZ3PQbpNhlKFJNtnjohcjqhwLGNl8KE9m-tyNlaDZBs/exec";
 
     function submitToSheet(e) {
@@ -989,8 +1809,6 @@
             setTimeout(() => {
                 closeModal();
                 document.getElementById('infoForm').reset();
-                document.getElementById('customSelectBox').textContent = 'Биография';
-                document.getElementById('infoCategory').value = 'Биография';
                 submitBtn.disabled = false;
                 submitBtn.innerText = "Отправить";
             }, 1500);
@@ -1003,29 +1821,21 @@
         });
     }
 
-    function escapeTreasuryHtml(value) {
-        return String(value == null ? "" : value)
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;")
-            .replace(/'/g, "&#39;");
-    }
-
     async function loadTreasuryItems() {
         const container = document.getElementById('treasuryListContainer');
-        const charNames = ["Салтанат"];
         container.innerHTML = `<div style="text-align: center; color: var(--muted); padding: 25px;">Извлечение свитков сокровищницы...</div>`;
 
         try {
+            const charNames = ["Салтанат"];
             const res = await fetch(`${SUBMIT_WEBHOOK_URL}?character=${encodeURIComponent(charNames[0])}&category=${encodeURIComponent("Сокровищница")}`);
             const data = await res.json();
 
             const items = data.items || data.data || [];
+
             const treasuryItems = items.filter(item => {
                 const itemChar = String(item.character || "").trim().toLowerCase();
                 const charMatch = charNames.some(name => itemChar === String(name).trim().toLowerCase());
-                const catMatch = String(item.category || "").trim().toLowerCase() === "сокровищница";
+                const catMatch = (item.category || "").trim().toLowerCase() === "сокровищница";
                 return charMatch && catMatch;
             });
 
@@ -1057,8 +1867,7 @@
                         if (obj.event && obj.event !== "—") metaLines.push(`Повод: ${obj.event}`);
                         if (obj.extra && obj.extra !== "—") metaLines.push(`Примечания: ${obj.extra}`);
                     }
-                } catch (e) {
-                }
+                } catch (e) {}
 
                 let qty = 1;
                 if (item.quantity && Number(item.quantity) > 1) {
@@ -1075,16 +1884,16 @@
 
                 let metaHtml = "";
                 if (dateOnly) {
-                    metaHtml += `<div>${escapeTreasuryHtml(dateOnly)}</div>`;
+                    metaHtml += `<div>${dateOnly}</div>`;
                 }
                 metaLines.forEach(line => {
-                    metaHtml += `<div>${escapeTreasuryHtml(line)}</div>`;
+                    metaHtml += `<div>${line}</div>`;
                 });
 
                 html += `
                     <div class="treasury-item">
                         <div class="treasury-item-body">
-                            <b>${escapeTreasuryHtml(itemTitle)}</b>
+                            <b>${itemTitle}</b>
                         </div>
                         <div class="treasury-item-meta">
                             ${metaHtml}
@@ -1100,7 +1909,6 @@
         }
     }
 
-    // --- ЛОГИКА ЗАГРУЗКИ РЕПУТАЦИИ ИЗ ТАБЛИЦЫ (СО ШКАЛАМИ) ---
     const REP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzEBGZb1BIG5GkAvld2NIWgCPHMKdyHZGgPLkHLBAe4e-liIj3vdXKAT96B0WZBIsVDpw/exec"; 
     const CURRENT_CHARACTER_NAME = "Салтанат"; 
 
@@ -1123,25 +1931,57 @@
 
             let totalPoints = 0;
             let count = 0;
+
+            const desiredOrder = [
+                "Светский престиж",
+                "Расположение персидского народа",
+                "Расположение тюркского народа",
+                "Военная репутация",
+                "Религиозность и благотворительность"
+            ];
+
             let categoriesHtml = "";
 
-            for (const [category, pointsRaw] of Object.entries(repData)) {
-                const points = Number(pointsRaw) || 0;
-                totalPoints += points;
-                count++;
+            desiredOrder.forEach(category => {
+                if (repData.hasOwnProperty(category)) {
+                    const points = Number(repData[category]) || 0;
+                    totalPoints += points;
+                    count++;
 
-                const lvlInfo = getReputationLevel(points);
-                categoriesHtml += `
-                    <div class="rep-card">
-                        <div class="rep-card-top">
-                            <span class="rep-card-title">${category}</span>
-                            <span class="rep-card-value">${points} / 100 <span>(Уровень: ${lvlInfo.name})</span></span>
+                    const lvlInfo = getReputationLevel(points);
+                    categoriesHtml += `
+                        <div class="rep-card">
+                            <div class="rep-card-top">
+                                <span class="rep-card-title">${category}</span>
+                                <span class="rep-card-value">${points} / 100 <span>(Уровень: ${lvlInfo.name})</span></span>
+                            </div>
+                            <div class="rep-bar-wrap">
+                                <div class="rep-bar-fill ${lvlInfo.fillClass}" style="width: ${Math.min(Math.max(points, 0), 100)}%;"></div>
+                            </div>
                         </div>
-                        <div class="rep-bar-wrap">
-                            <div class="rep-bar-fill ${lvlInfo.fillClass}" style="width: ${Math.min(Math.max(points, 0), 100)}%;"></div>
+                    `;
+                }
+            });
+
+            for (const [category, pointsRaw] of Object.entries(repData)) {
+                if (!desiredOrder.includes(category)) {
+                    const points = Number(pointsRaw) || 0;
+                    totalPoints += points;
+                    count++;
+
+                    const lvlInfo = getReputationLevel(points);
+                    categoriesHtml += `
+                        <div class="rep-card">
+                            <div class="rep-card-top">
+                                <span class="rep-card-title">${category}</span>
+                                <span class="rep-card-value">${points} / 100 <span>(Уровень: ${lvlInfo.name})</span></span>
+                            </div>
+                            <div class="rep-bar-wrap">
+                                <div class="rep-bar-fill ${lvlInfo.fillClass}" style="width: ${Math.min(Math.max(points, 0), 100)}%;"></div>
+                            </div>
                         </div>
-                    </div>
-                `;
+                    `;
+                }
             }
 
             if (count === 0) {
@@ -1152,7 +1992,6 @@
             const avg = Math.round(totalPoints / count);
             const avgLvlInfo = getReputationLevel(avg);
 
-            // Собираем общую репутацию со шкалой + все остальные категории
             stackContainer.innerHTML = `
                 <div class="rep-card main-banner">
                     <div class="rep-card-top">
@@ -1174,5 +2013,44 @@
     document.addEventListener('DOMContentLoaded', loadReputation);
 </script>
 
+<script>
+window.openGalleryDrawer = function () {
+    const drawer = document.getElementById('galleryDrawer');
+    const backdrop = document.getElementById('galleryBackdrop');
+    if (backdrop) {
+        backdrop.hidden = false;
+        backdrop.classList.add('open', 'is-open', 'visible');
+    }
+    if (drawer) {
+        drawer.hidden = false;
+        drawer.setAttribute('aria-hidden', 'false');
+        drawer.classList.add('open', 'is-open');
+    }
+    document.body.style.overflow = 'hidden';
+};
+
+window.closeGalleryDrawer = function () {
+    const drawer = document.getElementById('galleryDrawer');
+    const backdrop = document.getElementById('galleryBackdrop');
+    if (backdrop) {
+        backdrop.hidden = true;
+        backdrop.classList.remove('open', 'is-open', 'visible');
+    }
+    if (drawer) {
+        drawer.setAttribute('aria-hidden', 'true');
+        drawer.classList.remove('open', 'is-open');
+    }
+    document.body.style.overflow = '';
+};
+
+document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+        window.closeGalleryDrawer();
+    }
+});
+</script>
+
+<script type="module" src="gallery.js" data-character="saltanat"></script>
 </body>
 </html>
+```
