@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Финал 2026 — Итоги года</title>
+
+    <link rel="icon" type="image/png" href="leo.png">
+
+    <style>
+        @font-face {
+            font-family: 'Yipes';
+            src: url('yipes-regular.otf') format('opentype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        :root {
+            --gold-dark: #7a5806;
+            --gold: #d4af37;
+            --gold-light: #fbe8a6;
+            --gold-bright: #fff5cf;
+            --crimson: #7c1d24;
+            --crimson-glow: rgba(186, 42, 56, 0.42);
+            --turquoise: #1d6b66;
+            --text: #f5efe0;
+            --muted: #b8ad94;
+            --line: rgba(212, 175, 55, 0.34);
+            --line-strong: rgba(251, 232, 166, 0.78);
+            --bg: #08070a;
+            --panel-dark: rgba(11, 10, 14, 0.94);
+            --ok: #96d69a;
+            --err: #e68c82;
+        }
+
+        body, *, a, button, input, select, textarea {
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2l18 10-8 3-4 7z' fill='%23fbe8a6' stroke='%238c6a08' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E"), auto !important;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            font-family: Georgia, "Times New Roman", serif !important;
+            font-style: normal !important;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            color: var(--text);
+            background-color: var(--bg) !important;
+            overflow-x: hidden;
+        }
+
+        /* Движущийся фон купола и созвездий */
+        #skyCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .velvet-aurora {
+            position: fixed;
+            inset: -18%;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse 46% 36% at 24% 22%, rgba(138, 28, 38, 0.24), transparent 70%),
+                radial-gradient(ellipse 48% 38% at 78% 28%, rgba(212, 175, 55, 0.16), transparent 72%),
+                radial-gradient(ellipse 52% 42% at 55% 84%, rgba(29, 107, 102, 0.17), transparent 75%);
+            filter: blur(28px);
+            animation: auroraDrift 22s ease-in-out infinite alternate;
+        }
+
+        @keyframes auroraDrift {
+            0% { transform: translate3d(-2%, -2%, 0) scale(1); }
+            50% { transform: translate3d(2.5%, 1.5%, 0) scale(1.06); }
+            100% { transform: translate3d(-1.5%, 3%, 0) scale(1.03); }
+        }
+
+        .click-echo {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            border: 2px solid var(--gold-light);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            animation: echoPulse 0.62s cubic-bezier(0, 0.2, 0.8, 1) forwards;
+            z-index: 999999;
+        }
+
+        @keyframes echoPulse {
+            0% { width: 12px; height: 12px; opacity: 1; box-shadow: 0 0 16px var(--gold); }
+            100% { width: 98px; height: 98px; opacity: 0; box-shadow: 0 0 38px rgba(251, 232, 166, 0); }
+        }
+
+        * { scrollbar-width: thin; scrollbar-color: var(--gold-dark) transparent; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+        .site-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px 20px;
+            border-bottom: 2px solid var(--line);
+            background: rgba(11, 10, 14, 0.86);
+            backdrop-filter: blur(16px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 10px 34px rgba(0, 0, 0, 0.82);
+        }
+
+        .site-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-logo { height: 50px; width: auto; margin-right: 15px; transition: transform 0.3s ease; }
+        .nav-logo:hover { transform: scale(1.1); }
+
+        .site-nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            padding: 4px 0;
+            position: relative;
+        }
+
+        .site-nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+            transition: width 0.3s ease;
+        }
+
+        .site-nav a:hover::after, .site-nav a.active::after { width: 100%; }
+        .site-nav a:hover, .site-nav a.active { color: var(--gold-light); text-shadow: 0 0 12px rgba(251, 232, 166, 0.55); }
+
+        .awards-wrap {
+            position: relative;
+            z-index: 2;
+            max-width: 1180px;
+            margin: 36px auto 108px;
+            padding: 0 20px;
+        }
+
+        /* Парадный портал конца года */
+        .hero-portal {
+            position: relative;
+            text-align: center;
+            padding: 54px 34px 42px;
+            border-radius: 170px 170px 18px 18px;
+            background:
+                radial-gradient(ellipse 80% 58% at 50% 0%, rgba(255, 245, 207, 0.16), transparent 72%),
+                linear-gradient(168deg, rgba(58, 18, 25, 0.88), rgba(16, 13, 20, 0.96) 52%, rgba(9, 8, 12, 0.99));
+            border: 1px solid var(--line-strong);
+            box-shadow:
+                0 32px 90px rgba(0, 0, 0, 0.92),
+                inset 0 0 0 7px rgba(10, 9, 13, 0.92),
+                inset 0 0 0 8px rgba(212, 175, 55, 0.42),
+                inset 0 0 72px rgba(212, 175, 55, 0.11);
+            margin-bottom: 28px;
+            overflow: hidden;
+        }
+
+        .hero-ribbon {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(251, 232, 166, 0.45);
+            background: rgba(124, 29, 36, 0.45);
+            color: var(--gold-bright);
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            box-shadow: 0 0 24px rgba(212, 175, 55, 0.18);
+        }
+
+        .hero-title {
+            margin: 0;
+            font-size: clamp(30px, 5.2vw, 54px);
+            font-weight: normal;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            background: linear-gradient(180deg, #ffffff 0%, var(--gold-bright) 34%, var(--gold) 82%, #8e670d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 8px 28px rgba(212, 175, 55, 0.32));
+        }
+
+        .hero-subtitle {
+            max-width: 740px;
+            margin: 16px auto 0;
+            color: var(--muted);
+            font-size: 14.5px;
+            line-height: 1.85;
+        }
+
+        .year-countdown {
+            margin: 22px auto 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 20px;
+            border-radius: 8px;
+            background: rgba(9, 8, 12, 0.78);
+            border: 1px solid var(--line);
+            color: var(--gold-light);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .progress-strip {
+            margin-top: 22px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .progress-bar {
+            flex: 1;
+            min-width: 230px;
+            max-width: 520px;
+            height: 11px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid var(--line-strong);
+            padding: 1px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--crimson), var(--gold), var(--gold-bright));
+            box-shadow: 0 0 18px rgba(251, 232, 166, 0.65);
+            transition: width 0.35s ease;
+        }
+
+        .progress-text {
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--gold-light);
+            text-transform: uppercase;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 26px;
+        }
+
+        .filter-tabs { display: flex; flex-wrap: wrap; gap: 9px; }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: rgba(13, 12, 16, 0.9);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            transition: all 0.25s ease;
+        }
+
+        .filter-btn:hover { border-color: var(--gold-light); color: var(--gold-light); transform: translateY(-1px); }
+        .filter-btn.active {
+            background: linear-gradient(135deg, #8e6914, var(--gold), var(--gold-bright));
+            color: #141009;
+            border-color: var(--gold-bright);
+            font-weight: bold;
+            box-shadow: 0 0 24px rgba(212, 175, 55, 0.42);
+        }
+
+        .search-box { flex: 1; min-width: 240px; max-width: 360px; }
+
+        .field-input {
+            width: 100%;
+            padding: 11px 16px;
+            background: rgba(11, 10, 14, 0.92);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--text);
+            font-size: 13.5px;
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .field-input:focus {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.28);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 44px 0 20px;
+            color: var(--gold-light);
+            font-size: 18px;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
+        }
+
+        .section-heading::before { content: "☾"; color: var(--gold); font-size: 15px; }
+        .section-heading::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--line-strong), rgba(124, 29, 36, 0.55), transparent);
+        }
+
+        .nominations-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .nom-card {
+            position: relative;
+            background:
+                radial-gradient(circle at 100% 0%, rgba(251, 232, 166, 0.1), transparent 48%),
+                linear-gradient(165deg, rgba(28, 23, 31, 0.92), rgba(11, 10, 14, 0.97));
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 22px 24px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.68);
+            transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+            overflow: hidden;
+        }
+
+        .nom-card::before,
+        .nom-card::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-color: rgba(251, 232, 166, 0.45);
+            pointer-events: none;
+            transition: border-color 0.28s ease;
+        }
+        .nom-card::before { top: 7px; left: 7px; border-top: 1.5px solid; border-left: 1.5px solid; }
+        .nom-card::after { bottom: 7px; right: 7px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+
+        .nom-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--line-strong);
+            box-shadow: 0 24px 52px rgba(0, 0, 0, 0.85), 0 0 28px rgba(212, 175, 55, 0.16);
+        }
+
+        .nom-card:hover::before,
+        .nom-card:hover::after { border-color: var(--gold-bright); }
+
+        .nom-card.filled {
+            border-color: var(--gold-light);
+            background:
+                radial-gradient(circle at 92% 10%, rgba(186, 42, 56, 0.28), transparent 48%),
+                linear-gradient(165deg, rgba(40, 25, 26, 0.95), rgba(13, 11, 15, 0.98));
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.78), inset 0 0 32px rgba(212, 175, 55, 0.12);
+        }
+
+        .nom-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .nom-title {
+            margin: 0;
+            font-size: 16.5px;
+            color: var(--gold-light);
+            letter-spacing: 0.9px;
+            line-height: 1.35;
+        }
+
+        .nom-seal {
+            flex-shrink: 0;
+            font-size: 10px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            padding: 4px 11px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            background: rgba(255, 255, 255, 0.03);
+            transition: all 0.25s ease;
+        }
+
+        .nom-card.filled .nom-seal {
+            color: var(--gold-bright);
+            background: linear-gradient(135deg, #ab2430, var(--crimson));
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 16px var(--crimson-glow);
+        }
+
+        .nom-desc {
+            margin: 0;
+            font-size: 13.2px;
+            line-height: 1.68;
+            color: var(--muted);
+        }
+
+        .nom-input {
+            margin-top: auto;
+            width: 100%;
+            padding: 11px 14px;
+            background: rgba(8, 7, 10, 0.92);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 6px;
+            color: var(--text);
+            font-size: 13.5px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .nom-input:focus {
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 14px rgba(251, 232, 166, 0.26);
+        }
+
+        .submit-bar {
+            position: sticky;
+            bottom: 18px;
+            z-index: 80;
+            margin-top: 44px;
+            padding: 17px 26px;
+            border-radius: 14px;
+            background: linear-gradient(90deg, rgba(46, 16, 22, 0.96), rgba(14, 12, 18, 0.98), rgba(46, 16, 22, 0.96));
+            border: 1px solid var(--gold-light);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.95), 0 0 34px rgba(212, 175, 55, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .submit-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+        .btn-gold {
+            padding: 13px 30px;
+            background: linear-gradient(110deg, #9d7416, var(--gold), var(--gold-bright), var(--gold), #9d7416);
+            background-size: 220% 100%;
+            color: #141009;
+            border: 1px solid var(--gold-bright);
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            transition: background-position 0.45s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-gold:hover:not(:disabled) {
+            background-position: 100% 0;
+            transform: translateY(-2px);
+            box-shadow: 0 0 32px rgba(251, 232, 166, 0.62);
+        }
+
+        .btn-gold:disabled { opacity: 0.55; }
+
+        .btn-ghost {
+            padding: 13px 18px;
+            background: var(--panel-dark);
+            color: var(--muted);
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            font-size: 12px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        .btn-ghost:hover { border-color: var(--gold-light); color: var(--gold-light); }
+
+        .status-msg { font-size: 13.5px; color: var(--gold-light); letter-spacing: 0.5px; }
+        .status-msg.ok { color: var(--ok); }
+        .status-msg.err { color: var(--err); }
+
+        @media (max-width: 820px) {
+            .nominations-grid { grid-template-columns: 1fr; }
+            .hero-portal { border-radius: 42px 42px 14px 14px; padding: 38px 20px 32px; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="skyCanvas" aria-hidden="true"></canvas>
+    <div class="velvet-aurora" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <nav class="site-nav">
+            <img src="logo.png" alt="Логотип" class="nav-logo">
+            <a href="index.html">Главная</a>
+            <a href="activity.html">Активность</a>
+            <a href="ankets.html">Анкеты</a>
+            <a href="pravila.html">Правила</a>
+            <a href="bank.html">Банк</a>
+            <a href="reputation.html">Репутация</a>
+            <a href="structure.html">Устройство Персии</a>
+            <a href="army.html">Армия</a>
+            <a href="map.html">Карта</a>
+            <a href="guide.html">Звездный гид</a>
+            <a href="letopis.html">Летопись</a>
+        </nav>
+    </header>
+
+    <main class="awards-wrap">
+        <section class="hero-portal">
+            <div class="hero-ribbon">✦ Канун 2027 • Проводы сезона ✦</div>
+            <h1 class="hero-title">Итоги года 2026</h1>
+            <p class="hero-subtitle">
+                Последняя ночь уходящего года у шахского дивана: выберите тех, кто оставил самый яркий след
+                в сюжете, интригах, драмах и закулисном веселье. Черновик бережно сохраняется в браузере.
+            </p>
+            <div class="year-countdown" id="yearCountdown">До нового года: подсчёт...</div>
+            <div class="progress-strip">
+                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+                <div class="progress-text" id="progressText">Печатей поставлено: 0 / 0</div>
+            </div>
+        </section>
+
+        <div class="toolbar">
+            <div class="filter-tabs" role="tablist">
+                <button type="button" class="filter-btn active" data-filter="all">Весь диван</button>
+                <button type="button" class="filter-btn" data-filter="main">Основные</button>
+                <button type="button" class="filter-btn" data-filter="backstage">Закулисные</button>
+            </div>
+            <div class="search-box">
+                <input type="search" id="searchInput" class="field-input" placeholder="Найти номинацию...">
+            </div>
+        </div>
+
+        <form id="awardsForm">
+            <div id="nominationsRoot"></div>
+
+            <div class="submit-bar">
+                <div class="status-msg" id="submitStatus">Свиток готов к отправке в казну итогов.</div>
+                <div class="submit-actions">
+                    <button type="button" class="btn-ghost" id="clearDraftBtn">Стереть чернила</button>
+                    <button type="submit" class="btn-gold" id="submitBtn">✦ Запечатать и отправить</button>
+                </div>
+            </div>
+        </form>
+    </main>
+
+    <script>
+        const AWARDS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwE8H1LYbLgpuLwbYEnrIAvUXo5rwaXEjh2nX5fJCybFwGx5NAjCSplAw2PFuGvSFoTZg/exec";
+        const DRAFT_STORAGE_KEY = "persia_awards_2026_draft_v3";
+
+        const NOMINATIONS = [
+            { id: "loc_recidivist", section: "main", title: "Локация-рецидивист", desc: "Место, которое чаще других попадалось на отыгрыше прошлого." },
+            { id: "iron_stomach", section: "main", title: "Железный желудок Исфахана", desc: "Персонажу, которого травили чаще всего." },
+            { id: "minaret_magpie", section: "main", title: "Сорока на минарете", desc: "Главному разносчику сплетен, от которого невозможно утаить даже цвет чужих шаровар." },
+            { id: "flight_turncoat", section: "main", title: "Мастер переобувания в полете", desc: "Персонажу, который менял союзников, клятвы и политический курс быстрее, чем ветер в пустыне." },
+            { id: "great_mute", section: "main", title: "Великий немой", desc: "Герою, который весь год загадочно молчал в углу, многозначительно хмурил брови, но всё равно как-то влиял на сюжет." },
+            { id: "silkworm_victim", section: "main", title: "Жертва шелкопряда", desc: "Самому главному моднику или моднице, чьи наряды, тюрбаны и украшения описывались дольше, чем все остальное." },
+            { id: "air_merchant", section: "main", title: "Купец воздуха", desc: "Персонажу с вечно пустым кошельком, огромными долгами или самыми сомнительными финансовыми схемами." },
+            { id: "heart_dish_breaker", section: "main", title: "Разбиватель сердец и посуды", desc: "За самую громкую ссору, истерику или драму на пустом месте." },
+            { id: "camel_waiter_main", section: "main", title: "Ждун на верблюде", desc: "Игроку с самым эпичным и долгим ожиданием отписи от соигрока, который всё-таки дождался." },
+            { id: "builders_sponsor", section: "main", title: "Главный спонсор строителей Исфахана", desc: "Персонажу, чьи покои, дворцы или мебель чаще всего ломали, сжигали или разносили в щепки во время драк и ссор." },
+            { id: "divan_tax_nightmare", section: "main", title: "Налоговый кошмар Дивана", desc: "Герою, который умудрялся уклоняться от всех податей, штрафов и законов, оставаясь безнаказанным." },
+            { id: "eternal_rider", section: "main", title: "Вечный всадник", desc: "Персонажу, который весь год провел в дороге между останами и доехал до места назначения только к финалу." },
+            { id: "friendly_fire", section: "main", title: "Гений тактики «Бей своих»", desc: "Тому, кто случайно подставил союзника, сорвал собственный гениальный план или выстрелил себе в ногу." },
+            { id: "decency_allergy", section: "main", title: "Аллергия на приличия", desc: "Герою, который нарушил максимальное количество правил этикета за один эпизод." },
+            { id: "khalvat_guest", section: "main", title: "Почетный гость хальвата", desc: "Тому, кто умудрялся вляпаться в запретную связь или оказаться в чужой опочивальне вопреки всем законам шариата и логики." },
+            { id: "baklava_supplier", section: "main", title: "Главный поставщик пахлавы и щербета", desc: "Самому доброму и заботливому персонажу, который всех утешает, кормит и поддерживает." },
+            { id: "isfahan_sun", section: "main", title: "Солнце Исфахана", desc: "Самому светлому, позитивному и жизнерадостному герою, рядом с которым теплеет даже в лютую зиму." },
+            { id: "shah_nightingale", section: "main", title: "Личный соловей Шаха", desc: "Герою с самой красивой речью, стихами или комплиментами, от которых тают сердца." },
+            { id: "hearth_keeper", section: "main", title: "Хранитель домашнего очага", desc: "Персонажу, который больше всех заботился о семье, близких и уюте в своих покоях." },
+            { id: "kitten_among_leopards", section: "main", title: "Котенок среди барсов", desc: "Самому наивному, чистому душой и трогательному герою среди суровых дворцовых интриганов." },
+            { id: "animals_friend", section: "main", title: "Лучший друг верблюдов и коней", desc: "Персонажу, который искренне любит животных больше, чем людей и политику." },
+            { id: "ostan_guardian", section: "main", title: "Ангел-хранитель остана", desc: "Герою, который весь год всех спасал, лечил, мирил и вытаскивал из передряг." },
+            { id: "brotherhood_saber_cup", section: "main", title: "Братство сабли и чаши", desc: "Лучшему дружескому дуэту, напарникам или названым братьям/сестрам проекта." },
+            { id: "blood_not_water", section: "main", title: "Кровь не вода", desc: "Самой дружной, колоритной или сплоченной семье." },
+            { id: "persia_phoenix", section: "main", title: "Феникс Персии", desc: "Персонажу, который пережил тяжелейшее падение, потери или опалу, но сумел возродиться и стать сильнее." },
+            { id: "unexpected_shift", section: "main", title: "Неожиданное преображение", desc: "Герою, чей характер за этот год изменился сильнее и интереснее всего (из скромника в лидера или из злодея в добряка)." },
+            { id: "wind_of_change", section: "main", title: "Ветер перемен", desc: "Самому непредсказуемому персонажу-авантюристу, с которым никогда не знаешь, что случится в следующем посте." },
+            { id: "east_enigma", section: "main", title: "Загадка Востока", desc: "Самому таинственному герою, чьи истинные мотивы до сих пор покрыты мраком." },
+            { id: "voice_of_conscience", section: "main", title: "Голос совести", desc: "Персонажу с самыми твердыми моральными принципами, который не прогнулся под жестокие правила." },
+            { id: "ice_and_flame", section: "main", title: "Лед и пламя", desc: "Самому яркому дуэту заклятых врагов или вечных соперников, чьи стычки держали в напряжении весь проект." },
+            { id: "inseparables", section: "main", title: "Неразлучники", desc: "Двум персонажам, которые настолько часто появлялись в эпизодах вместе, что их уже невозможно представить поодиночке." },
+            { id: "grey_wolf_silk", section: "main", title: "Серый волк в шелках", desc: "Герою с обманчиво мягкой, вежливой или безобидной внешностью, за которой скрывается стальной характер." },
+            { id: "fortune_favorite", section: "main", title: "Любимец фортуны", desc: "Персонажу, которому весь год невероятно везло: он выходил сухим из воды даже в безнадежных ситуациях." },
+            { id: "sharp_tongue", section: "main", title: "Острый язык", desc: "Главному мастеру сарказма, колкостей и язвительных ответов, способному словом ранить больнее ятагана." },
+            { id: "open_soul", section: "main", title: "Душа нараспашку", desc: "Самому искреннему, прямолинейному и честному герою, который не умеет и не хочет притворяться." },
+            { id: "tragedy_of_year", section: "main", title: "Трагедия года", desc: "Персонажу с самой тяжелой, драматичной и эмоциональной судьбой за прошедший год." },
+            { id: "discovery_of_year", section: "main", title: "Открытие года", desc: "Новому или недавно раскрывшемуся персонажу, который стремительно ворвался в сюжет и покорил игроков." },
+            { id: "tigress_mother", section: "main", title: "Мать-тигрица", desc: "Самой грозной, влиятельной и заботливой матери, которая порвет любого за своих детей." },
+            { id: "pillar_of_clan", section: "main", title: "Опора рода", desc: "Самому мудрому, строгому или любящему отцу семейства, на чьих плечах держится честь клана." },
+            { id: "pomegranate_apple", section: "main", title: "Яблоко от граната", desc: "За самую яркую, трогательную или напряженную линию «родители и дети»." },
+            { id: "clan_keeper", section: "main", title: "Хранительница рода", desc: "Матери, бабушке или старшей родственнице, которая плетет интриги ради выгодных браков и будущего своих наследников." },
+            { id: "prodigal_child", section: "main", title: "Блудный сын / непокорная дочь", desc: "Наследнику, который доставил родителям больше всего седых волос и скандалов за этот год." },
+            { id: "iron_khan", section: "main", title: "Железный хан", desc: "Самому непоколебимому правителю остана, в чьих землях царит железный порядок." },
+            { id: "ostan_parent", section: "main", title: "Отец/Мать остана", desc: "Самому справедливому и любимому народом наместнику, который искренне заботился о своих землях." },
+            { id: "divan_fox", section: "main", title: "Лис Дивана", desc: "Самому хитрому чиновнику, который умел выкрутиться из любой проверки." },
+            { id: "white_bone", section: "main", title: "Белая кость Исфахана", desc: "Самому гордому, родовитому и высокомерному аристократу, который ни на миг не забывает о знатности своего происхождения." },
+            { id: "dynasty_hope", section: "main", title: "Надежда династии", desc: "Самому подающему надежды молодому мирзе, на которого возлагают большие ожидания." },
+            { id: "storm_in_tulips", section: "main", title: "Буря в тюльпанах", desc: "Самой дерзкой, своенравной и непокорной юной особе, ломающей устои и правила старших." },
+            { id: "hidden_diamond", section: "main", title: "Скрытый алмаз", desc: "Тихому или недооцененному молодому персонажу, который внезапно раскрыл свой потенциал и удивил всех." },
+            { id: "isfahan_tempter", section: "main", title: "Искуситель Исфахана", desc: "Самому коварному соблазнителю или манипулятору, толкающему других на запретные поступки." },
+            { id: "poison_in_cup", section: "main", title: "Яд в золотой чаше", desc: "Самому хладнокровному и расчетливому злодею года, чьи планы пугали своей продуманностью." },
+            { id: "circumstance_victim", section: "main", title: "Жертва обстоятельств", desc: "Персонажу, который не хотел никаких интриг и драм, но весь год оказывался в эпицентре чужих разборок." },
+            { id: "shahrazad_tale", section: "main", title: "Сказка Шахризады", desc: "Самой красивой, гармоничной и трогательной любовной паре проекта." },
+            { id: "honey_tongue", section: "main", title: "Медовый язык Исфахана", desc: "Лучшему дипломату и переговорщику, способному уладить любой конфликт словами, а не саблей." },
+            { id: "sudden_simoom", section: "main", title: "Внезапный самум", desc: "За самый неожиданный сюжетный поворот, от которого у всех перехватило дыхание." },
+
+            { id: "camel_waiter_back", section: "backstage", title: "Ждун на верблюде", desc: "Игроку с самым эпичным и долгим ожиданием отписи от соигрока, который всё-таки дождался." },
+            { id: "night_watch", section: "backstage", title: "Ночной дозор Исфахана", desc: "Тому, кто стабильно приносит посты и флудит исключительно в 3 часа ночи." },
+            { id: "lame_donkey", section: "backstage", title: "Хромой ишак вдохновения", desc: "За самый гениальный пост, написанный в последний момент перед проверкой." },
+            { id: "memes_supplier", section: "backstage", title: "Главный поставщик мемов", desc: "Игроку, чьи шутки во флуде ломали всю историческую серьезность проекта." },
+            { id: "wiki_specialist", section: "backstage", title: "Специалист по Википедии", desc: "Тому, кто загуглил больше всего редких персидских терминов, названий тканей и блюд ради одного абзаца." },
+            { id: "water_lord", section: "backstage", title: "Повелитель «Воды»", desc: "За самый огромный пост, где персонаж просто пил чай и смотрел в окно." },
+            { id: "year_archaeologist", section: "backstage", title: "Археолог года", desc: "Игроку, который откопал и воскресил эпизод полугодовой давности, когда все уже забыли, с чего там всё началось." },
+            { id: "just_a_second", section: "backstage", title: "Госпожа «Я только на секунду»", desc: "Игроку, который зашел во флуд поздороваться, а в итоге случайно придумал новый глобальный сюжет или устроил дворцовый переворот." },
+            { id: "chaikhana_soul", section: "backstage", title: "Душа чайханы", desc: "Самому активному и дружелюбному участнику флуда, который весь год заряжал коллектив позитивом." },
+            { id: "eternal_caravan", section: "backstage", title: "Вечный караван", desc: "Самому стабильному и продуктивному игроку, который исправно писал посты весь год без пропаданий и застоев." },
+            { id: "desert_lightning", section: "backstage", title: "Молния в пустыне", desc: "Игроку с самой быстрой реакцией, который приносит ответный пост через пять минут после соигрока." },
+            { id: "many_armed_djinn", section: "backstage", title: "Многорукий джинн", desc: "Игроку, который ведет больше всего персонажей одновременно и умудряется никого не путать и всем писать." },
+            { id: "chronicles_keeper", section: "backstage", title: "Хранитель хроник", desc: "Самому дотошному знатоку сюжета и правил, который помнит все даты, родственные связи и детали еще с открытия проекта." },
+            { id: "miniatures_master", section: "backstage", title: "Мастер миниатюр", desc: "За самые короткие, но невероятно емкие, точные и атмосферные посты (когда в двух абзацах сказано больше, чем на три страницы)." },
+            { id: "glass_architect", section: "backstage", title: "Архитектор стекла", desc: "Игроку, который обожает мучить собственных персонажей и соигроков тяжелой драмой, но делает это так красиво, что невозможно оторваться." },
+            { id: "tomorrow_lord", section: "backstage", title: "Повелитель «Завтра точно напишу»", desc: "Игроку с самыми эпичными, творческими и убедительными отмазками, почему пост задерживается." },
+            { id: "eternal_reader", section: "backstage", title: "Вечный читатель", desc: "Тому, кто не всегда успевает отписаться сам, но всегда первый лайкает, комментирует и искренне переживает за чужие эпизоды." },
+            { id: "references_duty", section: "backstage", title: "Дежурный по референсам", desc: "Тому, кто регулярно скидывает во флуд музыку, картины, стихи и статьи про Персию со словами «смотрите, это же чисто наши!»." }
+        ];
+
+        let currentFilter = "all";
+        let currentSearch = "";
+        let votes = loadDraft();
+
+        function loadDraft() {
+            try { return JSON.parse(localStorage.getItem(DRAFT_STORAGE_KEY) || "{}"); }
+            catch (_) { return {}; }
+        }
+
+        function saveDraft() {
+            try { localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(votes)); }
+            catch (_) {}
+        }
+
+        function escapeAttr(val) {
+            return String(val || "")
+                .replace(/&/g, "&amp;")
+                .replace(/"/g, "&quot;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
+
+        function updateCountdown() {
+            const now = new Date();
+            const ny = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
+            const diff = Math.max(0, ny - now);
+            const days = Math.floor(diff / 86400000);
+            const hours = Math.floor((diff % 86400000) / 3600000);
+            const el = document.getElementById("yearCountdown");
+            if (el) el.textContent = `До 2027 года: ${days} дн. ${hours} ч.`;
+        }
+
+        function renderNominations() {
+            const root = document.getElementById("nominationsRoot");
+            const q = currentSearch.trim().toLowerCase();
+
+            const visible = NOMINATIONS.filter(n => {
+                if (currentFilter !== "all" && n.section !== currentFilter) return false;
+                if (!q) return true;
+                return n.title.toLowerCase().includes(q) || n.desc.toLowerCase().includes(q);
+            });
+
+            const groups = [
+                { key: "main", label: "Основные номинации" },
+                { key: "backstage", label: "Закулисные (для игроков)" }
+            ];
+
+            root.innerHTML = groups.map(g => {
+                const items = visible.filter(n => n.section === g.key);
+                if (!items.length) return "";
+
+                const cards = items.map(n => {
+                    const val = votes[n.id] || "";
+                    const filled = Boolean(val.trim());
+                    return `
+                        <article class="nom-card ${filled ? "filled" : ""}" data-id="${n.id}">
+                            <div class="nom-top">
+                                <h3 class="nom-title">${n.title}</h3>
+                                <span class="nom-seal">${filled ? "✦ Печать" : "Свободно"}</span>
+                            </div>
+                            <p class="nom-desc">${n.desc}</p>
+                            <input
+                                type="text"
+                                class="nom-input"
+                                data-nom-id="${n.id}"
+                                value="${escapeAttr(val)}"
+                                placeholder="${n.section === "backstage" ? "Имя игрока или ник..." : "Имя персонажа или пары..."}"
+                            >
+                        </article>
+                    `;
+                }).join("");
+
+                return `<h2 class="section-heading">${g.label}</h2><div class="nominations-grid">${cards}</div>`;
+            }).join("") || `<div class="nom-card" style="text-align:center;color:var(--muted);">По запросу ничего не найдено.</div>`;
+
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const filledCount = NOMINATIONS.filter(n => (votes[n.id] || "").trim()).length;
+            const total = NOMINATIONS.length;
+            document.getElementById("progressFill").style.width = `${Math.round((filledCount / total) * 100)}%`;
+            document.getElementById("progressText").textContent = `Печатей поставлено: ${filledCount} / ${total}`;
+        }
+
+        // Холст с медленными золотыми созвездиями и искрами
+        function initSkyCanvas() {
+            const canvas = document.getElementById("skyCanvas");
+            const ctx = canvas.getContext("2d");
+            let w = 0, h = 0;
+
+            const stars = Array.from({ length: 85 }, () => ({
+                x: Math.random(),
+                y: Math.random(),
+                r: 0.7 + Math.random() * 2.1,
+                speedY: 0.00018 + Math.random() * 0.00045,
+                phase: Math.random() * Math.PI * 2
+            }));
+
+            function resize() {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener("resize", resize);
+
+            let angle = 0;
+            function draw(t) {
+                angle += 0.0008;
+                ctx.clearRect(0, 0, w, h);
+
+                // Медленно вращающийся купольный орнамент
+                const cx = w * 0.5;
+                const cy = h * 0.28;
+                const maxR = Math.max(w, h) * 0.65;
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(angle);
+                ctx.strokeStyle = "rgba(212, 175, 55, 0.075)";
+                ctx.lineWidth = 1;
+                for (let i = 0; i < 12; i++) {
+                    const a = (Math.PI * 2 * i) / 12;
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(Math.cos(a) * maxR, Math.sin(a) * maxR);
+                    ctx.stroke();
+                }
+                [0.18, 0.32, 0.48].forEach(f => {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, maxR * f, 0, Math.PI * 2);
+                    ctx.stroke();
+                });
+                ctx.restore();
+
+                // Мерцающие звёзды и восходящие искры
+                for (const s of stars) {
+                    s.y -= s.speedY;
+                    if (s.y < -0.02) { s.y = 1.02; s.x = Math.random(); }
+                    const alpha = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(t * 0.002 + s.phase));
+                    ctx.fillStyle = `rgba(251, 232, 166, ${alpha.toFixed(3)})`;
+                    ctx.beginPath();
+                    ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                requestAnimationFrame(draw);
+            }
+            requestAnimationFrame(draw);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            initSkyCanvas();
+            updateCountdown();
+            setInterval(updateCountdown, 60000);
+            renderNominations();
+
+            document.getElementById("nominationsRoot").addEventListener("input", e => {
+                const el = e.target;
+                const id = el.dataset.nomId;
+                if (!id) return;
+
+                votes[id] = el.value;
+                saveDraft();
+
+                const card = el.closest(".nom-card");
+                const isFilled = Boolean(el.value.trim());
+                card.classList.toggle("filled", isFilled);
+                card.querySelector(".nom-seal").textContent = isFilled ? "✦ Печать" : "Свободно";
+                updateProgress();
+            });
+
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    currentFilter = btn.dataset.filter;
+                    renderNominations();
+                });
+            });
+
+            document.getElementById("searchInput").addEventListener("input", e => {
+                currentSearch = e.target.value;
+                renderNominations();
+            });
+
+            document.getElementById("clearDraftBtn").addEventListener("click", () => {
+                if (!confirm("Стереть все поставленные печати?")) return;
+                votes = {};
+                saveDraft();
+                renderNominations();
+            });
+
+            document.getElementById("awardsForm").addEventListener("submit", async e => {
+                e.preventDefault();
+                const statusEl = document.getElementById("submitStatus");
+                const btn = document.getElementById("submitBtn");
+
+                const answers = NOMINATIONS.map(n => ({
+                    id: n.id,
+                    section: n.section === "backstage" ? "Закулисные" : "Основные",
+                    nomination: n.title,
+                    nominee: (votes[n.id] || "").trim()
+                })).filter(a => a.nominee);
+
+                if (!answers.length) {
+                    statusEl.className = "status-msg err";
+                    statusEl.textContent = "Поставьте хотя бы одну печать в номинации.";
+                    return;
+                }
+
+                if (AWARDS_WEBHOOK_URL.includes("REPLACE_WITH_YOUR_WEB_APP_ID")) {
+                    statusEl.className = "status-msg err";
+                    statusEl.textContent = "Вставьте URL вашего Google Apps Script в AWARDS_WEBHOOK_URL.";
+                    return;
+                }
+
+                btn.disabled = true;
+                statusEl.className = "status-msg";
+                statusEl.textContent = "Свиток скрепляется золотой печатью...";
+
+                try {
+                    await fetch(AWARDS_WEBHOOK_URL, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify({
+                            year: 2026,
+                            submittedAt: new Date().toLocaleString("ru-RU", { timeZone: "Europe/Moscow" }),
+                            answers
+                        })
+                    });
+
+                    statusEl.className = "status-msg ok";
+                    statusEl.textContent = `✦ Свиток принят! Учтено голосов: ${answers.length}.`;
+                } catch (err) {
+                    console.error(err);
+                    statusEl.className = "status-msg err";
+                    statusEl.textContent = "Не удалось доставить свиток. Проверьте веб-приложение.";
+                } finally {
+                    btn.disabled = false;
+                }
+            });
+        });
+
+        window.addEventListener("click", e => {
+            if (e.target.closest("a, button, input")) return;
+            const echo = document.createElement("div");
+            echo.className = "click-echo";
+            echo.style.left = `${e.clientX}px`;
+            echo.style.top = `${e.clientY}px`;
+            document.body.appendChild(echo);
+            setTimeout(() => echo.remove(), 620);
+        });
+    </script>
+</body>
+</html>
