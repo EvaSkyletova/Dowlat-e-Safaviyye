@@ -393,6 +393,10 @@
             box-shadow: 0 18px 44px rgba(0, 0, 0, 0.78), inset 0 0 32px rgba(212, 175, 55, 0.12);
         }
 
+        .nom-card.sent {
+            border-color: rgba(150, 214, 154, 0.72);
+        }
+
         .nom-top {
             display: flex;
             justify-content: space-between;
@@ -426,6 +430,13 @@
             background: linear-gradient(135deg, #ab2430, var(--crimson));
             border-color: var(--gold-bright);
             box-shadow: 0 0 16px var(--crimson-glow);
+        }
+
+        .nom-card.sent .nom-seal {
+            color: var(--ok);
+            background: rgba(29, 107, 102, 0.34);
+            border-color: rgba(150, 214, 154, 0.8);
+            box-shadow: 0 0 14px rgba(150, 214, 154, 0.22);
         }
 
         .nom-desc {
@@ -581,6 +592,8 @@
     <script>
         const AWARDS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwE8H1LYbLgpuLwbYEnrIAvUXo5rwaXEjh2nX5fJCybFwGx5NAjCSplAw2PFuGvSFoTZg/exec";
         const DRAFT_STORAGE_KEY = "persia_awards_2026_draft_v3";
+        const SENT_STORAGE_KEY  = "persia_awards_2026_sent_v3";
+        const BALLOT_ID_KEY     = "persia_awards_2026_ballot_id";
 
         const NOMINATIONS = [
             { id: "loc_recidivist", section: "main", title: "Локация-рецидивист", desc: "Место, которое чаще других попадалось на отыгрыше прошлого." },
@@ -661,16 +674,75 @@
 
         let currentFilter = "all";
         let currentSearch = "";
-        let votes = loadDraft();
+        let votes = loadMap(DRAFT_STORAGE_KEY);
+        let sentVotes = loadMap(SENT_STORAGE_KEY);
 
-        function loadDraft() {
-            try { return JSON.parse(localStorage.getItem(DRAFT_STORAGE_KEY) || "{}"); }
+        function loadMap(key) {
+            try { return JSON.parse(localStorage.getItem(key) || "{}"); }
             catch (_) { return {}; }
         }
 
-        function saveDraft() {
-            try { localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(votes)); }
+        function saveMap(key, obj) {
+            try { localStorage.setItem(key, JSON.stringify(obj)); }
             catch (_) {}
+        }
+
+        function normVal(v) {
+            return String(v || "").trim().replace(/\s+/g, " ");
+        }
+
+        function getBallotId() {
+            try {
+                let id = localStorage.getItem(BALLOT_ID_KEY);
+                if (!id) {
+                    id = (window.crypto && crypto.randomUUID)
+                        ? crypto.randomUUID()
+                        : `b_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+                    localStorage.setItem(BALLOT_ID_KEY, id);
+                }
+                return id;
+            } catch (_) {
+                return `b_session_${Date.now()}`;
+            }
+        }
+
+        function getPendingAnswers() {
+            return NOMINATIONS
+                .map(n => {
+                    const current = normVal(votes[n.id]);
+                    const alreadySent = normVal(sentVotes[n.id]);
+                    if (!current || current === alreadySent) return null;
+                    return {
+                        id: n.id,
+                        section: n.section === "backstage" ? "Закулисные" : "Основные",
+                        nomination: n.title,
+                        nominee: current
+                    };
+                })
+                .filter(Boolean);
+        }
+
+        function refreshSubmitState(preserveFeedback = false) {
+            const statusEl = document.getElementById("submitStatus");
+            const btn = document.getElementById("submitBtn");
+            const pending = getPendingAnswers();
+            const hasAnySent = Object.values(sentVotes).some(v => normVal(v));
+
+            if (pending.length === 0 && hasAnySent) {
+                btn.disabled = true;
+                if (!preserveFeedback) {
+                    statusEl.className = "status-msg";
+                    statusEl.textContent = "Все заполненные голоса уже отправлены. Допишите новые или измените старые.";
+                }
+            } else {
+                btn.disabled = false;
+                if (!preserveFeedback) {
+                    statusEl.className = "status-msg";
+                    statusEl.textContent = pending.length
+                        ? `К отправке новых/изменённых голосов: ${pending.length}.`
+                        : "Свиток готов к отправке в казну итогов.";
+                }
+            }
         }
 
         function escapeAttr(val) {
@@ -711,20 +783,22 @@
                 if (!items.length) return "";
 
                 const cards = items.map(n => {
-                    const val = votes[n.id] || "";
-                    const filled = Boolean(val.trim());
+                    const rawVal = votes[n.id] || "";
+                    const filled = Boolean(normVal(rawVal));
+                    const isSentSame = filled && normVal(rawVal) === normVal(sentVotes[n.id]);
+                    const sealText = isSentSame ? "✓ Отправлено" : (filled ? "✦ Печать" : "Свободно");
                     return `
-                        <article class="nom-card ${filled ? "filled" : ""}" data-id="${n.id}">
+                        <article class="nom-card ${filled ? "filled" : ""} ${isSentSame ? "sent" : ""}" data-id="${n.id}">
                             <div class="nom-top">
                                 <h3 class="nom-title">${n.title}</h3>
-                                <span class="nom-seal">${filled ? "✦ Печать" : "Свободно"}</span>
+                                <span class="nom-seal">${sealText}</span>
                             </div>
                             <p class="nom-desc">${n.desc}</p>
                             <input
                                 type="text"
                                 class="nom-input"
                                 data-nom-id="${n.id}"
-                                value="${escapeAttr(val)}"
+                                value="${escapeAttr(rawVal)}"
                                 placeholder="${n.section === "backstage" ? "Имя игрока или ник..." : "Имя персонажа или пары..."}"
                             >
                         </article>
@@ -735,10 +809,11 @@
             }).join("") || `<div class="nom-card" style="text-align:center;color:var(--muted);">По запросу ничего не найдено.</div>`;
 
             updateProgress();
+            refreshSubmitState(true);
         }
 
         function updateProgress() {
-            const filledCount = NOMINATIONS.filter(n => (votes[n.id] || "").trim()).length;
+            const filledCount = NOMINATIONS.filter(n => normVal(votes[n.id])).length;
             const total = NOMINATIONS.length;
             document.getElementById("progressFill").style.width = `${Math.round((filledCount / total) * 100)}%`;
             document.getElementById("progressText").textContent = `Печатей поставлено: ${filledCount} / ${total}`;
@@ -770,7 +845,6 @@
                 angle += 0.0008;
                 ctx.clearRect(0, 0, w, h);
 
-                // Медленно вращающийся купольный орнамент
                 const cx = w * 0.5;
                 const cy = h * 0.28;
                 const maxR = Math.max(w, h) * 0.65;
@@ -793,7 +867,6 @@
                 });
                 ctx.restore();
 
-                // Мерцающие звёзды и восходящие искры
                 for (const s of stars) {
                     s.y -= s.speedY;
                     if (s.y < -0.02) { s.y = 1.02; s.x = Math.random(); }
@@ -814,6 +887,7 @@
             updateCountdown();
             setInterval(updateCountdown, 60000);
             renderNominations();
+            refreshSubmitState(false);
 
             document.getElementById("nominationsRoot").addEventListener("input", e => {
                 const el = e.target;
@@ -821,13 +895,16 @@
                 if (!id) return;
 
                 votes[id] = el.value;
-                saveDraft();
+                saveMap(DRAFT_STORAGE_KEY, votes);
 
                 const card = el.closest(".nom-card");
-                const isFilled = Boolean(el.value.trim());
-                card.classList.toggle("filled", isFilled);
-                card.querySelector(".nom-seal").textContent = isFilled ? "✦ Печать" : "Свободно";
+                const filled = Boolean(normVal(el.value));
+                const isSentSame = filled && normVal(el.value) === normVal(sentVotes[id]);
+                card.classList.toggle("filled", filled);
+                card.classList.toggle("sent", isSentSame);
+                card.querySelector(".nom-seal").textContent = isSentSame ? "✓ Отправлено" : (filled ? "✦ Печать" : "Свободно");
                 updateProgress();
+                refreshSubmitState(false);
             });
 
             document.querySelectorAll(".filter-btn").forEach(btn => {
@@ -845,10 +922,13 @@
             });
 
             document.getElementById("clearDraftBtn").addEventListener("click", () => {
-                if (!confirm("Стереть все поставленные печати?")) return;
+                if (!confirm("Стереть все поставленные печати и отметку об отправке?")) return;
                 votes = {};
-                saveDraft();
+                sentVotes = {};
+                saveMap(DRAFT_STORAGE_KEY, votes);
+                saveMap(SENT_STORAGE_KEY, sentVotes);
                 renderNominations();
+                refreshSubmitState(false);
             });
 
             document.getElementById("awardsForm").addEventListener("submit", async e => {
@@ -856,16 +936,11 @@
                 const statusEl = document.getElementById("submitStatus");
                 const btn = document.getElementById("submitBtn");
 
-                const answers = NOMINATIONS.map(n => ({
-                    id: n.id,
-                    section: n.section === "backstage" ? "Закулисные" : "Основные",
-                    nomination: n.title,
-                    nominee: (votes[n.id] || "").trim()
-                })).filter(a => a.nominee);
-
-                if (!answers.length) {
+                const deltaAnswers = getPendingAnswers();
+                if (!deltaAnswers.length) {
                     statusEl.className = "status-msg err";
-                    statusEl.textContent = "Поставьте хотя бы одну печать в номинации.";
+                    statusEl.textContent = "Нет новых или изменённых голосов для отправки.";
+                    refreshSubmitState(true);
                     return;
                 }
 
@@ -874,6 +949,20 @@
                     statusEl.textContent = "Вставьте URL вашего Google Apps Script в AWARDS_WEBHOOK_URL.";
                     return;
                 }
+
+                // Собираем полный актуальный бюллетень, чтобы Code.gs мог заменить строки этого ballotId без дублей
+                const fullAnswers = NOMINATIONS
+                    .map(n => {
+                        const val = normVal(votes[n.id]);
+                        if (!val) return null;
+                        return {
+                            id: n.id,
+                            section: n.section === "backstage" ? "Закулисные" : "Основные",
+                            nomination: n.title,
+                            nominee: val
+                        };
+                    })
+                    .filter(Boolean);
 
                 btn.disabled = true;
                 statusEl.className = "status-msg";
@@ -886,18 +975,25 @@
                         headers: { "Content-Type": "text/plain;charset=utf-8" },
                         body: JSON.stringify({
                             year: 2026,
+                            ballotId: getBallotId(),
                             submittedAt: new Date().toLocaleString("ru-RU", { timeZone: "Europe/Moscow" }),
-                            answers
+                            answers: fullAnswers
                         })
                     });
 
+                    for (const a of fullAnswers) {
+                        sentVotes[a.id] = a.nominee;
+                    }
+                    saveMap(SENT_STORAGE_KEY, sentVotes);
+
                     statusEl.className = "status-msg ok";
-                    statusEl.textContent = `✦ Свиток принят! Учтено голосов: ${answers.length}.`;
+                    statusEl.textContent = `✦ Свиток принят! Новых/изменённых голосов: ${deltaAnswers.length}.`;
+                    renderNominations();
+                    refreshSubmitState(true);
                 } catch (err) {
                     console.error(err);
                     statusEl.className = "status-msg err";
                     statusEl.textContent = "Не удалось доставить свиток. Проверьте веб-приложение.";
-                } finally {
                     btn.disabled = false;
                 }
             });
