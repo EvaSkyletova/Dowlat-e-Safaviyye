@@ -55,7 +55,7 @@
     min-height: 100vh;
     background: var(--bg) !important;
     color: var(--text);
-    background-image: 
+    background-image:
         radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
         linear-gradient(to bottom, #161618, #0b0b0d);
     overflow-x: hidden;
@@ -383,6 +383,13 @@
     line-height: 1.5;
   }
 
+  .fb-period {
+    color: var(--gold-soft);
+    font-size: 12.5px;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
   .fb-location {
     color: var(--muted);
     font-size: 13.5px;
@@ -414,7 +421,12 @@
     box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
   }
 
-  #no-results {
+  .fb-link-btn.disabled {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  #status-message {
     display: none;
     text-align: center;
     color: var(--muted);
@@ -506,7 +518,7 @@
     <!-- ОСНОВНОЙ КОНТЕЙНЕР -->
     <div class="wrap">
       <div class="archive-container">
-        
+
         <!-- Шапка -->
         <div class="archive-header">
             <h1 class="archive-title">Свитки Памяти</h1>
@@ -516,773 +528,170 @@
         <!-- Поиск и Навигация -->
         <div class="controls-panel">
             <div class="search-wrapper">
-                <input type="text" id="fb-search" class="search-input" placeholder="Введите имя персонажа или город для поиска..." onkeyup="applyFilters()">
+                <input type="text" id="fb-search" class="search-input" placeholder="Введите имя персонажа, период или город для поиска..." oninput="applyFilters()">
             </div>
-            <div class="fast-navigation">
-                <div class="nav-tag" onclick="filterByYear('1613', this)">1613</div>
-                <div class="nav-tag" onclick="filterByYear('1620', this)">1620</div>
-                <div class="nav-tag" onclick="filterByYear('1625', this)">1625</div>
-                <div class="nav-tag" onclick="filterByYear('1627', this)">1627</div>
-                <div class="nav-tag" onclick="filterByYear('1628', this)">1628</div>
-                <div class="nav-tag" onclick="filterByYear('1629', this)">1629</div>
-                <div class="nav-tag" onclick="filterByYear('1630', this)">1630</div>
-                <div class="nav-tag" onclick="filterByYear('1631', this)">1631</div>
-                <div class="nav-tag" onclick="filterByYear('1632', this)">1632</div>
-                <div class="nav-tag" onclick="filterByYear('1633', this)">1633</div>
-                <div class="nav-tag" onclick="filterByYear('1635', this)">1635</div>
-                <div class="nav-tag" onclick="filterByYear('1637', this)">1637</div>
-                <div class="nav-tag" onclick="filterByYear('1640', this)">1640</div>
-                <div class="nav-tag" onclick="filterByYear('1644', this)">1644</div>
-                <div class="nav-tag" onclick="filterByYear('1645', this)">1645</div>
-                <div class="nav-tag" onclick="filterByYear('nodate', this)">Без даты</div>
-            </div>
+            <div class="fast-navigation" id="fast-navigation"></div>
         </div>
 
-        <div id="no-results">Совпадений не найдено. Попробуйте изменить запрос.</div>
-
-        <!-- 1613 -->
-        <div class="year-section" data-year="1613">
-            <div class="year-title">1613</div>
-            <div class="fb-table">
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Исмихан-ханым, Хан-шахи бану Мехрангиз</div>
-                    <div class="fb-cell fb-location">Крым</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_47212966" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шах-ан-шахи Симузар, Сабирин Ханым-бану</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_47178900" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шейх Савалан, Шейх Алекбер</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_47178905" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шейх Теймур-Амин, Саадет Ханум-бегим</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_47272440" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 1620 -->
-        <div class="year-section" data-year="1620">
-            <div class="year-title">1620</div>
-            <div class="fb-table">
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шейх Мири-Мурад, Ясемин-Таджлы Ханум-бегим</div>
-                    <div class="fb-cell fb-location">Ардебиль</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_48625684" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 1625 -->
-        <div class="year-section" data-year="1625">
-            <div class="year-title">1625</div>
-            <div class="fb-table">
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Перихан Ханум-бегим, Фериде-хатун</div>
-                    <div class="fb-cell fb-location">Лурестан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_48996796" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 1627 -->
-        <div class="year-section" data-year="1627">
-            <div class="year-title">1627</div>
-            <div class="fb-table">
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Товусур Ханус-бегим, Давлет-эфенди</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_48753208" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 1628 -->
-        <div class="year-section" data-year="1628">
-            <div class="year-title">1628</div>
-            <div class="fb-table">
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шах-и-бегим Зумруд, Макпал Шах-бану</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_48756397" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 1629 -->
-        <div class="year-section" data-year="1629">
-            <div class="year-title">1629</div>
-            <div class="fb-table">
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Мювведет Ханум-бегим, Кохинур Гёзде-хатун</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_49088120" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Симузар Валиде-кадын, Шади Улья-бегим</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_49452457" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Тахмасп Сефеви, Кетеван Багратиони</div>
-                    <div class="fb-cell fb-location">Кахетия</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_48752398" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шейх Джафар и Сайна Ханум-бегим</div>
-                    <div class="fb-cell fb-location">Систан и Белуджистан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_52715127" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Ясемин-Таджлы Ханум-бегим, Товусур Ханум-бегим</div>
-                    <div class="fb-cell fb-location">Ардебиль</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_48928935" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 1630 -->
-        <div class="year-section" data-year="1630">
-            <div class="year-title">1630</div>
-            <div class="fb-table">
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Кохинур-хатун, Мави Лале-ханум</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_51118858" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Малахат Шах-бану, Макпал Шах-бану</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_49863639" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Разие Ханум-бегим, Сайе-Дельбар Ханым</div>
-                    <div class="fb-cell fb-location">Лурестан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_49105086" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Сайе Ханум-бегим, Джавидан-хатун</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_49405386" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Сафие Ханум-бегим, Сибель Ханум, Умай Ханум-бегим, Хайзуран Улья-бегим, Симузар Валиде-кадын, Кетеван Ханум-бегим, Товусур Ханум-бегим, Мак-и-Мелек Шах-бану, Ильсияр-Гюлай Шах-бану, Макпал-Талия Шах-бану</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_49243522" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Симин Шах-бану, Эсмерай Хатун</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_49178834" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Туре-мирза, Зейнеп Ханым-бану</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_49405786" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Туре-мирза, Макпал Шах-бану</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_49200324" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шади Уста-хатун, Эсмерай Уста-хатун</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_49224440" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шах-ан-шах Мохаммед, Сибель Ханум-бегим</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_49405383" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шах-ан-шах Мохаммед, Симин Шах-бану</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_49917208" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шейх Боран, Имтисаль Ханум-бегим</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_49067012" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шейх Джафар, Шейх Хандамир</div>
-                    <div class="fb-cell fb-location">Систан и Белуджистан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_52774531" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шейх Хандамир, Саади Чехарленг</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_49188213" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 1631 -->
-        <div class="year-section" data-year="1631">
-            <div class="year-title">1631</div>
-            <div class="fb-table">
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Акбану Улья-бегим, Шади Улья-бегим</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_51185373" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Туре-мирза, Зейнеп Ханым-бану</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_51309947" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шейх Саади, Джавидан-хатун</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_49405389" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 1632 -->
-        <div class="year-section" data-year="1632">
-            <div class="year-title">1632</div>
-            <div class="fb-table">
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Акбану Улья-бегим, Мави-Лале-ханум</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_52339559" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Камиль Бидлиси, Мехтам-Бахраман Бидлиси</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_52639313" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Мювведет Ханум-бегим, Сафие Ханум-бегим</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_50781428" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Симин Шах-бану, Шади Улья-бегим</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_52666483" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шах-ан-шах Мохаммед, Шах-ан-шахи Рухангиз</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_49435499" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шах-ан-шахи Рухангиз, Кетеван Ханым-бану</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_50926657" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шейх Аяз, Мак-и-Мелек Шах-бану</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_50511442" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шейх Аяз, Сафие Ханум-бегим</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_50782963" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шейх Илькин, Мювведет Ханум-бегим</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_51521146" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шейх Илькин, Талья-Макпал Шах-бану</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_49792096" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шейх Мири-Мурад, Шейх Саади</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_51550695" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Джафар Текели, Джухейна Текели</div>
-                    <div class="fb-cell fb-location">Систан и Белуджистан</div>
-                    <div class="fb-cell"><a href="https://vk.ru/topic-182656984_52694417" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 1633 -->
-        <div class="year-section" data-year="1633">
-            <div class="year-title">1633</div>
-            <div class="fb-table">
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Джухейна Ханум-бегим, Сайна Ханум-бегим</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_53235368" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Хаканшах Али, Мухаммад Бидлиси</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_52504525" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шах-ан-шах Мохаммед, Малахат Шах-бану</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_53651819" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 1635 -->
-        <div class="year-section" data-year="1635">
-            <div class="year-title">1635</div>
-            <div class="fb-table">
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Разие Ханум-бегим, Джавидан-хатун</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_53246623" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шах-ан-шах Мохаммед, Фарид-бей</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_53678793" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шах-ан-шах Мохаммед, Шади Улья-бегим</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_53678796" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шейх Джафар, Сайна Ханум-бегим</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_56893798" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шейх Джафар, Фарид Фавадари</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_58426277" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 1637 -->
-        <div class="year-section" data-year="1637">
-            <div class="year-title">1637</div>
-            <div class="fb-table">
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Малахат Шах-бану, Бутадже Айшель-ханум</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_59931127" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 1640 -->
-        <div class="year-section" data-year="1640">
-            <div class="year-title">1640</div>
-            <div class="fb-table">
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Хусейн Амир-эфенди, Камиль Бидлиси</div>
-                    <div class="fb-cell fb-location">Лагерь персидских войск</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_63792296" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 1644 -->
-        <div class="year-section" data-year="1644">
-            <div class="year-title">1644</div>
-            <div class="fb-table">
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Алаэддин Амир-эфенди, Акиле-хатун</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_55861778" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Джухейна Ханум-бегим, Элахез-Хити Ханум-бегим</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_54068724" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Мави-Лале Ханум, Орхан-Физули Баят</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_56004423" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Нариман-Мирза, Мансур Амир-эфенди</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_54066469" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Нариман-мирза, Наргес-хатун</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_55694203" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Нариман-мирза, Нурхаят Шах-бану</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_55928466" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Нариман-мирза, Пери Хайран-хатун</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_54055310" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Нариман-мирза, Рахман Имирлу</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_55832907" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Нариман-мирза, Сефи-мирза, Эльдениз-мирза</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_54047789" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Нариман-мирза, Фарид-бей</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_55918958" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Нариман-мирза, Хафсанур Шах-бану</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_55875272" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Нариман-мирза, Царсе Шах-заде</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_55975230" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Нариман-мирза, Шади Улья-бегим</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_54049531" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Пери Хайран-хатун, Наргес-хатун</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_55369288" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Танзиля Шах-бану, Хафсанур Шах-бану, Хюр-ан-Ниса Шах-бану, Ситтишах-ханум</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_54066526" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Товусур Ханум, Инайат Ханум</div>
-                    <div class="fb-cell fb-location">Хамадан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_55985776" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Товусур Ханум-бегим, Камиль Бидлиси</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_54052811" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Халид Амир-эфенди, Берин-хатун</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_56305265" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Хафсанур Шах-бану, Арслан Амир-эфенди</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_54070461" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Хюр-ан-Ниса Шах-бану, Царсе Шах-заде</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_55965810" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шейх Аббас, Нариман-мирза</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_54073931" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 1645 -->
-        <div class="year-section" data-year="1645">
-            <div class="year-title">1645</div>
-            <div class="fb-table">
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Алаэддин Амир-эфенди, Арслан Амир-эфенди</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_55985450" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Алаэддин Амир-эфенди, Нур-Джахан Ханум</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_55951077" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Алаэддин Амир-эфенди, Ширин-хатун</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_55978944" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Арслан Амир-эфенди, Хафсанур Шах-бану</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_55984760" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Джаваншир Амир-эфенди, Эльдениз-мирза</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_57074163" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Джессамин Ханум-бегим, Джахан-Зейнеп-ханум</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_55946891" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Зулейка аль-Саламат Баш-ханым, Карахан Ханум</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_56057993" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Зулейка аль-Саламат Баш-ханым, Марджана-хатун</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_65690351" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Камиль Бидлиси, Ширин-хатун</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_55915340" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Карахан-ханум, Берин-хатун</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_56060752" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Мейлишах Шах-бану, Рузи Амир-эфенди</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_55944110" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Нариман Баш-мирза, Зулейка аль-Саламат Баш-ханым</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_55974657" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Нариман-мирза, Наргес-хатун</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_55974659" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Нурхаят Шах-бану, Халид Амир-эфенди</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_55983278" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Рахман Имирлу, Царсе Шах-заде</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_58592340" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Туре-Муратшах Бей-эфенди, Бутадже Айшель-ханум</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_54102896" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Хюр-ан-Ниса Шах-бану, Рахман Имирлу</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_56028955" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шах-ан-шахи Рухангиз, Кетеван-ханым</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_55500941" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шейх Боран, Джессамин Ханум-бегим</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_59590918" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шейх Боран, Халид Амир-эфенди</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_54128476" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                
-                <!-- НОВЫЕ ЗАПИСИ -->
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Салтанат Баят, Алекбер Баят</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_66923305" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шади Улья-бегим, Марджана-хатун</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_66925621" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Джаваншир Румлу, Ханин-хатун</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_66930253" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Усман-ад-Дин Каратурлу, Рузи Каджар</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_66930289" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Хайзуран Сефеви, Солейман Сефеви</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_67064855" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Джахангир Румлу, Карахан Румлу</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_67064884" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шах-ан-шах Нариман, Нурхаят Сефеви</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_67084662" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Алаэддин Шамлу, Джухейна Шамлу</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_67084673" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Дашдемир Румлу, Джаваншир Румлу, Эльдениз Сефеви</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_67084631" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Алаэддин Шамлу, Теймур-Амин Устаджлы</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_67117124" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Асиль-Муна Чехарленг, Джавидан Лейла Чехарленг</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.ru/topic-182656984_67142727" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Кайя Каджар, Фарид Фавадари</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.ru/topic-182656984_67153554" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Зулейка аль-Саламат Чехарленг, Асиль-Муна Чехарленг</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.ru/topic-182656984_67153566" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Теймур-Амин Устаджлы, Бутадже-Айшель Каратурлу</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.ru/topic-182656984_67154743" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Фарид Фавадари, Аль-Камиль бин Мухаммад Бидлиси</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.ru/topic-182656984_67190661" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Саади Чехарленг, Зулейка аль-Саламат Чехарленг</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.ru/topic-182656984_67190687" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Савалан Устаджлы, Джандемир Румлу</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.ru/topic-182656984_67239788" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Бика-Рухангиз Баят, Мейлишах Каджар</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.ru/topic-182656984_67276407" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Сафие Баят, Аббас Баят</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.ru/topic-182656984_67276449" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Инджи Севиленай Зулькадар, Мах-и-Мелек Текели</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.ru/topic-182656984_67384699" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Бика-Рухангиз Баят, Наргес Хатун</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.ru/topic-182656984_67398368" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Хафсанур Сефеви, Царсе Сефеви</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.ru/topic-182656984_67398267" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Хафсанур Сефеви, Марджана-хатун</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.ru/topic-182656984_67565947" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Рузи Каджар, Асиль-Муна Чехарленг</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.ru/topic-182656984_67561631" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Нуширеван Белгюзар Хафтленг, Бахтияр Чехарленг</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.ru/topic-182656984_67561635" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Без даты -->
-        <div class="year-section" data-year="nodate">
-            <div class="year-title">Без даты</div>
-            <div class="fb-table">
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Мювведет Ханум-бегим, Шейх Илькин</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_49192533" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Мювведет Ханум-бегим, Шейх Хандамир</div>
-                    <div class="fb-cell fb-location">Неизвестно</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_49192532" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Товусур Ханум-бегим, Баллысылу Гёзде-хатун</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_48755890" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-                <div class="fb-row">
-                    <div class="fb-cell fb-participants">Шейх Дашдемир, Умай Ханум-бегим</div>
-                    <div class="fb-cell fb-location">Исфахан</div>
-                    <div class="fb-cell"><a href="https://vk.com/topic-182656984_47178916" target="_blank" class="fb-link-btn">Открыть</a></div>
-                </div>
-            </div>
-        </div>
+        <div id="status-message"></div>
+        <div id="archive-sections"></div>
 
       </div>
     </div>
 
-    <!-- СКРИПТ УМНОЙ ИНТЕРАКТИВНОЙ НАВИГАЦИИ И ПОИСКА -->
+    <!-- ЗАГРУЗКА ИЗ GOOGLE APPS SCRIPT, НАВИГАЦИЯ И ПОИСК -->
     <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzB0wfrUrMcM8VBf6HrY9sLYSEDl4EjP-0WruqFS9vz2smVoxlgl1mvf-AwQViyWy_q/exec';
+        const NO_DATE_KEY = 'Без даты';
+
         let currentYearFilter = null;
 
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function sanitizeUrl(url) {
+            const trimmed = String(url ?? '').trim();
+            return /^https?:\/\//i.test(trimmed) ? trimmed : '';
+        }
+
+        function normalizeYear(rawYear) {
+            const cleaned = String(rawYear ?? '').trim();
+            if (!cleaned || /^(без\s*даты|nodate)$/i.test(cleaned)) {
+                return { key: NO_DATE_KEY, label: NO_DATE_KEY };
+            }
+            return { key: cleaned, label: cleaned };
+        }
+
+        function setStatus(text) {
+            const el = document.getElementById('status-message');
+            if (!text) {
+                el.style.display = 'none';
+                el.textContent = '';
+            } else {
+                el.style.display = 'block';
+                el.textContent = text;
+            }
+        }
+
+        async function loadFlashbacks() {
+            setStatus('Загрузка свитков...');
+
+            try {
+                const url = `${SCRIPT_URL}?t=${Date.now()}`;
+                const response = await fetch(url, { cache: 'no-store' });
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                const data = await response.json();
+                const rawItems = Array.isArray(data) ? data : (data.items || []);
+
+                if (data && data.ok === false) {
+                    throw new Error(data.error || 'Ошибка скрипта');
+                }
+
+                const items = rawItems
+                    .map(row => {
+                        const candidateYear = row.yearLabel ?? row.year ?? row.yearKey;
+                        const yearInfo = normalizeYear(candidateYear);
+                        return {
+                            yearKey: yearInfo.key,
+                            yearLabel: yearInfo.label,
+                            period: String(row.period ?? '').trim(),
+                            participants: String(row.participants ?? '').trim(),
+                            location: String(row.location ?? '').trim() || 'Неизвестно',
+                            link: sanitizeUrl(row.link)
+                        };
+                    })
+                    .filter(item => item.participants || item.link);
+
+                renderArchive(items);
+                setStatus(items.length ? '' : 'Записей пока нет.');
+            } catch (err) {
+                console.error(err);
+                setStatus('Не удалось загрузить флэшбеки. Проверьте доступ.');
+            }
+        }
+
+        function renderArchive(items) {
+            const navEl = document.getElementById('fast-navigation');
+            const sectionsEl = document.getElementById('archive-sections');
+
+            const grouped = new Map();
+            for (const item of items) {
+                if (!grouped.has(item.yearKey)) {
+                    grouped.set(item.yearKey, { label: item.yearLabel, items: [] });
+                }
+                grouped.get(item.yearKey).items.push(item);
+            }
+
+            const sortedKeys = Array.from(grouped.keys()).sort((a, b) => {
+                if (a === NO_DATE_KEY) return 1;
+                if (b === NO_DATE_KEY) return -1;
+                const numA = Number(a);
+                const numB = Number(b);
+                if (!Number.isNaN(numA) && !Number.isNaN(numB)) return numA - numB;
+                return a.localeCompare(b, 'ru');
+            });
+
+            navEl.innerHTML = sortedKeys.map(key => {
+                const label = grouped.get(key).label;
+                return `<div class="nav-tag" onclick="filterByYear('${escapeHtml(key)}', this)">${escapeHtml(label)}</div>`;
+            }).join('');
+
+            sectionsEl.innerHTML = sortedKeys.map(key => {
+                const group = grouped.get(key);
+                const rowsHtml = group.items.map(item => {
+                    const periodHtml = item.period
+                        ? `<div class="fb-period">${escapeHtml(item.period)}</div>`
+                        : '';
+                    const btnHtml = item.link
+                        ? `<a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="fb-link-btn">Открыть</a>`
+                        : `<span class="fb-link-btn disabled">Нет ссылки</span>`;
+
+                    return `
+                        <div class="fb-row">
+                            <div class="fb-cell fb-participants">
+                                ${escapeHtml(item.participants)}
+                                ${periodHtml}
+                            </div>
+                            <div class="fb-cell fb-location">${escapeHtml(item.location)}</div>
+                            <div class="fb-cell">${btnHtml}</div>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="year-section" data-year="${escapeHtml(key)}">
+                        <div class="year-title">${escapeHtml(group.label)}</div>
+                        <div class="fb-table">${rowsHtml}</div>
+                    </div>
+                `;
+            }).join('');
+
+            if (currentYearFilter && !grouped.has(currentYearFilter)) {
+                currentYearFilter = null;
+            }
+            applyFilters();
+        }
+
         function filterByYear(year, element) {
-            const tags = document.getElementsByClassName("nav-tag");
-            const wasActive = element.classList.contains("active");
+            const tags = document.getElementsByClassName('nav-tag');
+            const wasActive = element.classList.contains('active');
 
             for (let i = 0; i < tags.length; i++) {
-                tags[i].classList.remove("active");
+                tags[i].classList.remove('active');
             }
 
             if (wasActive) {
                 currentYearFilter = null;
             } else {
-                element.classList.add("active");
+                element.classList.add('active');
                 currentYearFilter = year;
             }
 
@@ -1290,62 +699,55 @@
         }
 
         function applyFilters() {
-            const searchQuery = document.getElementById("fb-search").value.toLowerCase().trim();
-            const sections = document.getElementsByClassName("year-section");
-            const noResults = document.getElementById("no-results");
+            const searchQuery = document.getElementById('fb-search').value.toLowerCase().trim();
+            const sections = document.getElementsByClassName('year-section');
             let totalVisibleRows = 0;
 
-            if (!currentYearFilter && searchQuery === "") {
+            if (!currentYearFilter && searchQuery === '') {
                 for (let i = 0; i < sections.length; i++) {
-                    sections[i].style.display = "none";
+                    sections[i].style.display = 'none';
                 }
-                noResults.style.display = "none";
+                setStatus('');
                 return;
             }
 
             for (let i = 0; i < sections.length; i++) {
                 const section = sections[i];
-                const sectionYear = section.getAttribute("data-year");
-                const rows = section.getElementsByClassName("fb-row");
+                const sectionYear = section.getAttribute('data-year');
+                const rows = section.getElementsByClassName('fb-row');
                 let visibleRowsInSection = 0;
 
-                const matchesYear = currentYearFilter 
-                    ? (sectionYear === currentYearFilter) 
-                    : true;
+                const matchesYear = currentYearFilter ? (sectionYear === currentYearFilter) : true;
 
                 if (matchesYear) {
                     for (let j = 0; j < rows.length; j++) {
                         const row = rows[j];
-                        const participants = row.querySelector(".fb-participants").textContent.toLowerCase();
-                        const location = row.querySelector(".fb-location").textContent.toLowerCase();
-
-                        if (searchQuery === "" || participants.includes(searchQuery) || location.includes(searchQuery)) {
-                            row.style.display = ""; 
+                        const text = row.textContent.toLowerCase();
+                        if (searchQuery === '' || text.includes(searchQuery)) {
+                            row.style.display = '';
                             visibleRowsInSection++;
                             totalVisibleRows++;
                         } else {
-                            row.style.display = "none"; 
+                            row.style.display = 'none';
                         }
                     }
                 } else {
                     for (let j = 0; j < rows.length; j++) {
-                        rows[j].style.display = "none";
+                        rows[j].style.display = 'none';
                     }
                 }
 
-                if (matchesYear && (searchQuery === "" ? true : visibleRowsInSection > 0)) {
-                    section.style.display = "block";
-                } else {
-                    section.style.display = "none";
-                }
+                section.style.display = (matchesYear && (searchQuery === '' || visibleRowsInSection > 0)) ? 'block' : 'none';
             }
 
-            if (totalVisibleRows === 0 && searchQuery !== "") {
-                noResults.style.display = "block";
+            if (totalVisibleRows === 0 && searchQuery !== '') {
+                setStatus('Совпадений не найдено. Попробуйте изменить запрос.');
             } else {
-                noResults.style.display = "none";
+                setStatus('');
             }
         }
+
+        loadFlashbacks();
     </script>
 </body>
 </html>
