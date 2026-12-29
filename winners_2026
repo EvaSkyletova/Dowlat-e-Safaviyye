@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <link rel="icon" type="image/png" href="leo.png">
+    <title>Итоги Года 2026 — Dowlat-e Safaviyye</title>
+    <style>
+        @font-face {
+            font-family: 'Yipes';
+            src: url('yipes-regular.otf') format('opentype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        :root {
+            --gold-dark: #7a5806;
+            --gold: #d4af37;
+            --gold-light: #fbe8a6;
+            --gold-bright: #fff5cf;
+            --gold-soft: #c5a059;
+            --crimson: #7c1d24;
+            --crimson-glow: rgba(186, 42, 56, 0.44);
+            --turquoise: #1d6b66;
+            --text: #f5efe0;
+            --muted: #b8ad94;
+            --line: rgba(212, 175, 55, 0.34);
+            --line-strong: rgba(251, 232, 166, 0.78);
+            --bg: #08070a;
+            --panel-dark: rgba(11, 10, 14, 0.94);
+        }
+
+        body, *, a, button, input, select, textarea, option, optgroup {
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2l18 10-8 3-4 7z' fill='%23fbe8a6' stroke='%238c6a08' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E"), auto !important;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            font-family: Georgia, "Times New Roman", serif !important;
+            font-style: normal !important;
+        }
+
+        .page-title {
+            font-family: 'Yipes', Georgia, serif !important;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            color: var(--text);
+            background-color: var(--bg) !important;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        /* Движущийся фон купола и созвездий */
+        #skyCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .velvet-aurora {
+            position: fixed;
+            inset: -18%;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse 46% 36% at 24% 22%, rgba(138, 28, 38, 0.26), transparent 70%),
+                radial-gradient(ellipse 48% 38% at 78% 28%, rgba(212, 175, 55, 0.18), transparent 72%),
+                radial-gradient(ellipse 52% 42% at 55% 84%, rgba(29, 107, 102, 0.18), transparent 75%);
+            filter: blur(28px);
+            animation: auroraDrift 22s ease-in-out infinite alternate;
+        }
+
+        @keyframes auroraDrift {
+            0% { transform: translate3d(-2%, -2%, 0) scale(1); }
+            50% { transform: translate3d(2.5%, 1.5%, 0) scale(1.06); }
+            100% { transform: translate3d(-1.5%, 3%, 0) scale(1.03); }
+        }
+
+        .click-echo {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            border: 2px solid var(--gold-light);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            animation: echoPulse 0.65s cubic-bezier(0, 0.2, 0.8, 1) forwards;
+            z-index: 999999;
+        }
+
+        @keyframes echoPulse {
+            0% { width: 12px; height: 12px; opacity: 1; box-shadow: 0 0 18px var(--gold-light), 0 0 32px var(--gold); }
+            100% { width: 104px; height: 104px; opacity: 0; box-shadow: 0 0 42px rgba(251, 232, 166, 0); }
+        }
+
+        * { scrollbar-width: thin; scrollbar-color: var(--gold-dark) transparent; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+        /* ШАПКА САЙТА (без «Итоги 2026» после Летописи) */
+        .site-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px 20px;
+            border-bottom: 2px solid var(--line);
+            background: rgba(11, 10, 14, 0.86);
+            backdrop-filter: blur(16px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 10px 34px rgba(0, 0, 0, 0.84);
+        }
+
+        .site-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-logo { height: 50px; width: auto; margin-right: 15px; transition: transform 0.3s ease; }
+        .nav-logo:hover { transform: scale(1.1); }
+
+        .site-nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            padding: 4px 0;
+            position: relative;
+        }
+
+        .site-nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+            transition: width 0.3s ease;
+        }
+
+        .site-nav a:hover::after, .site-nav a.active::after { width: 100%; }
+        .site-nav a:hover, .site-nav a.active { color: var(--gold-light); text-shadow: 0 0 12px rgba(251, 232, 166, 0.55); }
+
+        .page-wrap {
+            position: relative;
+            z-index: 2;
+            max-width: 1240px;
+            margin: 34px auto 100px;
+            padding: 0 20px;
+        }
+
+        /* ПАРАДНЫЙ АРОЧНЫЙ ПОРТАЛ */
+        .hero-portal {
+            position: relative;
+            text-align: center;
+            padding: 50px 34px 40px;
+            border-radius: 185px 185px 18px 18px;
+            background:
+                radial-gradient(ellipse 80% 58% at 50% 0%, rgba(255, 245, 207, 0.18), transparent 72%),
+                linear-gradient(168deg, rgba(64, 18, 27, 0.9), rgba(17, 14, 22, 0.97) 52%, rgba(9, 8, 12, 0.99));
+            border: 1.5px solid var(--line-strong);
+            box-shadow:
+                0 34px 96px rgba(0, 0, 0, 0.94),
+                0 0 48px rgba(212, 175, 55, 0.18),
+                inset 0 0 0 7px rgba(10, 9, 13, 0.92),
+                inset 0 0 0 8.5px rgba(212, 175, 55, 0.48),
+                inset 0 0 78px rgba(212, 175, 55, 0.13);
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .portal-corner {
+            position: absolute;
+            color: var(--gold-bright);
+            font-size: 16px;
+            text-shadow: 0 0 14px rgba(251, 232, 166, 0.85);
+            pointer-events: none;
+        }
+        .portal-corner.bl { bottom: 16px; left: 22px; }
+        .portal-corner.br { bottom: 16px; right: 22px; }
+
+        .gala-crest {
+            width: 88px;
+            height: auto;
+            margin: 0 auto 10px;
+            display: block;
+            filter: drop-shadow(0 0 22px rgba(251, 232, 166, 0.65));
+            animation: crestFloat 3.6s ease-in-out infinite alternate;
+        }
+
+        @keyframes crestFloat {
+            from { transform: translateY(0); filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.45)); }
+            to { transform: translateY(-3px); filter: drop-shadow(0 0 28px rgba(251, 232, 166, 0.9)); }
+        }
+
+        .hero-ribbon {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 20px;
+            border-radius: 999px;
+            border: 1px solid rgba(251, 232, 166, 0.55);
+            background: linear-gradient(90deg, rgba(124, 29, 36, 0.55), rgba(140, 106, 8, 0.35), rgba(124, 29, 36, 0.55));
+            color: var(--gold-bright);
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            box-shadow: 0 0 26px rgba(212, 175, 55, 0.22);
+        }
+
+        .page-title {
+            margin: 0;
+            font-size: clamp(32px, 5.4vw, 56px);
+            font-weight: normal;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            background: linear-gradient(180deg, #ffffff 0%, var(--gold-bright) 34%, var(--gold) 82%, #8e670d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 8px 28px rgba(212, 175, 55, 0.38));
+        }
+
+        .hall-divider {
+            color: var(--gold-bright);
+            font-size: 16px;
+            letter-spacing: 8px;
+            margin: 10px 0 12px;
+            text-shadow: 0 0 14px rgba(251, 232, 166, 0.75);
+        }
+
+        .hero-subtitle {
+            max-width: 740px;
+            margin: 0 auto;
+            color: var(--muted);
+            font-size: 14.5px;
+            line-height: 1.85;
+        }
+
+        .year-countdown {
+            margin: 22px auto 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 22px;
+            border-radius: 999px;
+            background: rgba(9, 8, 12, 0.84);
+            border: 1px solid var(--line-strong);
+            color: var(--gold-bright);
+            font-size: 12px;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            box-shadow: 0 0 24px rgba(212, 175, 55, 0.16);
+        }
+
+        /* ПАНЕЛЬ ФИЛЬТРОВ И ПОИСКА */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 34px;
+        }
+
+        .filter-tabs { display: flex; flex-wrap: wrap; gap: 9px; }
+
+        .filter-btn {
+            padding: 10px 22px;
+            background: rgba(13, 12, 16, 0.92);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
+        }
+
+        .filter-btn:hover { border-color: var(--gold-light); color: var(--gold-light); transform: translateY(-1px); }
+        .filter-btn.active {
+            background: linear-gradient(110deg, #9d7416, var(--gold), var(--gold-bright), var(--gold), #9d7416);
+            background-size: 200% 100%;
+            color: #141009;
+            border-color: var(--gold-bright);
+            font-weight: bold;
+            box-shadow: 0 0 26px rgba(251, 232, 166, 0.5);
+        }
+
+        .search-box { flex: 1; min-width: 240px; max-width: 360px; }
+
+        .field-input {
+            width: 100%;
+            padding: 11px 18px;
+            background: rgba(11, 10, 14, 0.94);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--text);
+            font-size: 13.5px;
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .field-input:focus {
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.32);
+        }
+
+        /* ЗАГОЛОВКИ РАЗДЕЛОВ */
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 44px 0 22px;
+            color: var(--gold-bright);
+            font-size: 18px;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            text-shadow: 0 0 22px rgba(212, 175, 55, 0.32);
+        }
+
+        .section-heading::before { content: "☾"; color: var(--gold); font-size: 15px; }
+        .section-heading::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--line-strong), rgba(124, 29, 36, 0.65), transparent);
+        }
+
+        /* СЕТКА РОСКОШНЫХ КАРТОЧЕК */
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(282px, 1fr));
+            gap: 26px;
+        }
+
+        .award-card {
+            position: relative;
+            background:
+                radial-gradient(circle at 100% 0%, rgba(251, 232, 166, 0.12), transparent 50%),
+                radial-gradient(circle at 0% 100%, rgba(124, 29, 36, 0.2), transparent 55%),
+                linear-gradient(165deg, rgba(32, 24, 34, 0.95), rgba(11, 10, 14, 0.98));
+            border: 1.5px solid var(--line);
+            border-radius: 14px;
+            padding: 20px 18px 18px;
+            box-shadow:
+                0 18px 44px rgba(0, 0, 0, 0.78),
+                inset 0 0 28px rgba(212, 175, 55, 0.05);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+
+        .award-card::before,
+        .award-card::after {
+            content: "";
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            border-color: rgba(251, 232, 166, 0.5);
+            pointer-events: none;
+            transition: border-color 0.3s ease;
+            z-index: 3;
+        }
+        .award-card::before { top: 7px; left: 7px; border-top: 1.5px solid; border-left: 1.5px solid; }
+        .award-card::after { bottom: 7px; right: 7px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+
+        .award-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold-bright);
+            box-shadow:
+                0 26px 58px rgba(0, 0, 0, 0.9),
+                0 0 32px rgba(212, 175, 55, 0.26);
+        }
+
+        .award-card:hover::before,
+        .award-card:hover::after { border-color: var(--gold-bright); }
+
+        .award-top {
+            text-align: center;
+            margin-bottom: 13px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .award-section {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 10px;
+            letter-spacing: 1.9px;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            background: linear-gradient(135deg, #9d1e2b, var(--crimson));
+            border: 1px solid rgba(251, 232, 166, 0.65);
+            padding: 3px 12px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+            box-shadow: 0 0 16px var(--crimson-glow);
+        }
+
+        .award-section.main-sec {
+            background: linear-gradient(90deg, rgba(140, 106, 8, 0.28), rgba(212, 175, 55, 0.34), rgba(140, 106, 8, 0.28));
+            box-shadow: 0 0 14px rgba(212, 175, 55, 0.2);
+        }
+
+        .award-name {
+            font-size: 17px;
+            color: var(--gold-light);
+            line-height: 1.32;
+            min-height: 2.6em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+        }
+
+        /* ЗОЛОТАЯ ПОРТРЕТНАЯ РАМКА — ВНУТРИ ТОЛЬКО 1 КАРТИНКА */
+        .frame-box {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            border-radius: 10px;
+            border: 2px solid var(--gold);
+            background: var(--panel-dark);
+            overflow: hidden;
+            box-shadow:
+                0 12px 28px rgba(0, 0, 0, 0.88),
+                0 0 22px rgba(212, 175, 55, 0.22),
+                inset 0 0 26px rgba(0, 0, 0, 0.92);
+            touch-action: pan-y;
+            user-select: none;
+            z-index: 2;
+        }
+
+        .frame-box::after {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border: 1px solid rgba(251, 232, 166, 0.42);
+            border-radius: 6px;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .frame-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            pointer-events: none;
+            transition: transform 0.45s ease;
+        }
+
+        .award-card:hover .frame-box img { transform: scale(1.035); }
+
+        .frame-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            background:
+                radial-gradient(circle at center, rgba(251, 232, 166, 0.2) 0%, rgba(124, 29, 36, 0.22) 52%, rgba(10, 9, 13, 0.99) 100%);
+        }
+
+        .frame-fallback-initials {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid var(--gold-bright);
+            box-shadow: 0 0 24px rgba(212, 175, 55, 0.35), inset 0 0 14px rgba(212, 175, 55, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-bright);
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            background: rgba(14, 12, 18, 0.9);
+        }
+
+        .frame-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1.5px solid var(--gold-bright);
+            background: rgba(11, 10, 14, 0.88);
+            color: var(--gold-bright);
+            font-size: 19px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8);
+            transition: all 0.2s ease;
+        }
+
+        .frame-arrow:hover {
+            background: linear-gradient(135deg, #fff5cf, var(--gold));
+            color: #141009;
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .frame-arrow.prev { left: 9px; }
+        .frame-arrow.next { right: 9px; }
+
+        .frame-counter {
+            position: absolute;
+            top: 9px;
+            right: 9px;
+            background: rgba(11, 10, 14, 0.9);
+            border: 1px solid var(--gold-light);
+            color: var(--gold-bright);
+            font-size: 11px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            z-index: 5;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+        }
+
+        /* ТАБЛИЧКА ЛАУРЕАТА И ОПИСАНИЕ */
+        .winner-meta {
+            margin-top: 14px;
+            text-align: center;
+            background:
+                linear-gradient(180deg, rgba(22, 17, 24, 0.95), rgba(9, 8, 12, 0.99));
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 12px 13px 11px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+
+        .winner-crown {
+            color: var(--gold);
+            font-size: 10.5px;
+            letter-spacing: 3px;
+            margin-bottom: 4px;
+        }
+
+        .winner-title {
+            color: var(--gold-bright);
+            font-size: 15.5px;
+            font-weight: bold;
+            margin-bottom: 7px;
+            text-shadow: 0 0 14px rgba(251, 232, 166, 0.28);
+        }
+
+        .nom-desc {
+            color: var(--muted);
+            font-size: 12.5px;
+            line-height: 1.5;
+        }
+
+        .dots-row {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 10px;
+            min-height: 10px;
+        }
+
+        .dot-btn {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            border: none;
+            padding: 0;
+            background: rgba(245, 239, 224, 0.24);
+            transition: all 0.2s ease;
+        }
+
+        .dot-btn.active {
+            width: 20px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+            box-shadow: 0 0 10px rgba(251, 232, 166, 0.7);
+        }
+
+        @media (max-width: 820px) {
+            .hero-portal { border-radius: 56px 56px 14px 14px; padding: 38px 20px 32px; }
+        }
+
+        @media (max-width: 520px) {
+            .site-nav { gap: 10px 15px; }
+            .nav-logo { height: 40px; margin-right: 8px; }
+            .site-nav a { font-size: 10px; letter-spacing: 0.6px; }
+        }
+
+        /* Праздничная редактура: дворцовая торжественность и финал летописи */
+        .hero-portal {
+            border-width: 2px;
+            background:
+                radial-gradient(ellipse 75% 48% at 50% 0%, rgba(255, 235, 174, .23), transparent 72%),
+                radial-gradient(ellipse 42% 70% at 0% 100%, rgba(124, 29, 36, .22), transparent 72%),
+                linear-gradient(160deg, rgba(55, 17, 26, .97), rgba(20, 14, 21, .98) 48%, rgba(7, 7, 10, .99));
+        }
+        .hero-portal::before {
+            content: "✧  ✦  ✧";
+            position: absolute;
+            top: 18px;
+            left: 0;
+            right: 0;
+            color: rgba(251, 232, 166, .55);
+            letter-spacing: 18px;
+            font-size: 13px;
+            pointer-events: none;
+        }
+        .hero-portal::after {
+            content: "";
+            position: absolute;
+            inset: 14px;
+            border: 1px solid rgba(212, 175, 55, .22);
+            border-radius: 174px 174px 10px 10px;
+            pointer-events: none;
+        }
+        .gala-crest { width: 102px; margin-bottom: 15px; }
+        .hero-ribbon {
+            padding: 8px 24px;
+            letter-spacing: 3.4px;
+            background: linear-gradient(90deg, rgba(89, 15, 26, .88), rgba(150, 112, 22, .58), rgba(89, 15, 26, .88));
+            box-shadow: 0 0 28px rgba(212, 175, 55, .25), inset 0 0 12px rgba(255,255,255,.05);
+        }
+        .page-title {
+            letter-spacing: 6px;
+            text-shadow: 0 0 34px rgba(212, 175, 55, .25);
+        }
+        .hall-divider { margin: 15px 0 14px; }
+        .hero-subtitle { color: #d3c5a5; max-width: 790px; }
+        .year-seal {
+            width: min(440px, 100%);
+            margin: 25px auto 15px;
+            padding: 13px 22px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            border-top: 1px solid rgba(251,232,166,.62);
+            border-bottom: 1px solid rgba(251,232,166,.62);
+            background: linear-gradient(90deg, transparent, rgba(212,175,55,.10), rgba(124,29,36,.12), rgba(212,175,55,.10), transparent);
+            box-shadow: 0 0 28px rgba(212,175,55,.08);
+        }
+        .year-seal-line {
+            color: var(--gold-bright);
+            font-size: 25px;
+            letter-spacing: 8px;
+            text-shadow: 0 0 20px rgba(251,232,166,.55);
+        }
+        .year-seal-caption {
+            color: #d6bd7e;
+            font-size: 10px;
+            letter-spacing: 2.4px;
+            text-transform: uppercase;
+        }
+        .hero-epilogue {
+            max-width: 760px;
+            margin: 14px auto 0;
+            color: #c9bda5;
+            font-size: 13px;
+            line-height: 1.9;
+            font-style: italic;
+        }
+        .toolbar {
+            padding: 14px;
+            border: 1px solid rgba(212,175,55,.22);
+            background: linear-gradient(110deg, rgba(25,17,22,.86), rgba(10,9,13,.92));
+            box-shadow: 0 14px 36px rgba(0,0,0,.42);
+        }
+        .section-heading {
+            margin-top: 54px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(212,175,55,.16);
+        }
+        .award-card {
+            border-radius: 4px;
+            padding: 22px 19px 19px;
+            background:
+                linear-gradient(135deg, rgba(212,175,55,.07), transparent 34%),
+                radial-gradient(circle at 50% 0%, rgba(124,29,36,.18), transparent 56%),
+                linear-gradient(165deg, rgba(30,22,29,.98), rgba(8,8,11,.99));
+        }
+        .frame-box {
+            border-radius: 2px;
+            border-width: 3px;
+            box-shadow: 0 14px 32px rgba(0,0,0,.9), 0 0 26px rgba(212,175,55,.2);
+        }
+        .winner-meta {
+            border-radius: 2px;
+            background: linear-gradient(180deg, rgba(35,24,28,.98), rgba(10,9,12,.99));
+        }
+        .fallback-name {
+            color: var(--gold-bright);
+            font-size: 12.5px;
+            letter-spacing: .5px;
+        }
+        .image-fallback { display: none; }
+        .closing-note {
+            margin: 64px auto 0;
+            max-width: 820px;
+            padding: 30px 24px;
+            text-align: center;
+            border-top: 1px solid rgba(212,175,55,.48);
+            border-bottom: 1px solid rgba(212,175,55,.48);
+            background: linear-gradient(90deg, transparent, rgba(124,29,36,.12), rgba(212,175,55,.07), rgba(124,29,36,.12), transparent);
+        }
+        .closing-note .closing-title {
+            color: var(--gold-bright);
+            font-size: 17px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .closing-note p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+            margin: 0;
+        }
+        @media (max-width: 520px) {
+            .hero-portal::after { inset: 8px; border-radius: 48px 48px 8px 8px; }
+            .page-title { letter-spacing: 2px; }
+            .year-seal-line { font-size: 21px; }
+            .hero-epilogue { font-size: 12px; }
+        }
+
+    </style>
+</head>
+<body>
+    <canvas id="skyCanvas" aria-hidden="true"></canvas>
+    <div class="velvet-aurora" aria-hidden="true"></div>
+
+    <!-- ШАПКА САЙТА (без «Итоги 2026» после Летописи) -->
+    <header class="site-header">
+        <nav class="site-nav">
+            <img src="logo.png" alt="Логотип" class="nav-logo">
+            <a href="index.html">Главная</a>
+            <a href="activity.html">Активность</a>
+            <a href="ankets.html">Анкеты</a>
+            <a href="pravila.html">Правила</a>
+            <a href="bank.html">Банк</a>
+            <a href="reputation.html">Репутация</a>
+            <a href="structure.html">Устройство Персии</a>
+            <a href="army.html">Армия</a>
+            <a href="map.html">Карта</a>
+            <a href="guide.html">Звездный гид</a>
+            <a href="letopis.html">Летопись</a>
+        </nav>
+    </header>
+
+    <main class="page-wrap">
+        <section class="hero-portal">
+            <span class="portal-corner bl">✦</span>
+            <span class="portal-corner br">✦</span>
+
+            <img src="leo.png" alt="Герб Сефевидов" class="gala-crest">
+            <div class="hero-ribbon">✦ Канун 2027 • Шахский Триумф ✦</div>
+            <h1 class="page-title">Итоги года 2026</h1>
+            <div class="hall-divider">✦ ✧ ♛ ✧ ✦</div>
+            <p class="hero-subtitle">
+                Торжественный финал сезона у шахского дивана: лауреаты основных и закулисных номинаций Dowlat-e Safaviyye.
+                Если победителей несколько — свайпайте золотую рамку влево или вправо.
+            </p>
+            <div class="year-seal" aria-label="Памяти уходящего 2026 года">
+                <span class="year-seal-line">✧ &nbsp; 2026 &nbsp; ✧</span>
+                <span class="year-seal-caption">Год, вписанный золотом в летопись двора</span>
+            </div>
+            <p class="hero-epilogue">
+                За каждым именем здесь — история, за каждой наградой — сотни строк,
+                неожиданных поворотов, союзов, признаний и судеб. Сегодня шахский двор
+                поднимает чашу за тех, кто сделал этот год незабываемым.
+            </p>
+        </section>
+
+        <div class="toolbar">
+            <div class="filter-tabs" role="tablist">
+                <button type="button" class="filter-btn active" data-filter="all">✦ Весь диван (73)</button>
+                <button type="button" class="filter-btn" data-filter="Основные">♛ Основные (55)</button>
+                <button type="button" class="filter-btn" data-filter="Закулисные">✧ Закулисные (18)</button>
+            </div>
+            <div class="search-box">
+                <input type="search" id="searchInput" class="field-input" placeholder="Найти номинацию или лауреата...">
+            </div>
+        </div>
+
+        <div id="awardsRoot"></div>
+        <section class="closing-note">
+            <div class="closing-title">И пусть летопись продолжается</div>
+            <p>Пусть всё важное, созданное нами в 2026 году, останется не только в хрониках,
+            но и в памяти. Спасибо каждому, кто писал, читал, спорил, творил и наполнял
+            Dowlat-e Safaviyye жизнью. До встречи в следующей главе.</p>
+            <div class="hall-divider">✦ ✧ ♛ ✧ ✦</div>
+            <div class="year-seal-caption">Dowlat-e Safaviyye • Летопись 2026</div>
+        </section>
+    </main>
+
+    <script>
+        const awardsData = [
+            // ОСНОВНЫЕ (55)
+            { section: "Основные", nomination: "Аллергия на приличия", description: "Герою, который нарушил максимальное количество правил этикета за один эпизод.", winners: [
+                { name: "Макпал Афшар", img: "images/makpal.jpg" },
+                { name: "Аяна Баят", img: "images/ayana.jpg" }
+            ]},
+            { section: "Основные", nomination: "Ангел-хранитель остана", description: "Герою, который весь год всех спасал, лечил, мирил и вытаскивал из передряг.", winners: [
+                { name: "Нариман Сефеви", img: "images/nariman.jpg" }
+            ]},
+            { section: "Основные", nomination: "Белая кость Исфахана", description: "Самому гордому, родовитому и высокомерному аристократу, который ни на миг не забывает о знатности своего происхождения.", winners: [
+                { name: "Саади Чехарленг", img: "images/saadi.jpg" }
+            ]},
+            { section: "Основные", nomination: "Блудный сын / непокорная дочь", description: "Наследнику, который доставил родителям больше всего седых волос и скандалов за этот год.", winners: [
+                { name: "Орхан Баят", img: "images/orhan.jpg" }
+            ]},
+            { section: "Основные", nomination: "Братство сабли и чаши", description: "Лучшему дружескому дуэту, напарникам или названым братьям/сестрам проекта.", winners: [
+                { name: "Хусейн и Алаэддин Шамлу", img: "images/husein.jpg" },
+                { name: "Нариман и Сефи", img: "images/nariman.jpg" },
+                { name: "Алаэддин и Сефи", img: "images/alaeddin.jpg" }
+            ]},
+            { section: "Основные", nomination: "Буря в тюльпанах", description: "Самой дерзкой, своенравной и непокорной юной особе, ломающей устои и правила старших.", winners: [
+                { name: "Асиль-Муна Чехарленг", img: "images/asil.jpg" }
+            ]},
+            { section: "Основные", nomination: "Великий немой", description: "Герою, который весь год загадочно молчал в углу, многозначительно хмурил брови, но всё равно как-то влиял на сюжет.", winners: [
+                { name: "Бахадур Устаджлы", img: "images/bahadur.jpg" }
+            ]},
+            { section: "Основные", nomination: "Ветер перемен", description: "Самому непредсказуемому персонажу-авантюристу, с которым никогда не знаешь, что случится в следующем посте.", winners: [
+                { name: "Камиль Бидлиси", img: "images/kamil.jpg" }
+            ]},
+            { section: "Основные", nomination: "Вечный всадник", description: "Персонажу, который весь год провел в дороге между останами и доехал до места назначения только к финалу.", winners: [
+                { name: "Дашдемир Румлу", img: "images/dashdemir.jpg" }
+            ]},
+            { section: "Основные", nomination: "Внезапный самум", description: "За самый неожиданный сюжетный поворот, от которого у всех перехватило дыхание.", winners: [
+                { name: "Пожар в поместье Каджаров", img: "", initials: "🔥" }
+            ]},
+            { section: "Основные", nomination: "Гений тактики «Бей своих»", description: "Тому, кто случайно подставил союзника, сорвал собственный гениальный план или выстрелил себе в ногу.", winners: [
+                { name: "Хафсанур Сефеви", img: "images/hafsanur.jpg" }
+            ]},
+            { section: "Основные", nomination: "Главный поставщик пахлавы и щербета", description: "Самому доброму и заботливому персонажу, который всех утешает, кормит и поддерживает.", winners: [
+                { name: "Мави-Лале", img: "images/mavilale.jpg" }
+            ]},
+            { section: "Основные", nomination: "Главный спонсор строителей Исфахана", description: "Персонажу, чьи покои, дворцы или мебель чаще всего ломали, сжигали или разносили в щепки во время драк и ссор.", winners: [
+                { name: "Нариман Сефеви", img: "images/nariman.jpg" }
+            ]},
+            { section: "Основные", nomination: "Голос совести", description: "Персонажу с самыми твердыми моральными принципами, который не прогнулся под жестокие правила.", winners: [
+                { name: "Джафар Текели", img: "images/jafar.jpg" },
+                { name: "Аббас Баят", img: "images/abbas.jpg" }
+            ]},
+            { section: "Основные", nomination: "Душа нараспашку", description: "Самому искреннему, прямолинейному и честному герою, который не умеет и не хочет притворяться.", winners: [
+                { name: "Царсе Сефеви", img: "images/tsarse.jpg" }
+            ]},
+            { section: "Основные", nomination: "Ждун на верблюде", description: "Игроку с самым эпичным и долгим ожиданием отписи от соигрока, который всё-таки дождался.", winners: [
+                { name: "Love And Attraction", img: "", initials: "LA" },
+                { name: "Poison Attraction", img: "images/poison.png" },
+                { name: "Anna de Bourgogne и Poison Attraction", img: "images/poison.png" },
+                { name: "Anna de Bourgogne", img: "", initials: "AB" },
+                { name: "Sultana Herondale", img: "", initials: "SH" }
+            ]},
+            { section: "Основные", nomination: "Железный желудок Исфахана", description: "Персонажу, которого травили чаще всего.", winners: [
+                { name: "Хусейн Шамлу", img: "images/husein.jpg" }
+            ]},
+            { section: "Основные", nomination: "Железный хан", description: "Самому непоколебимому правителю остана, в чьих землях царит железный порядок.", winners: [
+                { name: "Саади Чехарленг", img: "images/saadi.jpg" }
+            ]},
+            { section: "Основные", nomination: "Жертва обстоятельств", description: "Персонажу, который не хотел никаких интриг и драм, но весь год оказывался в эпицентре чужих разборок.", winners: [
+                { name: "Сефи Сефеви", img: "images/sefi.jpg" },
+                { name: "Эльдениз Сефеви", img: "images/eldeniz.jpg" }
+            ]},
+            { section: "Основные", nomination: "Жертва шелкопряда", description: "Самому главному моднику или моднице, чьи наряды, тюрбаны и украшения описывались дольше, чем все остальное.", winners: [
+                { name: "Салтанат Баят", img: "images/saltanat.jpg" }
+            ]},
+            { section: "Основные", nomination: "Загадка Востока", description: "Самому таинственному герою, чьи истинные мотивы до сих пор покрыты мраком.", winners: [
+                { name: "Фарид Фавадари", img: "images/farid.jpg" }
+            ]},
+            { section: "Основные", nomination: "Искуситель Исфахана", description: "Самому коварному соблазнителю или манипулятору, толкающему других на запретные поступки.", winners: [
+                { name: "Камиль Бидлиси", img: "images/kamil.jpg" }
+            ]},
+            { section: "Основные", nomination: "Котенок среди барсов", description: "Самому наивному, чистому душой и трогательному герою среди суровых дворцовых интриганов.", winners: [
+                { name: "Рустем", img: "images/rustem.jpg" }
+            ]},
+            { section: "Основные", nomination: "Кровь не вода", description: "Самой дружной, колоритной или сплоченной семье.", winners: [
+                { name: "Баяты", img: "images/abbas.jpg" }
+            ]},
+            { section: "Основные", nomination: "Купец воздуха", description: "Персонажу с вечно пустым кошельком, огромными долгами или самыми сомнительными финансовыми схемами.", winners: [
+                { name: "Аббас Баят", img: "images/abbas.jpg" }
+            ]},
+            { section: "Основные", nomination: "Лед и пламя", description: "Самому яркому дуэту заклятых врагов или вечных соперников, чьи стычки держали в напряжении весь проект.", winners: [
+                { name: "Аббас и Саади", img: "images/abbas.jpg" }
+            ]},
+            { section: "Основные", nomination: "Лис Дивана", description: "Самому хитрому чиновнику, который умел выкрутиться из любой проверки.", winners: [
+                { name: "Бахадур Устаджлы", img: "images/bahadur.jpg" }
+            ]},
+            { section: "Основные", nomination: "Личный соловей Шаха", description: "Герою с самой красивой речью, стихами или комплиментами, от которых тают сердца.", winners: [
+                { name: "Джахангир Румлу", img: "images/jahangir.jpg" }
+            ]},
+            { section: "Основные", nomination: "Локация-рецидивист", description: "Место, которое чаще других попадалось на отыгрыше прошлого.", winners: [
+                { name: "Площадь Шаха и базар", img: "", initials: "🕌" }
+            ]},
+            { section: "Основные", nomination: "Лучший друг верблюдов и коней", description: "Персонажу, который искренне любит животных больше, чем людей и политику.", winners: [
+                { name: "Туре Муратшах Каратурлу", img: "images/ture.jpg" }
+            ]},
+            { section: "Основные", nomination: "Любимец фортуны", description: "Персонажу, которому весь год невероятно везло: он выходил сухим из воды даже в безнадежных ситуациях.", winners: [
+                { name: "Аббас Баят", img: "images/abbas.jpg" },
+                { name: "Хусейн Шамлу", img: "images/husein.jpg" }
+            ]},
+            { section: "Основные", nomination: "Мастер переобувания в полете", description: "Персонажу, который менял союзников, клятвы и политический курс быстрее, чем ветер в пустыне.", winners: [
+                { name: "Камиль Бидлиси", img: "images/kamil.jpg" }
+            ]},
+            { section: "Основные", nomination: "Мать-тигрица", description: "Самой грозной, влиятельной и заботливой матери, которая порвет любого за своих детей.", winners: [
+                { name: "Джавидан Лейла Чехарленг", img: "images/javidan.jpg" }
+            ]},
+            { section: "Основные", nomination: "Медовый язык Исфахана", description: "Лучшему дипломату и переговорщику, способному уладить любой конфликт словами, а не саблей.", winners: [
+                { name: "Джафар Текели", img: "images/jafar.jpg" },
+                { name: "Нариман Сефеви", img: "images/nariman.jpg" },
+                { name: "Фарид Фавадари", img: "images/farid.jpg" }
+            ]},
+            { section: "Основные", nomination: "Надежда династии", description: "Самому подающему надежды молодому мирзе, на которого возлагают большие ожидания.", winners: [
+                { name: "Сефи Сефеви", img: "images/sefi.jpg" }
+            ]},
+            { section: "Основные", nomination: "Налоговый кошмар Дивана", description: "Герою, который умудрялся уклоняться от всех податей, штрафов и законов, оставаясь безнаказанным.", winners: [
+                { name: "Камиль Бидлиси", img: "images/kamil.jpg" }
+            ]},
+            { section: "Основные", nomination: "Неожиданное преображение", description: "Герою, чей характер за этот год изменился сильнее и интереснее всего (из скромника в лидера или из злодея в добряка).", winners: [
+                { name: "Хафсанур Сефеви", img: "images/hafsanur.jpg" }
+            ]},
+            { section: "Основные", nomination: "Неразлучники", description: "Двум персонажам, которые настолько часто появлялись в эпизодах вместе, что их уже невозможно представить поодиночке.", winners: [
+                { name: "Алекбер и Хюр-ан-Ниса", img: "images/alekber.jpg" }
+            ]},
+            { section: "Основные", nomination: "Опора рода", description: "Самому мудрому, строгому или любящему отцу семейства, на чьих плечах держится честь клана.", winners: [
+                { name: "Саади Чехарленг", img: "images/saadi.jpg" }
+            ]},
+            { section: "Основные", nomination: "Острый язык", description: "Главному мастеру сарказма, колкостей и язвительных ответов, способному словом ранить больнее ятагана.", winners: [
+                { name: "Мейлишах Каджар", img: "images/meylishah.jpg" }
+            ]},
+            { section: "Основные", nomination: "Отец/Мать остана", description: "Самому справедливому и любимому народом наместнику, который искренне заботился о своих землях.", winners: [
+                { name: "Джафар Текели", img: "images/jafar.jpg" }
+            ]},
+            { section: "Основные", nomination: "Открытие года", description: "Новому или недавно раскрывшемуся персонажу, который стремительно ворвался в сюжет и покорил игроков.", winners: [
+                { name: "Усман-ад-Дин Каратурлу", img: "images/usman.jpg" },
+                { name: "Сефи Сефеви", img: "images/sefi.jpg" },
+                { name: "Аяна Баят", img: "images/ayana.jpg" }
+            ]},
+            { section: "Основные", nomination: "Почетный гость хальвата", description: "Тому, кто умудрялся вляпаться в запретную связь или оказаться в чужой опочивальне вопреки всем законам шариата и логики.", winners: [
+                { name: "Ханин Хатун", img: "images/hanin.jpg" }
+            ]},
+            { section: "Основные", nomination: "Разбиватель сердец и посуды", description: "За самую громкую ссору, истерику или драму на пустом месте.", winners: [
+                { name: "Макпал Афшар", img: "images/makpal.jpg" },
+                { name: "Сайна", img: "images/sayna.jpg" },
+                { name: "Асиль-Муна Чехарленг", img: "images/asil.jpg" }
+            ]},
+            { section: "Основные", nomination: "Серый волк в шелках", description: "Герою с обманчиво мягкой, вежливой или безобидной внешностью, за которой скрывается стальной характер.", winners: [
+                { name: "Элахех-Хити Каратурлу", img: "images/elaheh.jpg" }
+            ]},
+            { section: "Основные", nomination: "Сказка Шахризады", description: "Самой красивой, гармоничной и трогательной любовной паре проекта.", winners: [
+                { name: "Алекбер и Хюр-ан-Ниса", img: "images/hurannisa.jpg" }
+            ]},
+            { section: "Основные", nomination: "Скрытый алмаз", description: "Тихому или недооцененному молодому персонажу, который внезапно раскрыл свой потенциал и удивил всех.", winners: [
+                { name: "Асиль-Муна", img: "images/asil.jpg" },
+                { name: "Салтанат", img: "images/saltanat.jpg" },
+                { name: "Джавидан", img: "images/javidan.jpg" },
+                { name: "Элахех", img: "images/elaheh.jpg" },
+                { name: "Усман", img: "images/usman.jpg" },
+                { name: "Алаэддин", img: "images/alaeddin.jpg" }
+            ]},
+            { section: "Основные", nomination: "Солнце Исфахана", description: "Самому светлому, позитивному и жизнерадостному герою, рядом с которым теплеет даже в лютую зиму.", winners: [
+                { name: "Хюр-ан-Ниса", img: "images/hurannisa.jpg" }
+            ]},
+            { section: "Основные", nomination: "Сорока на минарете", description: "Главному разносчику сплетен, от которого невозможно утаить даже цвет чужих шаровар.", winners: [
+                { name: "Бутадже", img: "images/butaje.jpg" },
+                { name: "Хафсанур", img: "images/hafsanur.jpg" }
+            ]},
+            { section: "Основные", nomination: "Трагедия года", description: "Персонажу с самой тяжелой, драматичной и эмоциональной судьбой за прошедший год.", winners: [
+                { name: "Танзиля Сефеви", img: "images/tanzilya.jpg" }
+            ]},
+            { section: "Основные", nomination: "Феникс Персии", description: "Персонажу, который пережил тяжелейшее падение, потери или опалу, но сумел возродиться и стать сильнее.", winners: [
+                { name: "Сефи Сефеви", img: "images/sefi.jpg" }
+            ]},
+            { section: "Основные", nomination: "Хранитель домашнего очага", description: "Персонажу, который больше всех заботился о семье, близких и уюте в своих покоях.", winners: [
+                { name: "Малахат Устаджлы", img: "images/malahat.jpg" }
+            ]},
+            { section: "Основные", nomination: "Хранительница рода", description: "Матери, бабушке или старшей родственнице, которая плетет интриги ради выгодных браков и будущего своих наследников.", winners: [
+                { name: "Мейлишах Каджар", img: "images/meylishah.jpg" }
+            ]},
+            { section: "Основные", nomination: "Яблоко от граната", description: "За самую яркую, трогательную или напряженную линию «родители и дети».", winners: [
+                { name: "Мави и Алекбер", img: "images/mavilale.jpg" },
+                { name: "Умай Румлу", img: "images/umai.jpg" },
+                { name: "Саади и Асиль", img: "images/saadi.jpg" },
+                { name: "Саади и Мансур", img: "images/mansur.jpg" },
+                { name: "Аббас и Орхан", img: "images/orhan.jpg" },
+                { name: "Рухангиз и Нариман", img: "images/ruhangiz.jpg" },
+                { name: "Сафие", img: "images/safie.jpg" },
+                { name: "Зулейка и Саади", img: "images/salamat.jpg" }
+            ]},
+            { section: "Основные", nomination: "Яд в золотой чаше", description: "Самому хладнокровному и расчетливому злодею года, чьи планы пугали своей продуманностью.", winners: [
+                { name: "Алаэддин Шамлу", img: "images/alaeddin.jpg" }
+            ]},
+
+            // ЗАКУЛИСНЫЕ (18)
+            { section: "Закулисные", nomination: "Археолог года", description: "Игроку, который откопал и воскресил эпизод полугодовой давности, когда все уже забыли, с чего там всё началось.", winners: [
+                { name: "Anna de Bourgogne", img: "", initials: "AB" }
+            ]},
+            { section: "Закулисные", nomination: "Архитектор стекла", description: "Игроку, который обожает мучить собственных персонажей и соигроков тяжелой драмой, но делает это так красиво, что невозможно оторваться.", winners: [
+                { name: "Eva Skyletova", img: "images/eva.png" }
+            ]},
+            { section: "Закулисные", nomination: "Вечный караван", description: "Самому стабильному и продуктивному игроку, который исправно писал посты весь год без пропаданий и застоев.", winners: [
+                { name: "Love And Attraction", img: "", initials: "LA" }
+            ]},
+            { section: "Закулисные", nomination: "Вечный читатель", description: "Тому, кто не всегда успевает отписаться сам, но всегда первый лайкает, комментирует и искренне переживает за чужие эпизоды.", winners: [
+                { name: "Ada Atasever", img: "", initials: "AA" }
+            ]},
+            { section: "Закулисные", nomination: "Главный поставщик мемов", description: "Игроку, чьи шутки во флуде ломали всю историческую серьезность проекта.", winners: [
+                { name: "Anna de Bourgogne", img: "", initials: "AB" }
+            ]},
+            { section: "Закулисные", nomination: "Госпожа «Я только на секунду»", description: "Игроку, который зашел во флуд поздороваться, а в итоге случайно придумал новый глобальный сюжет или устроил дворцовый переворот.", winners: [
+                { name: "Елена Троянская", img: "images/helen.png" }
+            ]},
+            { section: "Закулисные", nomination: "Дежурный по референсам", description: "Тому, кто регулярно скидывает во флуд музыку, картины, стихи и статьи про Персию со словами «смотрите, это же чисто наши!».", winners: [
+                { name: "Anna de Bourgogne", img: "", initials: "AB" },
+                { name: "Poison Attraction", img: "images/poison.png" }
+            ]},
+            { section: "Закулисные", nomination: "Душа чайханы", description: "Самому активному и дружелюбному участнику флуда, который весь год заряжал коллектив позитивом.", winners: [
+                { name: "Rina Targaryen", img: "", initials: "RT" }
+            ]},
+            { section: "Закулисные", nomination: "Ждун на верблюде", description: "Игроку с самым эпичным и долгим ожиданием отписи от соигрока, который всё-таки дождался.", winners: [
+                { name: "Love And Attraction", img: "", initials: "LA" },
+                { name: "Sultana Herondale", img: "", initials: "SH" }
+            ]},
+            { section: "Закулисные", nomination: "Мастер миниатюр", description: "За самые короткие, но невероятно емкие, точные и атмосферные посты (когда в двух абзацах сказано больше, чем на три страницы).", winners: [
+                { name: "Eva Skyletova", img: "images/eva.png" },
+                { name: "Anna de Bourgogne", img: "", initials: "AB" },
+                { name: "Анастасия Филатова", img: "", initials: "АФ" },
+                { name: "Delicate Fuchsia", img: "", initials: "DF" },
+                { name: "Sandra Stoker", img: "", initials: "SS" },
+                { name: "Виктория Владимировна", img: "", initials: "ВВ" },
+                { name: "Lina Sixx", img: "", initials: "LS" }
+            ]},
+            { section: "Закулисные", nomination: "Многорукий джинн", description: "Игроку, который ведет больше всего персонажей одновременно и умудряется никого не путать и всем писать.", winners: [
+                { name: "Sultana Herondale", img: "", initials: "SH" }
+            ]},
+            { section: "Закулисные", nomination: "Молния в пустыне", description: "Игроку с самой быстрой реакцией, который приносит ответный пост через пять минут после соигрока.", winners: [
+                { name: "Sultana Herondale", img: "", initials: "SH" }
+            ]},
+            { section: "Закулисные", nomination: "Ночной дозор Исфахана", description: "Тому, кто стабильно приносит посты и флудит исключительно в 3 часа ночи.", winners: [
+                { name: "Sultana Herondale", img: "", initials: "SH" }
+            ]},
+            { section: "Закулисные", nomination: "Повелитель «Воды»", description: "За самый огромный пост, где персонаж просто пил чай и смотрел в окно.", winners: [
+                { name: "Виктория Владимировна", img: "", initials: "ВВ" },
+                { name: "Ada Atasever", img: "", initials: "AA" },
+                { name: "Anna de Bourgogne", img: "", initials: "AB" },
+                { name: "Sultana Herondale", img: "", initials: "SH" },
+                { name: "Rina Targaryen", img: "", initials: "RT" }
+            ]},
+            { section: "Закулисные", nomination: "Повелитель «Завтра точно напишу»", description: "Игроку с самыми эпичными, творческими и убедительными отмазками, почему пост задерживается.", winners: [
+                { name: "Polina Kouna", img: "", initials: "PK" }
+            ]},
+            { section: "Закулисные", nomination: "Специалист по Википедии", description: "Тому, кто загуглил больше всего редких персидских терминов, названий тканей и блюд ради одного абзаца.", winners: [
+                { name: "Anna de Bourgogne", img: "", initials: "AB" }
+            ]},
+            { section: "Закулисные", nomination: "Хранитель хроник", description: "Самому дотошному знатоку сюжета и правил, который помнит все даты, родственные связи и детали еще с открытия проекта.", winners: [
+                { name: "Love And Attraction", img: "", initials: "LA" }
+            ]},
+            { section: "Закулисные", nomination: "Хромой ишак вдохновения", description: "За самый гениальный пост, написанный в последний момент перед проверкой.", winners: [
+                { name: "Ascella Wendibren", img: "", initials: "AW" },
+                { name: "Anna de Bourgogne", img: "", initials: "AB" },
+                { name: "Poison Attraction", img: "images/poison.png" }
+            ]}
+        ];
+
+        const root = document.getElementById('awardsRoot');
+        const searchInput = document.getElementById('searchInput');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        let activeFilter = 'all';
+        let activeQuery = '';
+        const cardIndices = new Map();
+
+        function makeInitials(name) {
+            return name.split(/[\s\-()]+/).filter(Boolean).slice(0, 2).map(s => s[0].toUpperCase()).join('');
+        }
+
+        function renderMedia(winner) {
+            const initials = winner.initials || makeInitials(winner.name);
+            const fallback = `<div class="frame-fallback"><div class="frame-fallback-initials">${initials}</div><div class="fallback-name">${winner.name}</div></div>`;
+            if (!winner.img) return fallback;
+            return `<img src="${winner.img}" alt="${winner.name}" onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="frame-fallback image-fallback">${`<div class="frame-fallback-initials">${initials}</div><div class="fallback-name">${winner.name}</div>`}</div>`;
+        }
+
+        function renderCard(item) {
+            const key = `${item.section}__${item.nomination}`;
+            const idx = cardIndices.get(key) || 0;
+            const current = item.winners[idx] || item.winners[0];
+            const multi = item.winners.length > 1;
+            const secClass = item.section === 'Основные' ? 'award-section main-sec' : 'award-section';
+
+            return `
+                <article class="award-card" data-key="${key}">
+                    <div class="award-top">
+                        <span class="${secClass}">✦ ${item.section} ✦</span>
+                        <h3 class="award-name">${item.nomination}</h3>
+                    </div>
+                    <div class="frame-box">
+                        ${multi ? `<span class="frame-counter">${idx + 1} / ${item.winners.length}</span>` : ''}
+                        ${multi ? `<button type="button" class="frame-arrow prev" data-dir="-1" aria-label="Назад">‹</button>` : ''}
+                        ${renderMedia(current)}
+                        ${multi ? `<button type="button" class="frame-arrow next" data-dir="1" aria-label="Вперёд">›</button>` : ''}
+                    </div>
+                    <div class="winner-meta">
+                        <div>
+                            <div class="winner-crown">♛ ЛАУРЕАТ ♛</div>
+                            <div class="winner-title">${current.name}</div>
+                            <div class="nom-desc">${item.description}</div>
+                        </div>
+                        ${multi ? `
+                            <div class="dots-row">
+                                ${item.winners.map((_, i) => `<button type="button" class="dot-btn ${i === idx ? 'active' : ''}" data-idx="${i}" aria-label="Вариант ${i + 1}"></button>`).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderAwards() {
+            const q = activeQuery.trim().toLowerCase();
+            const filtered = awardsData.filter(item => {
+                const okSec = activeFilter === 'all' || item.section === activeFilter;
+                if (!okSec) return false;
+                if (!q) return true;
+                return item.nomination.toLowerCase().includes(q) ||
+                       item.description.toLowerCase().includes(q) ||
+                       item.winners.some(w => w.name.toLowerCase().includes(q));
+            });
+
+            const groups = [
+                { key: "Основные", label: "Основные номинации" },
+                { key: "Закулисные", label: "Закулисные (для игроков)" }
+            ];
+
+            root.innerHTML = groups.map(g => {
+                const items = filtered.filter(n => n.section === g.key);
+                if (!items.length) return "";
+                return `<h2 class="section-heading">${g.label}</h2><div class="awards-grid">${items.map(renderCard).join('')}</div>`;
+            }).join('') || `<div class="award-card" style="text-align:center;color:var(--muted);">По запросу ничего не найдено.</div>`;
+
+            bindCardSwipes();
+        }
+
+        function setCardSlide(key, nextIdx) {
+            const item = awardsData.find(d => `${d.section}__${d.nomination}` === key);
+            if (!item) return;
+            const len = item.winners.length;
+            const normalized = ((nextIdx % len) + len) % len;
+            cardIndices.set(key, normalized);
+            renderAwards();
+        }
+
+        function bindCardSwipes() {
+            document.querySelectorAll('.award-card').forEach(card => {
+                const key = card.dataset.key;
+                const frame = card.querySelector('.frame-box');
+
+                card.querySelectorAll('.frame-arrow').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const current = cardIndices.get(key) || 0;
+                        setCardSlide(key, current + Number(btn.dataset.dir));
+                    });
+                });
+
+                card.querySelectorAll('.dot-btn').forEach(dot => {
+                    dot.addEventListener('click', () => {
+                        setCardSlide(key, Number(dot.dataset.idx));
+                    });
+                });
+
+                if (!frame) return;
+                let startX = 0;
+                let dragging = false;
+
+                frame.addEventListener('pointerdown', (e) => {
+                    if (e.target.closest('.frame-arrow')) return;
+                    startX = e.clientX;
+                    dragging = true;
+                });
+                frame.addEventListener('pointerup', (e) => {
+                    if (!dragging) return;
+                    dragging = false;
+                    const diff = e.clientX - startX;
+                    if (Math.abs(diff) > 35) {
+                        const current = cardIndices.get(key) || 0;
+                        setCardSlide(key, diff < 0 ? current + 1 : current - 1);
+                    }
+                });
+                frame.addEventListener('pointercancel', () => { dragging = false; });
+            });
+        }
+
+        function initSkyCanvas() {
+            const canvas = document.getElementById("skyCanvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) return;
+            let w = 0, h = 0;
+
+            const stars = Array.from({ length: 95 }, () => ({
+                x: Math.random(),
+                y: Math.random(),
+                r: 0.7 + Math.random() * 2.2,
+                speedY: 0.00018 + Math.random() * 0.00045,
+                phase: Math.random() * Math.PI * 2
+            }));
+
+            function resize() {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener("resize", resize);
+
+            let angle = 0;
+            function draw(t) {
+                angle += 0.0008;
+                ctx.clearRect(0, 0, w, h);
+
+                const cx = w * 0.5;
+                const cy = h * 0.28;
+                const maxR = Math.max(w, h) * 0.65;
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(angle);
+                ctx.strokeStyle = "rgba(212, 175, 55, 0.085)";
+                ctx.lineWidth = 1;
+                for (let i = 0; i < 12; i++) {
+                    const a = (Math.PI * 2 * i) / 12;
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(Math.cos(a) * maxR, Math.sin(a) * maxR);
+                    ctx.stroke();
+                }
+                [0.18, 0.32, 0.48].forEach(f => {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, maxR * f, 0, Math.PI * 2);
+                    ctx.stroke();
+                });
+                ctx.restore();
+
+                for (const s of stars) {
+                    s.y -= s.speedY;
+                    if (s.y < -0.02) { s.y = 1.02; s.x = Math.random(); }
+                    const alpha = 0.25 + 0.68 * (0.5 + 0.5 * Math.sin(t * 0.002 + s.phase));
+                    ctx.fillStyle = `rgba(251, 232, 166, ${alpha.toFixed(3)})`;
+                    ctx.beginPath();
+                    ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                requestAnimationFrame(draw);
+            }
+            requestAnimationFrame(draw);
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeFilter = btn.dataset.filter;
+                renderAwards();
+            });
+        });
+
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                activeQuery = e.target.value;
+                renderAwards();
+            });
+        }
+
+        window.addEventListener("click", e => {
+            if (e.target.closest("a, button, input")) return;
+            const echo = document.createElement("div");
+            echo.className = "click-echo";
+            echo.style.left = `${e.clientX}px`;
+            echo.style.top = `${e.clientY}px`;
+            document.body.appendChild(echo);
+            setTimeout(() => echo.remove(), 650);
+        });
+
+        initSkyCanvas();
+        renderAwards();
+    </script>
+</body>
+</html>
